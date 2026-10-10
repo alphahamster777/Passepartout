@@ -4,8 +4,10 @@
 #include <QQuickStyle>//to set "Material" style
 #include <QLoggingCategory>
 #include <QCoreApplication>
+#include <QQuickWindow>
 
 #include "appController.h"
+#include "popupBackHandler.h"
 
 int main(int argc, char *argv[])
 {
@@ -33,5 +35,9 @@ int main(int argc, char *argv[])
         Qt::QueuedConnection);
 
     engine.loadFromModule("Passepartout", "Main");
+    for (QObject* root : engine.rootObjects()) {
+        if (auto* window = qobject_cast<QQuickWindow*>(root))
+            PopupBackHandler::install(window);
+    }
     return app.exec();
 }

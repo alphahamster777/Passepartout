@@ -369,6 +369,13 @@ qt_add_qml_module(AppController
 
 target_link_libraries(AppController PRIVATE Qt6::Core Qt6::Qml RecSetManager)
 
+add_library(PopupBackHandler STATIC
+    ${CMAKE_SOURCE_DIR}/include/popupBackHandler.h
+    ${CMAKE_SOURCE_DIR}/src/popupBackHandler.cpp
+)
+target_include_directories(PopupBackHandler PUBLIC ${CMAKE_SOURCE_DIR}/include)
+target_link_libraries(PopupBackHandler PUBLIC Qt6::Gui Qt6::Quick)
+
 qt_add_executable(appPassepartout
     ${CMAKE_SOURCE_DIR}/src/main.cpp
 )
@@ -401,7 +408,7 @@ target_link_libraries(appPassepartout
             Qt6::Network Qt6::TextToSpeech
             SpellingTestController LeitnerTestController FlashCardController
             RuleTestController
-            AppController
+            AppController PopupBackHandler
 )
 
 qt_add_resources(appPassepartout "license_resources"

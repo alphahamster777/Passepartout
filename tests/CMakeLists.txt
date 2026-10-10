@@ -33,3 +33,9 @@ if(Python3_Interpreter_FOUND)
              COMMAND Python3::Interpreter ${CMAKE_CURRENT_SOURCE_DIR}/test_backend_parity.py
                      $<TARGET_FILE:backend_parity_dump>)
 endif()
+
+# Needs a real window and Qt Quick Controls, so it runs on the offscreen
+# platform plugin.
+find_package(Qt6 REQUIRED COMPONENTS Qml Quick)
+passepartout_add_test(tst_popupback PopupBackHandler Qt6::Qml Qt6::Quick)
+set_tests_properties(tst_popupback PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

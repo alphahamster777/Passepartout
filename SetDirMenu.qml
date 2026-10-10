@@ -237,18 +237,10 @@ Page {
         width: Math.min(parent.width - 32, 320)
         modal: true
         // Same behavior as the AI generators: a tap outside doesn't dismiss it
-        // (only Cancel does), and Escape/Back first just hides the keyboard.
+        // (only Cancel does). Back/Escape first just hides the keyboard, then
+        // rejects it — see PopupBackHandler (popupBackHandler.h).
         closePolicy: Popup.NoAutoClose
         focus: true
-        function handleBackOrEscape(event) {
-            event.accepted = true
-            if (Qt.inputMethod.visible)
-                Qt.inputMethod.hide()
-            else
-                newFolderDialog.reject()
-        }
-        Keys.onEscapePressed: (event) => handleBackOrEscape(event)
-        Keys.onBackPressed: (event) => handleBackOrEscape(event)
 
         readonly property string trimmedName: folderNameField.text.trim()
         readonly property bool nameTaken: trimmedName !== "" &&
