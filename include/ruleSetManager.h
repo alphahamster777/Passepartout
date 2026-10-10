@@ -68,6 +68,10 @@ public:
     // filePath isn't readable as a rule-set .ppset.
     Q_INVOKABLE QVariantMap readSetFromZip(const QString& filePath);
 
+    // Every image/audio theory block's path across all rule sets — see
+    // RecSetManager::pruneImportCache().
+    QStringList mediaPaths() const;
+
     // ── Called by RecSetManager's folder-orchestration methods ─────────────
     // (deleteFolder/renameFolder/moveFolderToFolder/mergeFolderInto/
     // findMergeSetConflicts) so rule sets stay consistent with the shared

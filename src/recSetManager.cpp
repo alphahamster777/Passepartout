@@ -843,6 +843,35 @@ QString RecSetManager::resolveImportedMedia(const QString& cacheBase, const QStr
     return QUrl::fromLocalFile(resolved).toString();
 }
 
+QStringList RecSetManager::mediaPaths() const {
+    QStringList paths;
+    for (const auto& rs : m_recSetVec) {
+        for (int i = 0; i < rs.getWordCount(); ++i) {
+            const auto& w = rs.getWordAt(static_cast<size_t>(i));
+            paths << w.getImagePath() << w.getAudioPath();
+        }
+    }
+    return paths;
+}
+
+int RecSetManager::pruneImportCache(const QStringList& referencedPaths) {
+    const QString root = QDir::cleanPath(importCacheRoot()) + QLatin1Char('/');
+    QSet<QString> referencedDirs;
+    for (const QString& p : referencedPaths) {
+        const QString local = QDir::cleanPath(localPath(p));
+        if (local.startsWith(root))
+            referencedDirs.insert(local.mid(root.size()).section(QLatin1Char('/'), 0, 0));
+    }
+
+    int removed = 0;
+    const QStringList dirs = QDir(root).entryList(QDir::Dirs | QDir::NoDotAndDotDot | QDir::Hidden);
+    for (const QString& dir : dirs) {
+        if (!referencedDirs.contains(dir) && QDir(root + dir).removeRecursively())
+            ++removed;
+    }
+    return removed;
+}
+
 QVariantMap RecSetManager::readSetFromZip(const QString& filePath) {
     QByteArray manifestData;
     {

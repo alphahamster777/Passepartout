@@ -166,6 +166,15 @@ public:
     // otherwise fill the device's storage.
     static constexpr qint64 kMaxImportMediaBytes = 200LL * 1024 * 1024;
 
+    // Every image/audio path any word in any set points at.
+    QStringList mediaPaths() const;
+    // Imported sets keep pointing at their extracted media in
+    // import_cache/<id>/ (nothing copies it elsewhere on save), so a cache
+    // directory can only go once nothing saved references it any more — a
+    // cancelled import, a deleted set, replaced media. Deletes every
+    // import_cache/<id>/ that none of `referencedPaths` lies inside and
+    // returns how many it removed.
+    static int pruneImportCache(const QStringList& referencedPaths);
 
 private:
     QVector<RecSet> m_recSetVec;

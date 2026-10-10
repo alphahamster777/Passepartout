@@ -348,6 +348,19 @@ bool RuleSetManager::isRuleSetZip(const QString& filePath) const {
     return manifest[QStringLiteral("kind")].toString() == QLatin1String("ruleset");
 }
 
+QStringList RuleSetManager::mediaPaths() const {
+    QStringList paths;
+    for (const auto& rs : m_ruleSetVec) {
+        for (const auto& blockVar : rs.getTheory().value(QStringLiteral("blocks")).toList()) {
+            const QVariantMap block = blockVar.toMap();
+            const QString kind = block.value(QStringLiteral("kind")).toString();
+            if (kind == QLatin1String("image") || kind == QLatin1String("audio"))
+                paths << block.value(QStringLiteral("value")).toString();
+        }
+    }
+    return paths;
+}
+
 QVariantMap RuleSetManager::readSetFromZip(const QString& filePath) {
     QByteArray manifestData;
     {

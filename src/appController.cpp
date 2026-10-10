@@ -1,6 +1,7 @@
 #include "appController.h"
 #include "languageHelper.h"
 
+#include <QFile>
 #include <QSettings>
 #include <QTranslator>
 #include <QLocale>
@@ -65,8 +66,17 @@ bool AppController::loadData() {
     // Rule sets are a newer, separate file — its absence (e.g. on first
     // run, or an install predating this feature) isn't a load failure the
     // way a missing/corrupt wordsets.json would be.
-    m_ruleSetManager.loadFromJson(ruleDataFilePath());
-    return m_recSetManager.loadFromJson(dataFilePath());
+    const bool rulesOk = m_ruleSetManager.loadFromJson(ruleDataFilePath())
+                         || !QFile::exists(ruleDataFilePath());
+    const bool wordsLoaded = m_recSetManager.loadFromJson(dataFilePath());
+    const bool wordsOk = wordsLoaded || !QFile::exists(dataFilePath());
+
+    // Only with everything saved actually in memory — a file that exists
+    // but failed to parse may still reference import_cache media, and
+    // pruning against an incomplete picture would delete it for good.
+    if (rulesOk && wordsOk)
+        RecSetManager::pruneImportCache(m_recSetManager.mediaPaths() + m_ruleSetManager.mediaPaths());
+    return wordsLoaded;
 }
 
 int AppController::spellingStrictness() const {
