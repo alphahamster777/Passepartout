@@ -6,6 +6,7 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QSaveFile>
 
 #include <algorithm>
 #include <random>
@@ -87,9 +88,11 @@ void FlashCardController::saveProgress() {
     }
     root[QStringLiteral("flashCard")] = fc;
 
-    QFile wf(path);
-    if (wf.open(QIODevice::WriteOnly | QIODevice::Truncate))
+    QSaveFile wf(path);
+    if (wf.open(QIODevice::WriteOnly)) {
         wf.write(QJsonDocument(root).toJson());
+        wf.commit();
+    }
 
     notifyProgressSaved();
 }

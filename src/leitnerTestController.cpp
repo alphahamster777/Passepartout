@@ -6,6 +6,7 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QSaveFile>
 #include <QStandardPaths>
 
 #include <algorithm>
@@ -73,9 +74,11 @@ void LeitnerTestController::saveProgress() {
     leit[QStringLiteral("mcPhase")] = m_leitnerMCPhase;
     root[leitnerKey()]              = leit;
 
-    QFile wf(path);
-    if (wf.open(QIODevice::WriteOnly | QIODevice::Truncate))
+    QSaveFile wf(path);
+    if (wf.open(QIODevice::WriteOnly)) {
         wf.write(QJsonDocument(root).toJson());
+        wf.commit();
+    }
 
     notifyProgressSaved();
 }

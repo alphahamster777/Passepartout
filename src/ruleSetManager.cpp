@@ -6,6 +6,7 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QSaveFile>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QJsonArray>
@@ -238,11 +239,14 @@ bool RuleSetManager::saveAllToJson(const QString& filePath) {
     root["version"] = 1;
     root["sets"]    = setsArr;
 
-    QFile file(localPath(filePath));
-    if (!file.open(QIODevice::WriteOnly | QIODevice::Truncate))
+    // QSaveFile writes to a temp file and renames it over the old one on
+    // commit(), so being killed mid-save (routine on Android) leaves the
+    // previous complete file in place instead of a truncated one.
+    QSaveFile file(localPath(filePath));
+    if (!file.open(QIODevice::WriteOnly))
         return false;
     file.write(QJsonDocument(root).toJson());
-    return true;
+    return file.commit();
 }
 
 bool RuleSetManager::loadFromJson(const QString& filePath) {

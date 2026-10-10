@@ -4,6 +4,7 @@
 #include <private/qzipreader_p.h>
 #include <private/qzipwriter_p.h>
 #include <QFileInfo>
+#include <QSaveFile>
 #include <QPair>
 #include <QUuid>
 
@@ -666,11 +667,14 @@ bool RecSetManager::saveAllToJson(const QString& filePath) {
     root["sets"]    = setsArr;
     root["order"]   = orderObj;
 
-    QFile file(localPath(filePath));
-    if (!file.open(QIODevice::WriteOnly | QIODevice::Truncate))
+    // QSaveFile writes to a temp file and renames it over the old one on
+    // commit(), so being killed mid-save (routine on Android) leaves the
+    // previous complete file in place instead of a truncated one.
+    QSaveFile file(localPath(filePath));
+    if (!file.open(QIODevice::WriteOnly))
         return false;
     file.write(QJsonDocument(root).toJson());
-    return true;
+    return file.commit();
 }
 
 bool RecSetManager::loadFromJson(const QString& filePath) {

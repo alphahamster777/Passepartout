@@ -6,6 +6,7 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QSaveFile>
 #include <QRegularExpression>
 #include <QSettings>
 #include <QStandardPaths>
@@ -236,9 +237,11 @@ void BaseTestController::resetTestProgress(QObject* manager, int idx, int testTy
         if (!key.isEmpty()) root.remove(key);
     }
 
-    QFile wf(path);
-    if (wf.open(QIODevice::WriteOnly | QIODevice::Truncate))
+    QSaveFile wf(path);
+    if (wf.open(QIODevice::WriteOnly)) {
         wf.write(QJsonDocument(root).toJson());
+        wf.commit();
+    }
 }
 
 // ── getUnfinishedCount ────────────────────────────────────────────────────────
