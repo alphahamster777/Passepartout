@@ -298,22 +298,28 @@ target_include_directories(AiRuleSetShared
 )
 target_link_libraries(AiRuleSetShared PRIVATE Qt6::Core)
 
-qt_add_qml_module(GeminiHelper
-    URI GeminiHelper
-    VERSION 1.0
-    RESOURCE_PREFIX /
-    SOURCES
-    ${CMAKE_SOURCE_DIR}/include/geminiHelper.h
-    ${CMAKE_SOURCE_DIR}/src/geminiHelper.cpp
-    OUTPUT_DIRECTORY
-      "${CMAKE_BINARY_DIR}/GeminiHelper"
-)
+# GeminiHelper calls Gemini directly with a user-supplied API key kept in
+# plain QSettings — fine for local testing, never something to ship. No QML
+# imports it, so it's opt-in: -DPASSEPARTOUT_DEV_GEMINI=ON.
+option(PASSEPARTOUT_DEV_GEMINI "Build the direct-to-Gemini GeminiHelper module (local testing only)" OFF)
+if(PASSEPARTOUT_DEV_GEMINI)
+    qt_add_qml_module(GeminiHelper
+        URI GeminiHelper
+        VERSION 1.0
+        RESOURCE_PREFIX /
+        SOURCES
+        ${CMAKE_SOURCE_DIR}/include/geminiHelper.h
+        ${CMAKE_SOURCE_DIR}/src/geminiHelper.cpp
+        OUTPUT_DIRECTORY
+          "${CMAKE_BINARY_DIR}/GeminiHelper"
+    )
 
-target_include_directories(GeminiHelper
-    PUBLIC ${CMAKE_SOURCE_DIR}/include
-)
+    target_include_directories(GeminiHelper
+        PUBLIC ${CMAKE_SOURCE_DIR}/include
+    )
 
-target_link_libraries(GeminiHelper PRIVATE Qt6::Core Qt6::Network AiWordSetShared ContentFilter)
+    target_link_libraries(GeminiHelper PRIVATE Qt6::Core Qt6::Network AiWordSetShared ContentFilter)
+endif()
 
 qt_add_qml_module(FirebaseAiHelper
     URI FirebaseAiHelper
@@ -573,8 +579,9 @@ elseif(ANDROID)
     FetchContent_Declare(
         android_openssl
         GIT_REPOSITORY https://github.com/KDAB/android_openssl.git
-        GIT_TAG        master
-        GIT_SHALLOW    TRUE
+        # Pinned: a moving branch would let an upstream change silently alter
+        # the TLS libraries shipped in a release build.
+        GIT_TAG        b71f1470962019bd89534a2919f5925f93bc5779
     )
     FetchContent_MakeAvailable(android_openssl)
     include("${android_openssl_SOURCE_DIR}/android_openssl.cmake")
