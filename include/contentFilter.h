@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QString>
+#include <QStringList>
 
 // Client-side blocklist of sexual/profane terms, used to keep Google Play's
 // Sexual Content and Profanity policy from being tripped by content the app
@@ -13,7 +14,8 @@
 // is also what the Cloud Function behind FirebaseAiHelper reads (see
 // functions/main.py's _contains_restricted) — CMake embeds that same file
 // into this library at build time, so there's only ever one list to edit.
-// The normalization here must stay identical to main.py's _normalize().
+// The normalization here must stay identical to main.py's _normalize_tokens()
+// (checked by tests/test_backend_parity.py).
 //
 // A false positive only costs a missing auto-image or a refused AI theme, so
 // the lists deliberately err on the side of blocking.
@@ -35,5 +37,11 @@ enum class Scope {
 // anywhere inside it (catches compounds like "pornstar" and scripts with no
 // word spacing, like Chinese/Japanese/Thai).
 bool containsRestrictedTerm(const QString& text, Scope scope = Scope::Strict);
+
+// The word tokens `text` is matched as: NFKD, combining marks stripped,
+// casefolded (ß → ss), a few leetspeak digits/symbols mapped to letters,
+// then split on anything that isn't a letter/digit. Must produce exactly
+// what functions/main.py's _normalize_tokens() does for the same input.
+QStringList normalizedTokens(const QString& text);
 
 }

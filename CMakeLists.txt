@@ -596,3 +596,11 @@ install(TARGETS appPassepartout
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
+
+if(NOT ANDROID)
+    option(PASSEPARTOUT_BUILD_TESTS "Build the desktop unit tests (see tests/CMakeLists.txt)" ON)
+    if(PASSEPARTOUT_BUILD_TESTS)
+        enable_testing()
+        add_subdirectory(tests)
+    endif()
+endif()

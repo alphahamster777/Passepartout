@@ -10,10 +10,6 @@
 
 namespace ContentFilter {
 
-namespace {
-
-// Mirrors functions/main.py's _normalize() — keep both identical, or the
-// shared term list will match differently on each side.
 QStringList normalizedTokens(const QString& text) {
     const QString decomposed = text.normalized(QString::NormalizationForm_KD);
     QString folded;
@@ -48,6 +44,8 @@ QStringList normalizedTokens(const QString& text) {
         tokens.append(current);
     return tokens;
 }
+
+namespace {
 
 struct Terms {
     QSet<QString> words;
