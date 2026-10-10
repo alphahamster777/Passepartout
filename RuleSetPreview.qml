@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import QtMultimedia
 import AppController
 
 Page {
@@ -16,15 +15,6 @@ Page {
     property int questionCount: 0
     readonly property var theoryBlocks: theory.blocks || []
 
-    MediaPlayer {
-        id: audioPlayer
-        audioOutput: AudioOutput {}
-        onPlaybackStateChanged: {
-            if (playbackState === MediaPlayer.StoppedState)
-                page.playingPath = ""
-        }
-    }
-    property string playingPath: ""
 
     // Stable handle to the rule controller itself (see
     // rootScope.ruleTestControllerRef in Main.qml) — initializing it here
@@ -292,71 +282,11 @@ Page {
                         wrapMode: Text.WordWrap
                     }
 
-                    // Text/photo/audio blocks in the exact order the creator
-                    // arranged them in. A single delegate with
-                    // visible-toggled children, rather than a Loader
-                    // swapping components — Loader's implicit resize-to-item
-                    // behavior doesn't respect Layout.* size hints on the
-                    // loaded item, which left images collapsed to 0x0 and
-                    // invisible.
-                    Repeater {
-                        model: page.theoryBlocks
-                        delegate: Item {
-                            id: blockDelegate
-                            required property var modelData
-                            Layout.fillWidth: true
-                            implicitHeight: blockDelegate.modelData.kind === "image" ? (blockDelegate.modelData.imgHeight || 200)
-                                : blockDelegate.modelData.kind === "audio" ? blockAudioRow.implicitHeight
-                                : blockTextLabel.implicitHeight
-
-                            Label {
-                                id: blockTextLabel
-                                visible: blockDelegate.modelData.kind === "text"
-                                width: blockDelegate.width
-                                text: blockDelegate.modelData.value || ""
-                                color: "#2c3e50"
-                                font.pixelSize: 14
-                                wrapMode: Text.WordWrap
-                            }
-                            Rectangle {
-                                visible: blockDelegate.modelData.kind === "image"
-                                width: blockDelegate.width
-                                height: blockDelegate.modelData.imgHeight || 200
-                                radius: 8
-                                color: "#f0f4f8"
-                                clip: true
-                                Image {
-                                    anchors.fill: parent
-                                    source: blockDelegate.modelData.value || ""
-                                    fillMode: Image.PreserveAspectFit
-                                    autoTransform: true
-                                }
-                            }
-                            RowLayout {
-                                id: blockAudioRow
-                                visible: blockDelegate.modelData.kind === "audio"
-                                width: blockDelegate.width
-                                spacing: 8
-                                ToolButton {
-                                    text: page.playingPath === blockDelegate.modelData.value ? "■" : "▶"
-                                    onClicked: {
-                                        if (page.playingPath === blockDelegate.modelData.value) {
-                                            audioPlayer.stop()
-                                            page.playingPath = ""
-                                        } else {
-                                            audioPlayer.source = blockDelegate.modelData.value
-                                            audioPlayer.play()
-                                            page.playingPath = blockDelegate.modelData.value
-                                        }
-                                    }
-                                }
-                                Label {
-                                    text: qsTr("Audio clip")
-                                    font.pixelSize: 13
-                                    color: "#2c3e50"
-                                }
-                            }
-                        }
+                    TheoryBlocksView {
+                        Layout.fillWidth: true
+                        visible: page.theoryBlocks.length > 0
+                        blocks: page.theoryBlocks
+                        textPixelSize: 14
                     }
                 }
             }
