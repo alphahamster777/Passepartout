@@ -86,8 +86,8 @@ Page {
             // replace), so there's no less-surprising alternative to
             // "Generate" fully populating the page.
             if (page.ruleSetName.trim() === "")
-                page.ruleSetName = aiThemeField.text.trim()
-            page.aiGeneratedTheme = aiThemeField.text.trim()
+                page.ruleSetName = aiGeneratorPopup.themeText.trim()
+            page.aiGeneratedTheme = aiGeneratorPopup.themeText.trim()
             page.aiGeneratedContent = JSON.stringify(ruleSet)
             page.hydrateTheoryBlocks(theoryBlocksModel, ruleSet.theory || {})
             ruleSetModel.clear()
@@ -548,644 +548,130 @@ Page {
         onAccepted: page.importFromPath(selectedFile.toString())
     }
 
-    // A labeled +/- count control for one question type in the AI generator
-    // popup below — pulled out as an inline component since the popup needs
-    // four of these (one per question type the app supports) and the
-    // SpinBox's custom indicator styling is too much to repeat four times
-    // inline. Must be declared at this top level (a direct child of the
-    // root Page) — QML inline components aren't allowed nested inside an
-    // arbitrary Item.
-    component AiTypeCountSpin: RowLayout {
-        id: countRow
-        property alias label: countLabel.text
-        property alias value: countSpin.value
-        // Property aliases (value, above) proxy the underlying property
-        // itself, including its own valueChanged, but not a differently-
-        // named signal like the inner SpinBox's valueModified — forwarded
-        // explicitly so callers can persist only user-driven changes, not
-        // the initial value binding settling in.
-        signal valueModified()
-        width: parent ? parent.width : implicitWidth
-        spacing: 10
-
-        Label {
-            id: countLabel
-            font.pixelSize: 12; color: "#2c3e50"
-            Layout.fillWidth: true
-        }
-        SpinBox {
-            id: countSpin
-            from: 0; to: 20
-            onValueModified: countRow.valueModified()
-            editable: true
-            font.pixelSize: 14
-            implicitWidth: 140
-            implicitHeight: 40
-
-            contentItem: TextInput {
-                anchors {
-                    left: parent.left; leftMargin: 36
-                    right: parent.right; rightMargin: 36
-                    verticalCenter: parent.verticalCenter
-                }
-                text: countSpin.textFromValue(countSpin.value, countSpin.locale)
-                font: countSpin.font
-                color: "#2c3e50"
-                horizontalAlignment: Qt.AlignHCenter
-                verticalAlignment: Qt.AlignVCenter
-                readOnly: !countSpin.editable
-                validator: countSpin.validator
-                inputMethodHints: Qt.ImhDigitsOnly
-            }
-            up.indicator: Rectangle {
-                x: countSpin.width - width
-                width: 36
-                height: countSpin.height
-                radius: 8
-                color: countSpin.up.pressed ? "#7d3c98" : "#9b59b6"
-                Text { text: "+"; anchors.centerIn: parent; color: "white"; font.pixelSize: 16; font.bold: true }
-            }
-            down.indicator: Rectangle {
-                x: 0
-                width: 36
-                height: countSpin.height
-                radius: 8
-                color: countSpin.down.pressed ? "#7d3c98" : "#9b59b6"
-                Text { text: "−"; anchors.centerIn: parent; color: "white"; font.pixelSize: 16; font.bold: true }
-            }
-            background: Rectangle {
-                radius: 8
-                color: "#faf6fc"
-                border.color: "#e7d5ef"
-            }
-        }
-    }
-
     // ── AI generator language picker popup ───────────────────────────────────
-    // Same widget as CreatingRecSet.qml's languagePickerPopup, adapted for
-    // this page's two targets ("term"/"explanation") in place of that file's
+    // Two targets ("term"/"explanation") in place of CreatingRecSet.qml's
     // "card"/"aiFrom"/"aiTo" three — a rule set has no per-card language of
     // its own to edit, only the generator's two picks.
-    Popup {
+    LanguagePickerPopup {
         id: ruleLanguagePickerPopup
-        anchors.centerIn: Overlay.overlay
-        width: Math.min(parent.width - 32, 340)
-        padding: 0
-        modal: true
-        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
-
-        onOpened: Qt.callLater(function() {
-            var entries = page.langEntries
-            var currentId = page.langPickerCurrentId
-            for (var i = 0; i < entries.length; ++i) {
-                if (entries[i].id === currentId) {
-                    var itemH = 52
-                    var targetY = i * itemH
-                    var center = targetY - (ruleLangFlick.height - itemH) / 2
-                    ruleLangFlick.contentY = Math.max(0,
-                        Math.min(center, Math.max(0, ruleLangFlick.contentHeight - ruleLangFlick.height)))
-                    break
-                }
-            }
-        })
-
-        background: Rectangle { radius: 14; color: "white"; layer.enabled: true }
-
-        contentItem: Column {
-            // Same styling as CreatingRecSet.qml's languagePickerPopup (and,
-            // in turn, SetDirMenu.qml's interfaceLanguagePopup) — RTL
-            // language names kept left-to-right ordered against the flag/
-            // checkmark regardless.
-            LayoutMirroring.enabled: false
-            LayoutMirroring.childrenInherit: true
-            Rectangle {
-                width: ruleLanguagePickerPopup.availableWidth
-                height: 52
-                color: "#2c3e50"
-                radius: 14
-                Rectangle {
-                    anchors { bottom: parent.bottom; left: parent.left; right: parent.right }
-                    height: 14; color: "#2c3e50"
-                }
-                Label {
-                    anchors.centerIn: parent
-                    // "Topic Language" — the language of the grammar topic
-                    // being practiced (the generated sentences/options/
-                    // answers), not to be confused with "Explanation
-                    // Language" (the theory paragraphs' own language). Was
-                    // "Grammar Term Language", which read as "the language
-                    // of a single vocabulary term" rather than what this
-                    // actually governs.
-                    text: page.langPickerTarget === "term" ? qsTr("Topic Language") : qsTr("Explanation Language")
-                    font.pixelSize: 16; font.bold: true; color: "white"
-                }
-            }
-
-            Flickable {
-                id: ruleLangFlick
-                width: ruleLanguagePickerPopup.availableWidth
-                height: Math.min(ruleLangCol.implicitHeight,
-                                 (Overlay.overlay ? Overlay.overlay.height * 0.65 : 380) - 52 - 52)
-                contentHeight: ruleLangCol.implicitHeight
-                clip: true
-
-                Column {
-                    id: ruleLangCol
-                    width: ruleLangFlick.width
-
-                    Repeater {
-                        model: page.langEntries
-                        delegate: ItemDelegate {
-                            width: ruleLangCol.width
-                            height: 52
-                            required property int index
-                            required property var modelData
-
-                            readonly property bool isCurrent: modelData.id === page.langPickerCurrentId
-
-                            background: Rectangle {
-                                color: isCurrent ? "#eaf4fb"
-                                     : parent.pressed ? "#f0f4f8" : "white"
-                                Rectangle {
-                                    anchors { bottom: parent.bottom; left: parent.left; right: parent.right }
-                                    height: 1; color: "#ececec"
-                                }
-                            }
-                            contentItem: RowLayout {
-                                anchors { fill: parent; leftMargin: 16; rightMargin: 12 }
-                                spacing: 10
-                                // See CreatingRecSet.qml's languagePickerPopup
-                                // for why this is an Image/Label pair rather
-                                // than a plain Label.
-                                Item {
-                                    implicitWidth: 24; implicitHeight: 20
-                                    Image {
-                                        anchors.fill: parent
-                                        visible: modelData.flagImage !== ""
-                                        source: modelData.flagImage
-                                        fillMode: Image.PreserveAspectFit
-                                    }
-                                    Label {
-                                        anchors.centerIn: parent
-                                        visible: modelData.flagImage === ""
-                                        text: modelData.flag
-                                        font.pixelSize: 20
-                                    }
-                                }
-                                Label {
-                                    Layout.fillWidth: true
-                                    // Each language's own name for itself —
-                                    // see CreatingRecSet.qml's
-                                    // languagePickerPopup for the same
-                                    // "Not selected" exception (it isn't a
-                                    // language; displayName() would return
-                                    // its untranslated English literal).
-                                    text: modelData.id === LanguageHelper.NotSelected
-                                        ? modelData.name
-                                        : LanguageHelper.displayName(modelData.id)
-                                    color: isCurrent ? "#3498db" : "#2c3e50"
-                                    font.pixelSize: 15
-                                    font.bold: isCurrent
-                                    horizontalAlignment: Text.AlignLeft
-                                    verticalAlignment: Text.AlignVCenter
-                                }
-                                Label {
-                                    visible: isCurrent
-                                    text: "✓"
-                                    color: "#3498db"
-                                    font.pixelSize: 14
-                                }
-                            }
-                            onClicked: {
-                                if (page.langPickerTarget === "term") {
-                                    page.aiTermLanguageId = modelData.id
-                                    AppController.aiRuleSetTopicLanguage = modelData.id
-                                } else {
-                                    page.aiExplanationLanguageId = modelData.id
-                                    AppController.defaultMeaningLanguage = modelData.id
-                                }
-                                ruleLanguagePickerPopup.close()
-                            }
-                        }
-                    }
-                }
-            }
-
-            Rectangle { width: ruleLanguagePickerPopup.availableWidth; height: 1; color: "#ececec" }
-            ItemDelegate {
-                width: ruleLanguagePickerPopup.availableWidth
-                height: 50
-                background: Rectangle { color: parent.pressed ? "#f0f4f8" : "white"; radius: 14 }
-                contentItem: Text {
-                    text: qsTr("Cancel"); color: "#e74c3c"
-                    font.pixelSize: 15; font.bold: true
-                    horizontalAlignment: Text.AlignHCenter
-                    verticalAlignment: Text.AlignVCenter
-                }
-                onClicked: ruleLanguagePickerPopup.close()
+        // "Topic Language" — the language of the grammar topic being
+        // practiced (the generated sentences/options/answers), not to be
+        // confused with "Explanation Language" (the theory paragraphs' own
+        // language). Was "Grammar Term Language", which read as "the
+        // language of a single vocabulary term" rather than what this
+        // actually governs.
+        title: page.langPickerTarget === "term" ? qsTr("Topic Language") : qsTr("Explanation Language")
+        entries: page.langEntries
+        currentId: page.langPickerCurrentId
+        onLanguagePicked: (languageId) => {
+            if (page.langPickerTarget === "term") {
+                page.aiTermLanguageId = languageId
+                AppController.aiRuleSetTopicLanguage = languageId
+            } else {
+                page.aiExplanationLanguageId = languageId
+                AppController.defaultMeaningLanguage = languageId
             }
         }
     }
 
     // ── AI Rule Set Generator popup ──────────────────────────────────────────
-    // Mirrors CreatingRecSet.qml's "AI Word Set Generator" popup closely (same
-    // sizing/keyboard-avoidance approach, same footer/quota-line layout, same
-    // language-picker pattern) — one +/- count per question type
-    // (AiTypeCountSpin above) in place of a single "Number of words".
-    Popup {
+    // One +/- count per question type in place of CreatingRecSet.qml's
+    // single "Number of words".
+    AiGeneratorPopup {
         id: aiGeneratorPopup
-        readonly property bool keyboardUp: Qt.inputMethod.visible
-        readonly property real overlayHeight: Overlay.overlay ? Overlay.overlay.height : 640
-        // Read from the enclosing Page (not this Popup itself — positioning
-        // a item from its own SafeArea is a binding loop, see Qt's SafeArea
-        // docs and this same trick elsewhere, e.g. SetDirMenu.qml).
-        readonly property real safeOverlayHeight:
-            overlayHeight - page.SafeArea.margins.top - page.SafeArea.margins.bottom
-        readonly property real visibleAreaHeight: keyboardUp ? safeOverlayHeight * 0.55 : safeOverlayHeight * 0.92
-
-        // Centered via the same anchor RuleTest.qml's theoryPopup already
-        // centers itself with successfully. Popup only supports this one
-        // anchor line — no horizontalCenter/verticalCenter/*Offset
-        // sub-properties; assigning anchors.verticalCenterOffset here
-        // crashed the whole app at load with "Cannot assign to non-existent
-        // property" — so there's no way to bias the center toward the safe
-        // area specifically the way a hand-rolled "y" (this popup's earlier
-        // approach, which didn't actually land centered on-device either)
-        // would. It centers on the full overlay's middle instead; the
-        // height cap below (visibleAreaHeight, built from the safe area) is
-        // what actually keeps it clear of system chrome.
-        anchors.centerIn: Overlay.overlay
-        width: Math.min(parent.width - 32, 380)
-        // Driven directly off the inner Column's own implicitHeight rather
-        // than this Popup's (indirectly derived through the ScrollView
-        // contentItem) — more reliable than trusting that to propagate
-        // correctly, and it's what actually needs to fit/overflow here.
-        height: Math.min(aiPopupColumn.implicitHeight, visibleAreaHeight)
-        padding: 0
-        modal: true
-        // No automatic close: a plain CloseOnPressOutside let a scroll/drag
-        // that starts inside the popup's own ScrollView (e.g. reaching the
-        // Generate button past the keyboard) get misread as an outside tap
-        // and dismiss the whole dialog, losing whatever the creator had
-        // typed. Escape/Back is handled manually below instead of via
-        // CloseOnEscape, so the first back-press while the keyboard is up
-        // only dismisses the keyboard (standard Android behavior) rather
-        // than closing the dialog outright.
-        closePolicy: Popup.NoAutoClose
-        focus: true
-        function handleBackOrEscape(event) {
-            event.accepted = true
-            if (keyboardUp)
-                Qt.inputMethod.hide()
-            else
-                aiGeneratorPopup.close()
-        }
-        Keys.onEscapePressed: (event) => handleBackOrEscape(event)
-        Keys.onBackPressed: (event) => handleBackOrEscape(event)
+        title: qsTr("✨ AI Rule Set Generator")
+        themeCaption: qsTr("🎯 Rule/topic to explain")
+        themePlaceholder: qsTr("Describe the rule you want — e.g. \"present simple vs present continuous\" or \"third conditional sentences\"…")
+        remaining: FirebaseAiHelper.ruleRemaining
+        monthlyLimit: FirebaseAiHelper.ruleMonthlyLimit
+        resetText: page.formatResetTime(FirebaseAiHelper.ruleResetAt)
+        errorText: page.aiError
+        generating: page.aiGenerating
+        canGenerate: (aiGapCountSpin.value + aiMcCountSpin.value
+                      + aiComboCountSpin.value + aiDragdropCountSpin.value) > 0
+        safeTop: page.SafeArea.margins.top
+        safeBottom: page.SafeArea.margins.bottom
         // Closing while a request is in flight (Cancel, Escape/Back once the
         // keyboard's already down) must abort it — otherwise the dialog just
         // disappears while Gemini keeps "generating" forever in the background,
         // and reopening it shows a stuck, unresponsive Generate button.
         onClosed: if (page.aiGenerating) page.aiBackend.cancelRuleGeneration()
         onOpened: FirebaseAiHelper.refreshRuleQuota()
-
-        // While the keyboard is up, anchors.centerIn above would put the
-        // popup right behind it — pin it near the top instead. A Binding
-        // (rather than a second "y:" declared directly alongside
-        // anchors.centerIn, which QML would just let one of the two
-        // permanently win, with no way back once the other's condition
-        // changes) is the documented way to temporarily override a property
-        // an anchor already drives: it cleanly restores anchors.centerIn's
-        // own position the moment the keyboard goes back down.
-        Binding {
-            target: aiGeneratorPopup
-            property: "y"
-            value: page.SafeArea.margins.top + 16
-            when: aiGeneratorPopup.keyboardUp
+        onGenerateRequested: (theme) => {
+            page.aiError = ""
+            page.aiBackend.generateRuleSet(theme,
+                aiGapCountSpin.value, aiMcCountSpin.value,
+                aiComboCountSpin.value, aiDragdropCountSpin.value,
+                page.aiTermLanguageId, page.aiExplanationLanguageId,
+                page.aiIncludeTheory)
         }
 
-        background: Rectangle {
-            radius: 18
-            color: "white"
-            layer.enabled: true
-            border.color: "#e7d5ef"
-            border.width: 1
+        RowLayout {
+            width: parent.width
+            spacing: 10
+            AiLanguageField {
+                caption: "🗣️ " + qsTr("Topic language")
+                languageId: page.aiTermLanguageId
+                onClicked: {
+                    page.langPickerTarget = "term"
+                    page.langPickerCurrentId = page.aiTermLanguageId
+                    ruleLanguagePickerPopup.open()
+                }
+            }
+            AiLanguageField {
+                caption: "💡 " + qsTr("Explanation language")
+                languageId: page.aiExplanationLanguageId
+                // Moot while "Explain grammar" is off — nothing will be
+                // generated to translate.
+                enabled: page.aiIncludeTheory
+                opacity: page.aiIncludeTheory ? 1 : 0.4
+                onClicked: {
+                    page.langPickerTarget = "explanation"
+                    page.langPickerCurrentId = page.aiExplanationLanguageId
+                    ruleLanguagePickerPopup.open()
+                }
+            }
         }
 
-        contentItem: ScrollView {
-            id: aiPopupScrollView
-            clip: true
-            contentWidth: availableWidth
-            // ScrollView doesn't measure a positioner-style child's
-            // scrollable extent on its own — without an explicit
-            // contentHeight it can't tell its content is taller than the
-            // popup, so nothing here actually scrolled and this popup's own
-            // height/implicitHeight (see aiGeneratorPopup's "height" binding
-            // below) came out wrong, letting the whole dialog render taller
-            // than the screen with its Generate/Cancel row overflowing off
-            // the bottom instead of being reachable by scrolling.
-            contentHeight: aiPopupColumn.implicitHeight
-
-            Column {
-            id: aiPopupColumn
-            width: aiPopupScrollView.availableWidth
-
-            // ── Gradient header ──────────────────────────────────────────────
-            Rectangle {
-                width: parent.width
-                height: 68
-                radius: 18
-                gradient: Gradient {
-                    GradientStop { position: 0.0; color: "#a55cc2" }
-                    GradientStop { position: 1.0; color: "#8e44ad" }
-                }
-                Rectangle {
-                    anchors { bottom: parent.bottom; left: parent.left; right: parent.right }
-                    height: 18; color: "#8e44ad"
-                }
-                Column {
-                    anchors.centerIn: parent
-                    spacing: 2
-                    Label {
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        text: qsTr("✨ AI Rule Set Generator")
-                        font.pixelSize: 17; font.bold: true; color: "white"
-                    }
-                    Label {
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        text: qsTr("Powered by Gemini")
-                        font.pixelSize: 10; color: "#f3e5f9"
-                    }
-                }
+        CheckBox {
+            id: aiIncludeTheoryCheck
+            width: parent.width
+            text: qsTr("💡 Explain grammar")
+            checked: page.aiIncludeTheory
+            onToggled: {
+                page.aiIncludeTheory = checked
+                AppController.aiRuleSetIncludeTheory = checked
             }
+        }
 
-            Item {
-                width: parent.width
-                implicitHeight: formColumn.implicitHeight + 36
-                height: implicitHeight
-
-                Column {
-                    id: formColumn
-                    anchors { left: parent.left; right: parent.right; top: parent.top; margins: 18 }
-                    spacing: 12
-
-                    Label {
-                        width: parent.width
-                        visible: FirebaseAiHelper.ruleRemaining >= 0
-                        text: "🎟️ " + qsTr("%1 of %2 generations left this month — resets %3")
-                              .arg(FirebaseAiHelper.ruleRemaining)
-                              .arg(FirebaseAiHelper.ruleMonthlyLimit)
-                              .arg(page.formatResetTime(FirebaseAiHelper.ruleResetAt))
-                        font.pixelSize: 11
-                        color: "#7f8c8d"
-                        wrapMode: Text.WordWrap
-                    }
-
-                    Label {
-                        width: parent.width
-                        text: qsTr("AI can make mistakes. Only content suitable for all ages is generated — use 🚩 Report to flag anything inappropriate.")
-                        font.pixelSize: 11
-                        color: "#7f8c8d"
-                        wrapMode: Text.WordWrap
-                    }
-
-                    Label {
-                        width: parent.width
-                        text: qsTr("🎯 Rule/topic to explain")
-                        font.pixelSize: 12; font.bold: true; color: "#2c3e50"
-                    }
-                    Rectangle {
-                        width: parent.width
-                        height: 88
-                        radius: 10
-                        color: "#faf6fc"
-                        border.color: aiThemeField.activeFocus ? "#9b59b6" : "#e7d5ef"
-                        border.width: aiThemeField.activeFocus ? 2 : 1
-
-                        ScrollView {
-                            anchors.fill: parent
-                            anchors.margins: 6
-                            clip: true
-                            TextArea {
-                                id: aiThemeField
-                                // TextArea has no maximumLength property (unlike
-                                // TextField) — enforce the cap manually. This is a
-                                // UX nicety only; the Cloud Function is what
-                                // actually enforces it (MAX_THEME_LENGTH).
-                                readonly property int maxLength: 200
-                                placeholderText: qsTr("Describe the rule you want — e.g. \"present simple vs present continuous\" or \"third conditional sentences\"…")
-                                font.pixelSize: 14
-                                color: "#2c3e50"
-                                wrapMode: TextArea.Wrap
-                                selectByMouse: true
-                                background: null
-                                onTextChanged: if (text.length > maxLength) text = text.substring(0, maxLength)
-                            }
-                        }
-                    }
-                    Label {
-                        width: parent.width
-                        horizontalAlignment: Text.AlignRight
-                        text: qsTr("%1/%2").arg(aiThemeField.text.length).arg(aiThemeField.maxLength)
-                        font.pixelSize: 10
-                        color: aiThemeField.text.length >= aiThemeField.maxLength ? "#e74c3c" : "#b8a9c2"
-                    }
-
-                    RowLayout {
-                        width: parent.width
-                        spacing: 10
-                        ColumnLayout {
-                            Layout.fillWidth: true
-                            spacing: 4
-                            Label { text: "🗣️ " + qsTr("Topic language"); font.pixelSize: 11; color: "#7f8c8d" }
-                            Rectangle {
-                                Layout.fillWidth: true
-                                implicitHeight: 34
-                                radius: 8
-                                color: "#faf6fc"
-                                border.color: "#e7d5ef"; border.width: 1
-                                RowLayout {
-                                    anchors { fill: parent; leftMargin: 10; rightMargin: 8 }
-                                    spacing: 2
-                                    Label {
-                                        Layout.fillWidth: true
-                                        text: LanguageHelper.displayName(page.aiTermLanguageId)
-                                        font.pixelSize: 13; color: "#2c3e50"
-                                        elide: Text.ElideRight
-                                        verticalAlignment: Text.AlignVCenter
-                                    }
-                                }
-                                MouseArea {
-                                    anchors.fill: parent
-                                    onClicked: {
-                                        page.langPickerTarget = "term"
-                                        page.langPickerCurrentId = page.aiTermLanguageId
-                                        ruleLanguagePickerPopup.open()
-                                    }
-                                }
-                            }
-                        }
-                        ColumnLayout {
-                            Layout.fillWidth: true
-                            spacing: 4
-                            // Moot while "Explain grammar" is off — nothing
-                            // will be generated to translate.
-                            opacity: page.aiIncludeTheory ? 1 : 0.4
-                            Label { text: "💡 " + qsTr("Explanation language"); font.pixelSize: 11; color: "#7f8c8d" }
-                            Rectangle {
-                                Layout.fillWidth: true
-                                implicitHeight: 34
-                                radius: 8
-                                color: "#faf6fc"
-                                border.color: "#e7d5ef"; border.width: 1
-                                RowLayout {
-                                    anchors { fill: parent; leftMargin: 10; rightMargin: 8 }
-                                    spacing: 2
-                                    Label {
-                                        Layout.fillWidth: true
-                                        text: LanguageHelper.displayName(page.aiExplanationLanguageId)
-                                        font.pixelSize: 13; color: "#2c3e50"
-                                        elide: Text.ElideRight
-                                        verticalAlignment: Text.AlignVCenter
-                                    }
-                                }
-                                MouseArea {
-                                    anchors.fill: parent
-                                    enabled: page.aiIncludeTheory
-                                    onClicked: {
-                                        page.langPickerTarget = "explanation"
-                                        page.langPickerCurrentId = page.aiExplanationLanguageId
-                                        ruleLanguagePickerPopup.open()
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                    CheckBox {
-                        id: aiIncludeTheoryCheck
-                        width: parent.width
-                        text: qsTr("💡 Explain grammar")
-                        checked: page.aiIncludeTheory
-                        onToggled: {
-                            page.aiIncludeTheory = checked
-                            AppController.aiRuleSetIncludeTheory = checked
-                        }
-                    }
-
-                    Label {
-                        width: parent.width
-                        text: qsTr("🔢 Questions per type")
-                        font.pixelSize: 12; font.bold: true; color: "#2c3e50"
-                    }
-                    AiTypeCountSpin {
-                        id: aiGapCountSpin
-                        label: qsTr("📝 Fill in the Gap")
-                        value: AppController.aiRuleSetGapCount
-                        onValueModified: AppController.aiRuleSetGapCount = value
-                    }
-                    AiTypeCountSpin {
-                        id: aiMcCountSpin
-                        label: qsTr("🔘 Multiple Choice")
-                        value: AppController.aiRuleSetMcCount
-                        onValueModified: AppController.aiRuleSetMcCount = value
-                    }
-                    AiTypeCountSpin {
-                        id: aiComboCountSpin
-                        label: qsTr("🔽 Dropdown Choice")
-                        value: AppController.aiRuleSetComboCount
-                        onValueModified: AppController.aiRuleSetComboCount = value
-                    }
-                    AiTypeCountSpin {
-                        id: aiDragdropCountSpin
-                        label: qsTr("🫳 Drag & Drop")
-                        value: AppController.aiRuleSetDragdropCount
-                        onValueModified: AppController.aiRuleSetDragdropCount = value
-                    }
-
-                    Label {
-                        width: parent.width
-                        visible: page.aiError !== ""
-                        text: "⚠ " + page.aiError
-                        color: "#e74c3c"
-                        font.pixelSize: 11
-                        wrapMode: Text.WordWrap
-                    }
-
-                    RowLayout {
-                        width: parent.width
-                        visible: page.aiGenerating
-                        spacing: 8
-                        BusyIndicator {
-                            running: page.aiGenerating
-                            implicitWidth: 22; implicitHeight: 22
-                            Material.accent: "#9b59b6"
-                        }
-                        Label { text: qsTr("Asking Gemini…"); font.pixelSize: 12; color: "#7f8c8d" }
-                    }
-                }
-            }
-
-            Rectangle { width: parent.width; height: 1; color: "#ececec" }
-
-            Row {
-                width: parent.width
-                ItemDelegate {
-                    width: parent.width / 2
-                    height: 52
-                    background: Rectangle { color: parent.pressed ? "#f0f4f8" : "white"; radius: 18 }
-                    contentItem: Text {
-                        text: page.aiGenerating ? qsTr("Cancel request") : qsTr("Cancel")
-                        color: "#e74c3c"
-                        font.pixelSize: 15; font.bold: true
-                        horizontalAlignment: Text.AlignHCenter
-                        verticalAlignment: Text.AlignVCenter
-                    }
-                    // aiGeneratorPopup.onClosed aborts the in-flight request, if any.
-                    onClicked: aiGeneratorPopup.close()
-                }
-                ItemDelegate {
-                    id: generateButton
-                    width: parent.width / 2
-                    height: 52
-                    enabled: !page.aiGenerating && aiThemeField.text.trim() !== ""
-                        && (aiGapCountSpin.value + aiMcCountSpin.value
-                            + aiComboCountSpin.value + aiDragdropCountSpin.value) > 0
-                    background: Item {
-                        Rectangle {
-                            anchors.fill: parent
-                            radius: 18
-                            visible: generateButton.enabled
-                            opacity: generateButton.pressed ? 0.85 : 1.0
-                            gradient: Gradient {
-                                GradientStop { position: 0.0; color: "#a55cc2" }
-                                GradientStop { position: 1.0; color: "#8e44ad" }
-                            }
-                        }
-                        Rectangle {
-                            anchors.fill: parent
-                            radius: 18
-                            color: "#bbb"
-                            visible: !generateButton.enabled
-                        }
-                    }
-                    contentItem: Text {
-                        text: qsTr("✨ Generate"); color: "white"
-                        font.pixelSize: 15; font.bold: true
-                        horizontalAlignment: Text.AlignHCenter
-                        verticalAlignment: Text.AlignVCenter
-                    }
-                    onClicked: {
-                        page.aiError = ""
-                        page.aiBackend.generateRuleSet(aiThemeField.text.trim(),
-                            aiGapCountSpin.value, aiMcCountSpin.value,
-                            aiComboCountSpin.value, aiDragdropCountSpin.value,
-                            page.aiTermLanguageId, page.aiExplanationLanguageId,
-                            page.aiIncludeTheory)
-                    }
-                }
-            }
-            }
+        Label {
+            width: parent.width
+            text: qsTr("🔢 Questions per type")
+            font.pixelSize: 12; font.bold: true; color: "#2c3e50"
+        }
+        AiCountSpin {
+            id: aiGapCountSpin
+            label: qsTr("📝 Fill in the Gap")
+            value: AppController.aiRuleSetGapCount
+            onValueModified: AppController.aiRuleSetGapCount = value
+        }
+        AiCountSpin {
+            id: aiMcCountSpin
+            label: qsTr("🔘 Multiple Choice")
+            value: AppController.aiRuleSetMcCount
+            onValueModified: AppController.aiRuleSetMcCount = value
+        }
+        AiCountSpin {
+            id: aiComboCountSpin
+            label: qsTr("🔽 Dropdown Choice")
+            value: AppController.aiRuleSetComboCount
+            onValueModified: AppController.aiRuleSetComboCount = value
+        }
+        AiCountSpin {
+            id: aiDragdropCountSpin
+            label: qsTr("🫳 Drag & Drop")
+            value: AppController.aiRuleSetDragdropCount
+            onValueModified: AppController.aiRuleSetDragdropCount = value
         }
     }
 

@@ -384,6 +384,7 @@ qt_add_qml_module(appPassepartout
     URI Passepartout
     VERSION 1.0
     QML_FILES Main.qml Results.qml SetDirMenu.qml SpellingTest.qml SetPreviewMenu.qml CreatingRecSet.qml CameraCapture.qml AboutOpenSourcePage.qml LicenseTextPage.qml FlashCard.qml CreatingRuleSet.qml RuleSetPreview.qml RuleTest.qml AiContentNotice.qml
+        LanguagePickerPopup.qml AiCountSpin.qml AiLanguageField.qml AiGeneratorPopup.qml
     IMPORTS LeitnerTestController SpellingTestController FlashCardController RuleTestController LanguageHelper
 )
 
