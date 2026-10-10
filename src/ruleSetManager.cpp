@@ -349,47 +349,29 @@ bool RuleSetManager::isRuleSetZip(const QString& filePath) const {
 }
 
 QVariantMap RuleSetManager::readSetFromZip(const QString& filePath) {
-    QZipReader zip(localPath(filePath));
-    QByteArray manifestData = zip.fileData(QStringLiteral("manifest.json"));
+    QByteArray manifestData;
+    {
+        QZipReader zip(localPath(filePath));
+        manifestData = zip.fileData(QStringLiteral("manifest.json"));
+    }
     if (manifestData.isEmpty())
         return {};
 
     QJsonObject manifest = QJsonDocument::fromJson(manifestData).object();
     QString setName = manifest[QStringLiteral("name")].toString();
 
-    // Extract media files into a unique cache directory under AppDataLocation
-    // — mirrors RecSetManager::readSetFromZip.
-    QString cacheBase = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)
-                        + QStringLiteral("/import_cache/")
-                        + QUuid::createUuid().toString(QUuid::Id128).left(8)
-                        + QStringLiteral("/");
-    QDir().mkpath(cacheBase);
+    // Same untrusted-input handling as RecSetManager::readSetFromZip — see
+    // extractImportMedia()/resolveImportedMedia() in recSetManager.h.
+    const QString cacheBase = RecSetManager::extractImportMedia(filePath);
 
-    for (const auto& entry : zip.fileInfoList()) {
-        if (entry.filePath.startsWith(QLatin1String("media/"))) {
-            QByteArray data = zip.fileData(entry.filePath);
-            if (data.isEmpty()) continue;
-            QString dest = cacheBase + entry.filePath;
-            QDir().mkpath(QFileInfo(dest).absolutePath());
-            QFile out(dest);
-            if (out.open(QIODevice::WriteOnly))
-                out.write(data);
-        }
-    }
-    zip.close();
-
-    // Resolve any local (non-URL) theory image/audio path to its extracted
-    // cache location, same as exportSetToZip embedded it under media/.
     QJsonObject theoryObj = manifest[QStringLiteral("theory")].toObject();
     QVariantList blocks;
     for (const auto& bv : theoryObj[QStringLiteral("blocks")].toArray()) {
         QJsonObject bo = bv.toObject();
         QString kind  = bo[QStringLiteral("kind")].toString();
         QString value = bo[QStringLiteral("value")].toString();
-        if ((kind == QLatin1String("image") || kind == QLatin1String("audio"))
-            && !value.isEmpty() && !isUrl(value)) {
-            value = QUrl::fromLocalFile(cacheBase + value).toString();
-        }
+        if (kind == QLatin1String("image") || kind == QLatin1String("audio"))
+            value = RecSetManager::resolveImportedMedia(cacheBase, value);
         QVariantMap block;
         block[QStringLiteral("kind")]  = kind;
         block[QStringLiteral("value")] = value;

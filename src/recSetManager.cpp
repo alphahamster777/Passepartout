@@ -795,55 +795,78 @@ bool RecSetManager::exportSetToZip(int idx, const QString& filePath) {
     return zip.status() == QZipWriter::NoError;
 }
 
+static QString importCacheRoot() {
+    return QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)
+           + QStringLiteral("/import_cache");
+}
+
+QString RecSetManager::extractImportMedia(const QString& zipPath) {
+    const QString cacheBase = importCacheRoot() + QLatin1Char('/')
+                              + QUuid::createUuid().toString(QUuid::Id128).left(8)
+                              + QStringLiteral("/");
+    QDir().mkpath(cacheBase);
+    const QString base = QDir::cleanPath(cacheBase) + QLatin1Char('/');
+
+    QZipReader zip(localPath(zipPath));
+    qint64 budget = kMaxImportMediaBytes;
+    for (const auto& entry : zip.fileInfoList()) {
+        if (!entry.isFile || !entry.filePath.startsWith(QLatin1String("media/")))
+            continue;
+        // cleanPath resolves "..", so anything still under base after it is
+        // genuinely inside the cache directory.
+        const QString dest = QDir::cleanPath(base + entry.filePath);
+        if (!dest.startsWith(base))
+            continue;
+        if (entry.size > budget)
+            break;
+        const QByteArray data = zip.fileData(entry.filePath);
+        if (data.isEmpty() || data.size() > budget)
+            continue;
+        budget -= data.size();
+        QDir().mkpath(QFileInfo(dest).absolutePath());
+        QFile out(dest);
+        if (out.open(QIODevice::WriteOnly))
+            out.write(data);
+    }
+    return cacheBase;
+}
+
+QString RecSetManager::resolveImportedMedia(const QString& cacheBase, const QString& manifestPath) {
+    if (manifestPath.isEmpty() || isUrl(manifestPath))
+        return manifestPath;
+    if (!manifestPath.startsWith(QLatin1String("media/")))
+        return {};
+    const QString base = QDir::cleanPath(cacheBase) + QLatin1Char('/');
+    const QString resolved = QDir::cleanPath(base + manifestPath);
+    if (!resolved.startsWith(base))
+        return {};
+    return QUrl::fromLocalFile(resolved).toString();
+}
+
 QVariantMap RecSetManager::readSetFromZip(const QString& filePath) {
-    QZipReader zip(localPath(filePath));
-    QByteArray manifestData = zip.fileData(QStringLiteral("manifest.json"));
+    QByteArray manifestData;
+    {
+        QZipReader zip(localPath(filePath));
+        manifestData = zip.fileData(QStringLiteral("manifest.json"));
+    }
     if (manifestData.isEmpty())
         return {};
 
     QJsonObject manifest = QJsonDocument::fromJson(manifestData).object();
     QString setName = manifest[QStringLiteral("name")].toString();
 
-    // Extract media files into a unique cache directory under AppDataLocation
-    QString cacheBase = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)
-                        + QStringLiteral("/import_cache/")
-                        + QUuid::createUuid().toString(QUuid::Id128).left(8)
-                        + QStringLiteral("/");
-    QDir().mkpath(cacheBase);
-
-    // Pre-extract all media/ entries
-    for (const auto& entry : zip.fileInfoList()) {
-        if (entry.filePath.startsWith(QLatin1String("media/"))) {
-            QByteArray data = zip.fileData(entry.filePath);
-            if (data.isEmpty()) continue;
-            QString dest = cacheBase + entry.filePath;
-            QDir().mkpath(QFileInfo(dest).absolutePath());
-            QFile out(dest);
-            if (out.open(QIODevice::WriteOnly))
-                out.write(data);
-        }
-    }
-    zip.close();
+    const QString cacheBase = extractImportMedia(filePath);
 
     QVariantList words;
     for (const auto& wv : manifest[QStringLiteral("words")].toArray()) {
         QJsonObject wo = wv.toObject();
-        QString imgPath = wo[QStringLiteral("imagePath")].toString();
-        QString audPath = wo[QStringLiteral("audioPath")].toString();
-
-        // Resolve relative media paths to absolute cache paths
-        if (!imgPath.isEmpty() && !isUrl(imgPath))
-            imgPath = QUrl::fromLocalFile(cacheBase + imgPath).toString();
-        if (!audPath.isEmpty() && !isUrl(audPath))
-            audPath = QUrl::fromLocalFile(cacheBase + audPath).toString();
-
         QVariantMap w;
         w[QStringLiteral("languageFrom")] = wo[QStringLiteral("exprLangID")].toInt();
         w[QStringLiteral("languageTo")]   = wo[QStringLiteral("hintLangID")].toInt();
         w[QStringLiteral("expression")]   = wo[QStringLiteral("expression")].toString();
         w[QStringLiteral("hint")]         = wo[QStringLiteral("hint")].toString();
-        w[QStringLiteral("audioPath")]    = audPath;
-        w[QStringLiteral("imagePath")]    = imgPath;
+        w[QStringLiteral("audioPath")]    = resolveImportedMedia(cacheBase, wo[QStringLiteral("audioPath")].toString());
+        w[QStringLiteral("imagePath")]    = resolveImportedMedia(cacheBase, wo[QStringLiteral("imagePath")].toString());
         w[QStringLiteral("exampleUsage")] = wo[QStringLiteral("exampleUsage")].toString();
         words.append(w);
     }
@@ -854,68 +877,11 @@ QVariantMap RecSetManager::readSetFromZip(const QString& filePath) {
     return result;
 }
 
-// ── Legacy Binary/XML Export ──────────────────────────────────────────────────
+// ── Legacy XML Import ─────────────────────────────────────────────────────────
 
-static const quint32 k_binaryMagic   = 0x50505354; // "PPST"
-static const quint16 k_binaryVersion = 1;
-
-// bool RecSetManager::exportSetToBinary(int idx, const QString& filePath) {
-//     if (idx < 0 || idx >= m_recSetVec.size())
-//         return false;
-//     QFile file(localPath(filePath));
-//     if (!file.open(QIODevice::WriteOnly | QIODevice::Truncate))
-//         return false;
-//     QDataStream out(&file);
-//     out.setVersion(QDataStream::Qt_6_5);
-//     out << k_binaryMagic << k_binaryVersion;
-//     const auto& rs = m_recSetVec.at(idx);
-//     out << rs.getSetName() << qint32(rs.getWordCount());
-//     for (int i = 0; i < rs.getWordCount(); ++i) {
-//         const auto& w = rs.getWordAt(static_cast<size_t>(i));
-//         out << qint32(w.getExprLanguageID())
-//             << qint32(w.getHintLanguageID())
-//             << w.getExpression()
-//             << w.getHint()
-//             << w.getAudioPath()
-//             << w.getImagePath();
-//     }
-//     return true;
-// }
-
-QVariantMap RecSetManager::readSetFromBinary(const QString& filePath) {
-    QFile file(localPath(filePath));
-    if (!file.open(QIODevice::ReadOnly))
-        return {};
-    QDataStream in(&file);
-    in.setVersion(QDataStream::Qt_6_5);
-    quint32 magic; quint16 version;
-    in >> magic >> version;
-    if (magic != k_binaryMagic)
-        return {};
-    QString setName;
-    qint32 wordCount;
-    in >> setName >> wordCount;
-    QVariantList words;
-    for (int i = 0; i < wordCount; ++i) {
-        qint32 exprLangID, hintLangID;
-        QString expression, hint, audioPath, imagePath;
-        in >> exprLangID >> hintLangID >> expression >> hint >> audioPath >> imagePath;
-        QVariantMap w;
-        w["languageFrom"] = (int)exprLangID;
-        w["languageTo"]   = (int)hintLangID;
-        w["expression"]   = expression;
-        w["hint"]         = hint;
-        w["audioPath"]    = audioPath;
-        w["imagePath"]    = imagePath;
-        w["exampleUsage"] = QString{};
-        words.append(w);
-    }
-    QVariantMap result;
-    result["name"]  = setName;
-    result["words"] = words;
-    return result;
-}
-
+// Old .xml exports stored device-local media paths, which mean nothing on
+// another device and, coming from an untrusted file, could point at the
+// app's private data — only http(s) media survives the import.
 QVariantMap RecSetManager::readSetFromXml(const QString& filePath) {
     QFile file(localPath(filePath));
     if (!file.open(QIODevice::ReadOnly))
@@ -947,8 +913,8 @@ QVariantMap RecSetManager::readSetFromXml(const QString& filePath) {
                 else if (tag == "HintLangID")   w["languageTo"]   = val.toInt();
                 else if (tag == "Expression")   w["expression"]   = val;
                 else if (tag == "Hint")         w["hint"]         = val;
-                else if (tag == "AudioPath")    w["audioPath"]    = val;
-                else if (tag == "ImagePath")    w["imagePath"]    = val;
+                else if (tag == "AudioPath")    w["audioPath"]    = isUrl(val) ? val : QString{};
+                else if (tag == "ImagePath")    w["imagePath"]    = isUrl(val) ? val : QString{};
                 else if (tag == "ExampleUsage") w["exampleUsage"] = val;
             }
             words.append(w);
@@ -961,46 +927,3 @@ QVariantMap RecSetManager::readSetFromXml(const QString& filePath) {
     result["words"] = words;
     return result;
 }
-
-// QString RecSetManager::exportSetToText(int idx) {
-//     if (idx < 0 || idx >= m_recSetVec.size())
-//         return {};
-//     const auto& rs = m_recSetVec.at(idx);
-//     QString result = rs.getSetName() + "\n\n";
-//     for (int i = 0; i < rs.getWordCount(); ++i) {
-//         const auto& w = rs.getWordAt(static_cast<size_t>(i));
-//         result += QString::number(i + 1) + ". " + w.getExpression();
-//         if (!w.getHint().isEmpty())
-//             result += " — " + w.getHint();
-//         result += "\n";
-//     }
-//     return result;
-// }
-
-// bool RecSetManager::exportSetToXml(int idx, const QString& filePath) {
-//     if (idx < 0 || idx >= m_recSetVec.size())
-//         return false;
-//     QFile file(localPath(filePath));
-//     if (!file.open(QIODevice::WriteOnly | QIODevice::Truncate))
-//         return false;
-//     QXmlStreamWriter xml(&file);
-//     xml.setAutoFormatting(true);
-//     xml.writeStartDocument();
-//     const auto& rs = m_recSetVec.at(idx);
-//     xml.writeStartElement("RecSet");
-//     xml.writeAttribute("name", rs.getSetName());
-//     for (int i = 0; i < rs.getWordCount(); ++i) {
-//         const auto& w = rs.getWordAt(static_cast<size_t>(i));
-//         xml.writeStartElement("Word");
-//         xml.writeTextElement("ExprLangID", QString::number(w.getExprLanguageID()));
-//         xml.writeTextElement("HintLangID", QString::number(w.getHintLanguageID()));
-//         xml.writeTextElement("Expression", w.getExpression());
-//         xml.writeTextElement("Hint",       w.getHint());
-//         xml.writeTextElement("AudioPath",  w.getAudioPath());
-//         xml.writeTextElement("ImagePath",  w.getImagePath());
-//         xml.writeEndElement();
-//     }
-//     xml.writeEndElement();
-//     xml.writeEndDocument();
-//     return true;
-// }

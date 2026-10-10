@@ -15,8 +15,6 @@
 #include <QFile>
 #include <QDir>
 #include <QStandardPaths>
-#include <QDataStream>
-#include <QXmlStreamWriter>
 #include <QXmlStreamReader>
 
 #include "dictRec.h"
@@ -147,8 +145,27 @@ public:
 
     // Import a set
     Q_INVOKABLE QVariantMap readSetFromZip(const QString& filePath);
-    Q_INVOKABLE QVariantMap readSetFromBinary(const QString& filePath);
     Q_INVOKABLE QVariantMap readSetFromXml(const QString& filePath);
+
+    // Shared with RuleSetManager::readSetFromZip. A .ppset arrives from
+    // anyone (WhatsApp, Telegram, ...), so neither its entry names nor the
+    // paths its manifest.json points at can be trusted.
+    //
+    // Extracts the zip's media/ entries into a fresh import_cache/<id>/
+    // directory and returns it (with a trailing '/'). An entry whose name
+    // would land outside that directory ("media/../../wordsets.json") is
+    // skipped, as is anything past kMaxImportMediaBytes in total.
+    static QString extractImportMedia(const QString& zipPath);
+    // Turns a manifest media path into what the set should store: an
+    // http(s) URL as-is, a "media/..." path as a file:// URL inside
+    // cacheBase, and anything else (absolute paths, file:// URLs, "../")
+    // as "" — otherwise a crafted manifest could point at the app's own
+    // private files and a later re-export would embed them.
+    static QString resolveImportedMedia(const QString& cacheBase, const QString& manifestPath);
+    // Total uncompressed media one import may extract — a zip bomb would
+    // otherwise fill the device's storage.
+    static constexpr qint64 kMaxImportMediaBytes = 200LL * 1024 * 1024;
+
 
 private:
     QVector<RecSet> m_recSetVec;
