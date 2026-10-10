@@ -232,9 +232,63 @@ def build_prompt(theme: str, from_lang: str, to_lang: str, word_count: int) -> s
         f'"expression" must be a single word or short phrase in {from_lang}.\n'
         f'"hint" must be its translation or definition in {to_lang}.\n'
         f'"exampleUsage" must be one short example sentence in {from_lang} that uses the expression.\n'
+        'In "exampleUsage", wrap the expression exactly as it appears in the sentence (including '
+        'any inflected or conjugated form) in double square brackets, e.g. "I use a [[spoon]] every day."\n'
         "Do not repeat words. Keep entries concise.\n"
         f"{CONTENT_RULES} If the theme asks for any of that, return an empty \"words\" array instead."
     )
+
+
+# The example sentence would otherwise give away the very word a test asks
+# for, so the expression in it is shown as one "*" per letter instead (spaces
+# and punctuation kept: "la cuchara" -> "** *******"). build_prompt() asks
+# Gemini to mark it as [[...]], which also catches inflected forms ("went"
+# for "go"); a literal match on the expression is the fallback when it
+# doesn't. Mirrors AiWordSetShared::maskExample on the C++ side, which
+# re-applies it client-side — keep both identical (checked by
+# tests/test_backend_parity.py).
+_EXAMPLE_MARK_RE = re.compile(r"\[\[(.+?)\]\]")
+
+
+# Thai, Lao, Myanmar, Khmer, Hiragana/Katakana, CJK ideographs (+ ext. A and
+# compatibility). Keep in sync with AiWordSetShared's kUnspacedScripts.
+_UNSPACED_SCRIPT_RANGES = (
+    (0x0E00, 0x0EFF), (0x1000, 0x109F), (0x1780, 0x17FF), (0x3040, 0x30FF),
+    (0x3400, 0x4DBF), (0x4E00, 0x9FFF), (0xF900, 0xFAFF),
+)
+
+
+def _is_unspaced_script(c: str) -> bool:
+    cp = ord(c)
+    return any(lo <= cp <= hi for lo, hi in _UNSPACED_SCRIPT_RANGES)
+
+
+def _mask_letters(text: str) -> str:
+    out = []
+    for c in text:
+        if unicodedata.category(c).startswith("M"):
+            continue  # a combining accent belongs to the letter before it
+        out.append("*" if c.isalnum() else c)
+    return "".join(out)
+
+
+def mask_example(example: str, expression: str) -> str:
+    def mask_match(m):
+        return _mask_letters(m.group(m.lastindex or 0))
+
+    masked, marked = _EXAMPLE_MARK_RE.subn(mask_match, str(example))
+    masked = masked.replace("[[", "").replace("]]", "")
+    expression = str(expression).strip()
+    if marked or not expression:
+        return masked
+    escaped = re.escape(expression)
+    masked, found = re.subn(r"(?<!\w)" + escaped + r"(?!\w)", mask_match, masked, flags=re.IGNORECASE)
+    if not found and any(_is_unspaced_script(c) for c in expression):
+        # Scripts written without spaces never sit between word boundaries —
+        # a plain substring match is the only option there. Never used for
+        # spaced scripts, where it would mask "cat" inside "category".
+        masked = re.sub(escaped, mask_match, masked, flags=re.IGNORECASE)
+    return masked
 
 
 def build_schema() -> dict:
@@ -634,6 +688,10 @@ def _handle_generate(req: https_fn.Request, monthly_limit: int) -> https_fn.Resp
     if not words:
         return _json_response({"code": "content_refused", "error": CONTENT_REFUSED_MESSAGE, "remaining": remaining,
                                "limit": monthly_limit, "resetAt": reset_at}, 422)
+    # After the content filter, so it still sees the real words.
+    for w in words:
+        if isinstance(w, dict):
+            w["exampleUsage"] = mask_example(w.get("exampleUsage", ""), w.get("expression", ""))
 
     return _json_response(
         {"words": words, "remaining": remaining, "limit": monthly_limit, "resetAt": reset_at}, 200

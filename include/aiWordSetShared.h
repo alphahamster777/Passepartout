@@ -36,8 +36,18 @@ QString buildPrompt(const QString& theme, int fromLanguageId, int toLanguageId, 
 // {"words": [{"expression","hint","exampleUsage"}, ...]}.
 QJsonObject buildResponseSchema();
 
+// `example` with `expression` hidden as one "*" per letter (spaces and
+// punctuation kept: "la cuchara" -> "** *******"), so a test's example
+// sentence doesn't give the answer away. buildPrompt() asks the model to
+// mark the expression as "[[...]]", which also catches inflected forms;
+// without markers, the expression itself is matched (case-insensitively, as
+// a whole word). Applied by parseWords(); functions/main.py's
+// mask_example() does the same server-side — keep both identical.
+QString maskExample(const QString& example, const QString& expression);
+
 // Turns a "words" JSON array — [{"expression","hint","exampleUsage"}, ...] —
-// into RecSet-shaped maps, tagged with the requested languages.
+// into RecSet-shaped maps, tagged with the requested languages, with each
+// exampleUsage passed through maskExample().
 QVariantList parseWords(const QJsonArray& words, int fromLanguageId, int toLanguageId);
 
 // Parses a `{"words": [...]}` JSON payload (the model's structured-output

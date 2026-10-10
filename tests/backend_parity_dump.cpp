@@ -2,7 +2,8 @@
 // JSON on stdout, for test_backend_parity.py to compare against the Python
 // side. Input is one JSON object on stdin:
 //   {"texts": [...], "wordPrompts": [{theme, from, to, count}, ...],
-//    "rulePrompts": [{theme, gap, mc, combo, dragdrop, term, explanation, theory}, ...]}
+//    "rulePrompts": [{theme, gap, mc, combo, dragdrop, term, explanation, theory}, ...],
+//    "masks": [{example, expression}, ...]}
 // where from/to/term/explanation are LanguageHelper::Language ordinals.
 
 #include "aiRuleSetShared.h"
@@ -65,6 +66,13 @@ int main(int argc, char* argv[]) {
         });
     }
 
+    QJsonArray masks;
+    for (const auto& v : input[QStringLiteral("masks")].toArray()) {
+        const QJsonObject m = v.toObject();
+        masks.append(AiWordSetShared::maskExample(m[QStringLiteral("example")].toString(),
+                                                  m[QStringLiteral("expression")].toString()));
+    }
+
     const QJsonObject output{
         {QStringLiteral("constants"), QJsonObject{
             {QStringLiteral("wordModelName"), QLatin1String(AiWordSetShared::kModelName)},
@@ -80,6 +88,7 @@ int main(int argc, char* argv[]) {
         {QStringLiteral("restricted"), restricted},
         {QStringLiteral("wordPrompts"), wordPrompts},
         {QStringLiteral("rulePrompts"), rulePrompts},
+        {QStringLiteral("masks"), masks},
     };
 
     QFile out;

@@ -52,8 +52,30 @@ RULE_PROMPTS = [
 ]
 
 
+# Example sentences with the expression to hide: marked, unmarked, inflected,
+# multi-word, accented (precomposed and combining), apostrophes, scripts
+# without spaces, a near-miss substring, a letter outside the BMP.
+MASKS = [
+    {"example": "I use a [[spoon]] every day.", "expression": "spoon"},
+    {"example": "Uso la [[cuchara]] y la [[Cuchara]].", "expression": "la cuchara"},
+    {"example": "Yesterday I went home.", "expression": "went"},
+    {"example": "The CAT sat on the mat.", "expression": "cat"},
+    {"example": "A category of cats.", "expression": "cat"},
+    {"example": "Mi piace [[l'acqua]] fresca.", "expression": "acqua"},
+    {"example": "[[Café]] au lait", "expression": "café"},
+    {"example": "Un cafe\u0301 noir.", "expression": "cafe\u0301"},
+    {"example": "我喜欢吃苹果。", "expression": "苹果"},
+    {"example": "ฉันชอบกินแอปเปิ้ล", "expression": "แอปเปิ้ล"},
+    {"example": "Broken [[mark and more", "expression": "mark"},
+    {"example": "No match here.", "expression": "zebra"},
+    {"example": "𠀀 is rare", "expression": "𠀀"},
+    {"example": "", "expression": "spoon"},
+]
+
+
 def _run_dump() -> dict:
-    payload = json.dumps({"texts": TEXTS, "wordPrompts": WORD_PROMPTS, "rulePrompts": RULE_PROMPTS})
+    payload = json.dumps({"texts": TEXTS, "wordPrompts": WORD_PROMPTS, "rulePrompts": RULE_PROMPTS,
+                          "masks": MASKS})
     out = subprocess.run([DUMP], input=payload.encode(), capture_output=True, check=True).stdout
     return json.loads(out)
 
@@ -93,6 +115,11 @@ class BackendParity(unittest.TestCase):
             with self.subTest(theme=p["theme"]):
                 py = main.build_prompt(p["theme"].strip(), cpp["fromName"], cpp["toName"], p["count"])
                 self.assertEqual(py, cpp["prompt"])
+
+    def test_example_masking(self):
+        for m, cpp in zip(MASKS, self.cpp["masks"]):
+            with self.subTest(example=m["example"]):
+                self.assertEqual(main.mask_example(m["example"], m["expression"]), cpp)
 
     def test_rule_prompts(self):
         for p, cpp in zip(RULE_PROMPTS, self.cpp["rulePrompts"]):

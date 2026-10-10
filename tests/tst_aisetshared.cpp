@@ -29,12 +29,43 @@ private slots:
             QStringLiteral(R"({"words":[{"expression":"la cuchara","hint":"spoon","exampleUsage":"Uso la cuchara."}]})"),
             3, 0);
         QCOMPARE(words.size(), 1);
+        QCOMPARE(words.first().toMap().value("exampleUsage").toString(), QStringLiteral("Uso ** *******."));
         const auto w = words.first().toMap();
         QCOMPARE(w.value("expression").toString(), QStringLiteral("la cuchara"));
         QCOMPARE(w.value("hint").toString(), QStringLiteral("spoon"));
         QCOMPARE(w.value("languageFrom").toInt(), 3);
         QCOMPARE(w.value("languageTo").toInt(), 0);
         QVERIFY(w.value("imagePath").toString().isEmpty());
+    }
+
+    void maskExample_data() {
+        QTest::addColumn<QString>("example");
+        QTest::addColumn<QString>("expression");
+        QTest::addColumn<QString>("masked");
+        QTest::newRow("marked") << "I use a [[spoon]] every day." << "spoon" << "I use a ***** every day.";
+        QTest::newRow("marked inflection") << "Yesterday I [[went]] home." << "go" << "Yesterday I **** home.";
+        QTest::newRow("multi-word keeps spaces") << "[[La cuchara]] está aquí." << "la cuchara" << "** ******* está aquí.";
+        QTest::newRow("apostrophe kept") << "Mi piace [[l'acqua]]." << "acqua" << "Mi piace *'*****.";
+        QTest::newRow("unmarked, case-insensitive") << "The CAT sat." << "cat" << "The *** sat.";
+        QTest::newRow("no partial word") << "A category of cats." << "cat" << "A category of cats.";
+        QTest::newRow("combining accent is one letter") << QString::fromUtf8("Un cafe\u0301 noir.") << QString::fromUtf8("cafe\u0301") << "Un **** noir.";
+        QTest::newRow("unspaced script") << QString::fromUtf8("我喜欢吃苹果。") << QString::fromUtf8("苹果") << QString::fromUtf8("我喜欢吃**。");
+        QTest::newRow("stray marker removed") << "Broken [[mark" << "mark" << "Broken ****";
+        QTest::newRow("absent word untouched") << "No match here." << "zebra" << "No match here.";
+    }
+    void maskExample() {
+        QFETCH(QString, example);
+        QFETCH(QString, expression);
+        QFETCH(QString, masked);
+        QCOMPARE(AiWordSetShared::maskExample(example, expression), masked);
+    }
+
+    void parseWords_masksExamples() {
+        const auto words = AiWordSetShared::parseWords(
+            QStringLiteral(R"({"words":[{"expression":"la cuchara","hint":"spoon","exampleUsage":"Uso [[la cuchara]]."}]})"),
+            3, 0);
+        QCOMPARE(words.first().toMap().value("exampleUsage").toString(), QStringLiteral("Uso ** *******."));
+        QCOMPARE(words.first().toMap().value("expression").toString(), QStringLiteral("la cuchara"));
     }
 
     void parseWords_garbage() {
