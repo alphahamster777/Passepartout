@@ -321,6 +321,17 @@ def build_schema() -> dict:
 # parsing.
 RULE_PER_TYPE_REQUEST_BUFFER = 2
 
+# Time limits for one rule-set request (see _handle_generate_rules). A
+# structured explanation with tables can take Gemini well over 30 s, so the
+# function itself gets RULE_FUNCTION_TIMEOUT_SEC (the default is 60) and
+# FirebaseAiHelper waits kRuleRequestTimeoutMs, both above
+# RULE_GEMINI_BUDGET_SEC. Requests from apps before 2.6.0, which give up
+# after 30 s, keep within LEGACY_RULE_GEMINI_BUDGET_SEC.
+RULE_FUNCTION_TIMEOUT_SEC = 120
+RULE_GEMINI_BUDGET_SEC = 100
+LEGACY_RULE_GEMINI_BUDGET_SEC = 25
+RULE_GEMINI_MIN_CALL_SEC = 15
+
 
 def _clamp_count(count: int) -> int:
     return max(0, min(count, MAX_QUESTION_COUNT))
@@ -340,8 +351,12 @@ def _clamp_count(count: int) -> int:
 # is asked to leave "theoryBlocks" as an empty array instead of spending
 # output tokens on it. build_rule_schema's "theoryBlocks" stays required
 # either way since an empty array already satisfies that.
+# structured_theory=False asks for the plain "theory" paragraphs app versions
+# before 2.6.0 read instead (see _handle_generate_rules) — only the
+# structured form is mirrored on the C++ side.
 def build_rule_prompt(theme: str, gap_count: int, mc_count: int, combo_count: int, dragdrop_count: int,
-                       term_lang: str, explanation_lang: str, include_theory: bool = True) -> str:
+                       term_lang: str, explanation_lang: str, include_theory: bool = True,
+                       structured_theory: bool = True) -> str:
     gap_count, mc_count, combo_count, dragdrop_count = (
         _clamp_count(gap_count), _clamp_count(mc_count), _clamp_count(combo_count), _clamp_count(dragdrop_count))
 
@@ -368,8 +383,14 @@ def build_rule_prompt(theme: str, gap_count: int, mc_count: int, combo_count: in
         f"sentences in {term_lang}, followed by a translation in {explanation_lang} in parentheses when the two "
         "languages differ. This is the only thing you write explaining the rule; do not "
         "describe or reference any images or audio.\n"
+        if include_theory and structured_theory else
+        f'First write a short, clear grammar explanation in "theory", in {explanation_lang}, as 1 '
+        "to 4 short plain-text paragraphs (one paragraph per array entry) — this is the only "
+        "thing you write explaining the rule; do not describe or reference any images or audio.\n"
         if include_theory else
         'Leave "theoryBlocks" as an empty array — no grammar explanation was requested.\n'
+        if structured_theory else
+        'Leave "theory" as an empty array — no grammar explanation was requested.\n'
     )
 
     return (
@@ -435,7 +456,7 @@ def _theory_block_schema() -> dict:
     }
 
 
-def build_rule_schema() -> dict:
+def build_rule_schema(structured_theory: bool = True) -> dict:
     gap_item = {
         "type": "OBJECT",
         "properties": {
@@ -445,17 +466,22 @@ def build_rule_schema() -> dict:
         "required": ["text", "answers"],
     }
     single_blank_item = _single_blank_item_schema()
-    return {
+    schema = {
         "type": "OBJECT",
         "properties": {
-            "theoryBlocks": {"type": "ARRAY", "items": _theory_block_schema()},
             "gapQuestions": {"type": "ARRAY", "items": gap_item},
             "mcQuestions": {"type": "ARRAY", "items": single_blank_item},
             "comboQuestions": {"type": "ARRAY", "items": single_blank_item},
             "dragdropQuestions": {"type": "ARRAY", "items": single_blank_item},
         },
-        "required": ["theoryBlocks", "gapQuestions", "mcQuestions", "comboQuestions", "dragdropQuestions"],
     }
+    theory_key = "theoryBlocks" if structured_theory else "theory"
+    schema["properties"] = {
+        theory_key: {"type": "ARRAY", "items": _theory_block_schema() if structured_theory else {"type": "STRING"}},
+        **schema["properties"],
+    }
+    schema["required"] = [theory_key, "gapQuestions", "mcQuestions", "comboQuestions", "dragdropQuestions"]
+    return schema
 
 
 # Same caps and cleanup as aiRuleSetShared.cpp's parseTheoryBlocks(), which
@@ -503,24 +529,6 @@ def _clean_theory_blocks(blocks: list) -> list:
             columns = max(len(r) for r in rows)
             cleaned.append({"kind": "table", "rows": [r + [""] * (columns - len(r)) for r in rows]})
     return cleaned
-
-
-_STYLE_MARKERS = re.compile(r"\*\*(\S(?:.*?\S)?)\*\*|\*(\S(?:.*?\S)?)\*")
-
-
-def _legacy_theory(blocks: list) -> list:
-    """Flattens theoryBlocks into the plain "theory" paragraphs app versions
-    from before theoryBlocks existed read: formatting marks stripped, a
-    table as one "a | b | c" line per row."""
-    def plain(text: str) -> str:
-        return _STYLE_MARKERS.sub(lambda m: m.group(1) or m.group(2), text)
-    paragraphs = []
-    for b in blocks:
-        if b["kind"] == "table":
-            paragraphs.append("\n".join(" | ".join(plain(c).replace("\n", " ") for c in r) for r in b["rows"]))
-        else:
-            paragraphs.append(plain(b["text"]))
-    return paragraphs
 
 
 _BLANK_RUN = re.compile(r"_{2,}|\u2026{1,}|\[\s*\]|\(\s*\)")
@@ -613,7 +621,12 @@ def _merge_question_lists(lists: list) -> list:
     return merged
 
 
-def call_gemini_json(prompt: str, schema: dict, api_key: str) -> dict:
+def call_gemini_json(prompt: str, schema: dict, api_key: str, deadline: float | None = None) -> dict:
+    """deadline (a time.monotonic() value) caps both tries together; without
+    one each try gets 25 s."""
+    def timeout() -> float:
+        return 25 if deadline is None else max(1.0, deadline - time.monotonic())
+
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL_NAME}:generateContent"
     body = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
@@ -627,15 +640,15 @@ def call_gemini_json(prompt: str, schema: dict, api_key: str) -> dict:
     # shared key isn't actually rate-limited — one short-backoff retry
     # clears most of those before they ever reach the user as an error.
     try:
-        resp = requests.post(url, params={"key": api_key}, json=body, timeout=25)
+        resp = requests.post(url, params={"key": api_key}, json=body, timeout=timeout())
         resp.raise_for_status()
     except requests.exceptions.HTTPError as exc:
         status = exc.response.status_code if exc.response is not None else None
-        if status not in (500, 503):
+        if status not in (500, 503) or (deadline is not None and deadline - time.monotonic() < 10):
             raise
         print(f"Gemini call returned {status}, retrying once after backoff")
         time.sleep(1.5)
-        resp = requests.post(url, params={"key": api_key}, json=body, timeout=25)
+        resp = requests.post(url, params={"key": api_key}, json=body, timeout=timeout())
         resp.raise_for_status()
     data = resp.json()
 
@@ -829,6 +842,11 @@ def _handle_generate_rules(req: https_fn.Request, monthly_limit: int) -> https_f
     term_lang = str(body.get("termLanguage", "English")).strip() or "English"
     explanation_lang = str(body.get("explanationLanguage", "English")).strip() or "English"
     include_theory = bool(body.get("includeTheory", True))
+    # Sent by app versions from 2.6.0 on, which render structured theory
+    # (headings, formatting, tables). Older versions get the short plain
+    # paragraphs they were built for — the structured form takes Gemini
+    # long enough that it would overrun their 30 s request timeout.
+    structured_theory = body.get("theoryFormat") == "blocks"
 
     def _int_field(key: str, default: int) -> int:
         try:
@@ -885,14 +903,25 @@ def _handle_generate_rules(req: https_fn.Request, monthly_limit: int) -> https_f
     # attempts gets closer to the requested counts than either alone. This
     # costs at most one extra Gemini call, never an extra unit of the quota
     # already charged above.
+    #
+    # Both attempts share one time budget, kept inside the function's own
+    # timeout (RULE_FUNCTION_TIMEOUT_SEC) and the app's request timeout: a
+    # second attempt only starts if there's still room for a full Gemini
+    # call, otherwise the first attempt's items are returned as they are.
+    deadline = time.monotonic() + (RULE_GEMINI_BUDGET_SEC if structured_theory else LEGACY_RULE_GEMINI_BUDGET_SEC)
     attempts = []
     for attempt in range(2):
+        time_left = deadline - time.monotonic()
+        if attempt > 0 and time_left < RULE_GEMINI_MIN_CALL_SEC:
+            print(f"Skipping a second rule-set attempt: only {time_left:.0f}s of the budget left")
+            break
         try:
             candidate = call_gemini_json(
                 build_rule_prompt(theme, gap_target, mc_target, combo_target, dragdrop_target,
-                                   term_lang, explanation_lang, include_theory),
-                build_rule_schema(),
+                                   term_lang, explanation_lang, include_theory, structured_theory),
+                build_rule_schema(structured_theory),
                 os.environ["GEMINI_API_KEY"],
+                deadline,
             )
         except requests.exceptions.HTTPError as exc:
             status = exc.response.status_code if exc.response is not None else 502
@@ -938,8 +967,11 @@ def _handle_generate_rules(req: https_fn.Request, monthly_limit: int) -> https_f
     if not attempts:
         return _json_response({"code": "ai_failed", "error": "Gemini returned no usable content."}, 502)
 
-    theory = _drop_restricted(_clean_theory_blocks(
-        next((a.get("theoryBlocks") for a in attempts if a.get("theoryBlocks")), []) or []))
+    if structured_theory:
+        theory = _drop_restricted(_clean_theory_blocks(
+            next((a.get("theoryBlocks") for a in attempts if a.get("theoryBlocks")), []) or []))
+    else:
+        theory = _drop_restricted(next((a.get("theory") for a in attempts if a.get("theory")), []) or [])
     gap_questions = _drop_restricted(_merge_question_lists([a.get("gapQuestions") or [] for a in attempts]))
     mc_questions = _drop_restricted(_clean_single_blank_list(
         _merge_question_lists([a.get("mcQuestions") or [] for a in attempts])))
@@ -956,8 +988,8 @@ def _handle_generate_rules(req: https_fn.Request, monthly_limit: int) -> https_f
                                "limit": monthly_limit, "resetAt": reset_at}, 422)
 
     return _json_response(
-        # "theory" is only for app versions that predate "theoryBlocks".
-        {"theoryBlocks": theory, "theory": _legacy_theory(theory), "gapQuestions": gap_questions, "mcQuestions": mc_questions,
+        {"theoryBlocks" if structured_theory else "theory": theory,
+         "gapQuestions": gap_questions, "mcQuestions": mc_questions,
          "comboQuestions": combo_questions, "dragdropQuestions": dragdrop_questions,
          "remaining": remaining, "limit": monthly_limit, "resetAt": reset_at},
         200,
@@ -1049,12 +1081,12 @@ def generate_word_set_pro(req: https_fn.Request) -> https_fn.Response:
     return _handle_generate(req, PRO_MONTHLY_LIMIT)
 
 
-@https_fn.on_request(**_COMMON_OPTIONS)
+@https_fn.on_request(**_COMMON_OPTIONS, timeout_sec=RULE_FUNCTION_TIMEOUT_SEC)
 def generate_rule_set_free(req: https_fn.Request) -> https_fn.Response:
     return _handle_generate_rules(req, RULE_FREE_MONTHLY_LIMIT)
 
 
-@https_fn.on_request(**_COMMON_OPTIONS)
+@https_fn.on_request(**_COMMON_OPTIONS, timeout_sec=RULE_FUNCTION_TIMEOUT_SEC)
 def generate_rule_set_pro(req: https_fn.Request) -> https_fn.Response:
     return _handle_generate_rules(req, RULE_PRO_MONTHLY_LIMIT)
 

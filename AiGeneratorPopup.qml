@@ -49,8 +49,9 @@ Popup {
     width: Math.min(parent.width - 32, 380)
     // Off the inner Column's implicitHeight rather than this Popup's own
     // (derived indirectly through the ScrollView), which didn't propagate
-    // reliably and let the dialog grow taller than the screen.
-    height: Math.min(popupColumn.implicitHeight, visibleAreaHeight)
+    // reliably and let the dialog grow taller than the screen. The footer
+    // sits outside the ScrollView so it's always on screen.
+    height: Math.min(popupColumn.implicitHeight + footer.implicitHeight, visibleAreaHeight)
     padding: 0
     modal: true
     // No automatic close: a scroll/drag starting inside the ScrollView (e.g.
@@ -80,148 +81,170 @@ Popup {
         border.width: 1
     }
 
-    contentItem: ScrollView {
-        id: scrollView
-        clip: true
-        contentWidth: availableWidth
-        // ScrollView doesn't measure a positioner child's extent on its own;
-        // without this nothing scrolled and the footer overflowed off-screen.
-        contentHeight: popupColumn.implicitHeight
+    // The busy and error rows sit at the end of the form, which on a short
+    // screen is below the fold — scroll them into view when they appear.
+    function scrollToEnd() {
+        var flick = scrollView.contentItem as Flickable
+        flick.contentY = Math.max(0, flick.contentHeight - flick.height)
+    }
+    // Waits a moment for the Column to lay the new row out first.
+    Timer { id: scrollToEndTimer; interval: 50; onTriggered: popup.scrollToEnd() }
+    onGeneratingChanged: if (generating) scrollToEndTimer.restart()
+    onErrorTextChanged: if (errorText !== "") scrollToEndTimer.restart()
 
-        Column {
-            id: popupColumn
-            width: scrollView.availableWidth
+    contentItem: ColumnLayout {
+        spacing: 0
 
-            // ── Gradient header ──────────────────────────────────────────────
-            Rectangle {
-                width: parent.width
-                height: 68
-                radius: 18
-                gradient: Gradient {
-                    GradientStop { position: 0.0; color: "#a55cc2" }
-                    GradientStop { position: 1.0; color: "#8e44ad" }
-                }
+        ScrollView {
+            id: scrollView
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            clip: true
+            contentWidth: availableWidth
+            // ScrollView doesn't measure a positioner child's extent on its own;
+            // without this nothing scrolled and the footer overflowed off-screen.
+            contentHeight: popupColumn.implicitHeight
+
+            Column {
+                id: popupColumn
+                width: scrollView.availableWidth
+
+                // ── Gradient header ──────────────────────────────────────────────
                 Rectangle {
-                    anchors { bottom: parent.bottom; left: parent.left; right: parent.right }
-                    height: 18; color: "#8e44ad"
-                }
-                Column {
-                    anchors.centerIn: parent
-                    spacing: 2
-                    Label {
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        text: popup.title
-                        font.pixelSize: 17; font.bold: true; color: "white"
-                    }
-                    Label {
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        text: qsTranslate("CreatingRecSet", "Powered by Gemini")
-                        font.pixelSize: 10; color: "#f3e5f9"
-                    }
-                }
-            }
-
-            Item {
-                width: parent.width
-                implicitHeight: formColumn.implicitHeight + 36
-                height: implicitHeight
-
-                Column {
-                    id: formColumn
-                    anchors { left: parent.left; right: parent.right; top: parent.top; margins: 18 }
-                    spacing: 12
-
-                    Label {
-                        width: parent.width
-                        visible: popup.remaining >= 0
-                        text: "🎟️ " + qsTranslate("CreatingRecSet", "%1 of %2 generations left this month — resets %3")
-                              .arg(popup.remaining)
-                              .arg(popup.monthlyLimit)
-                              .arg(popup.resetText)
-                        font.pixelSize: 11
-                        color: "#7f8c8d"
-                        wrapMode: Text.WordWrap
-                    }
-
-                    Label {
-                        width: parent.width
-                        text: qsTranslate("CreatingRecSet", "AI can make mistakes. Only content suitable for all ages is generated — use 🚩 Report to flag anything inappropriate.")
-                        font.pixelSize: 11
-                        color: "#7f8c8d"
-                        wrapMode: Text.WordWrap
-                    }
-
-                    Label {
-                        width: parent.width
-                        text: popup.themeCaption
-                        font.pixelSize: 12; font.bold: true; color: "#2c3e50"
+                    width: parent.width
+                    height: 68
+                    radius: 18
+                    gradient: Gradient {
+                        GradientStop { position: 0.0; color: "#a55cc2" }
+                        GradientStop { position: 1.0; color: "#8e44ad" }
                     }
                     Rectangle {
-                        width: parent.width
-                        height: 88
-                        radius: 10
-                        color: "#faf6fc"
-                        border.color: themeField.activeFocus ? "#9b59b6" : "#e7d5ef"
-                        border.width: themeField.activeFocus ? 2 : 1
+                        anchors { bottom: parent.bottom; left: parent.left; right: parent.right }
+                        height: 18; color: "#8e44ad"
+                    }
+                    Column {
+                        anchors.centerIn: parent
+                        spacing: 2
+                        Label {
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            text: popup.title
+                            font.pixelSize: 17; font.bold: true; color: "white"
+                        }
+                        Label {
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            text: qsTranslate("CreatingRecSet", "Powered by Gemini")
+                            font.pixelSize: 10; color: "#f3e5f9"
+                        }
+                    }
+                }
 
-                        ScrollView {
-                            anchors.fill: parent
-                            anchors.margins: 6
-                            clip: true
-                            TextArea {
-                                id: themeField
-                                // TextArea has no maximumLength property (unlike
-                                // TextField) — enforce the cap manually. This is a
-                                // UX nicety only; the Cloud Function is what
-                                // actually enforces it (MAX_THEME_LENGTH).
-                                readonly property int maxLength: 200
-                                placeholderText: popup.themePlaceholder
-                                font.pixelSize: 14
-                                color: "#2c3e50"
-                                wrapMode: TextArea.Wrap
-                                selectByMouse: true
-                                background: null
-                                onTextChanged: if (text.length > maxLength) text = text.substring(0, maxLength)
+                Item {
+                    width: parent.width
+                    implicitHeight: formColumn.implicitHeight + 36
+                    height: implicitHeight
+
+                    Column {
+                        id: formColumn
+                        anchors { left: parent.left; right: parent.right; top: parent.top; margins: 18 }
+                        spacing: 12
+
+                        Label {
+                            width: parent.width
+                            visible: popup.remaining >= 0
+                            text: "🎟️ " + qsTranslate("CreatingRecSet", "%1 of %2 generations left this month — resets %3")
+                                  .arg(popup.remaining)
+                                  .arg(popup.monthlyLimit)
+                                  .arg(popup.resetText)
+                            font.pixelSize: 11
+                            color: "#7f8c8d"
+                            wrapMode: Text.WordWrap
+                        }
+
+                        Label {
+                            width: parent.width
+                            text: qsTranslate("CreatingRecSet", "AI can make mistakes. Only content suitable for all ages is generated — use 🚩 Report to flag anything inappropriate.")
+                            font.pixelSize: 11
+                            color: "#7f8c8d"
+                            wrapMode: Text.WordWrap
+                        }
+
+                        Label {
+                            width: parent.width
+                            text: popup.themeCaption
+                            font.pixelSize: 12; font.bold: true; color: "#2c3e50"
+                        }
+                        Rectangle {
+                            width: parent.width
+                            height: 88
+                            radius: 10
+                            color: "#faf6fc"
+                            border.color: themeField.activeFocus ? "#9b59b6" : "#e7d5ef"
+                            border.width: themeField.activeFocus ? 2 : 1
+
+                            ScrollView {
+                                anchors.fill: parent
+                                anchors.margins: 6
+                                clip: true
+                                TextArea {
+                                    id: themeField
+                                    // TextArea has no maximumLength property (unlike
+                                    // TextField) — enforce the cap manually. This is a
+                                    // UX nicety only; the Cloud Function is what
+                                    // actually enforces it (MAX_THEME_LENGTH).
+                                    readonly property int maxLength: 200
+                                    placeholderText: popup.themePlaceholder
+                                    font.pixelSize: 14
+                                    color: "#2c3e50"
+                                    wrapMode: TextArea.Wrap
+                                    selectByMouse: true
+                                    background: null
+                                    onTextChanged: if (text.length > maxLength) text = text.substring(0, maxLength)
+                                }
                             }
                         }
-                    }
-                    Label {
-                        width: parent.width
-                        horizontalAlignment: Text.AlignRight
-                        text: qsTranslate("CreatingRecSet", "%1/%2").arg(themeField.text.length).arg(themeField.maxLength)
-                        font.pixelSize: 10
-                        color: themeField.text.length >= themeField.maxLength ? "#e74c3c" : "#b8a9c2"
-                    }
-
-                    // The caller's own fields (formContent).
-                    Column {
-                        id: callerFields
-                        width: parent.width
-                        spacing: 12
-                    }
-
-                    Label {
-                        width: parent.width
-                        visible: popup.errorText !== ""
-                        text: "⚠ " + popup.errorText
-                        color: "#e74c3c"
-                        font.pixelSize: 11
-                        wrapMode: Text.WordWrap
-                    }
-
-                    RowLayout {
-                        width: parent.width
-                        visible: popup.generating
-                        spacing: 8
-                        BusyIndicator {
-                            running: popup.generating
-                            implicitWidth: 22; implicitHeight: 22
-                            Material.accent: "#9b59b6"
+                        Label {
+                            width: parent.width
+                            horizontalAlignment: Text.AlignRight
+                            text: qsTranslate("CreatingRecSet", "%1/%2").arg(themeField.text.length).arg(themeField.maxLength)
+                            font.pixelSize: 10
+                            color: themeField.text.length >= themeField.maxLength ? "#e74c3c" : "#b8a9c2"
                         }
-                        Label { text: qsTranslate("CreatingRecSet", "Asking Gemini…"); font.pixelSize: 12; color: "#7f8c8d" }
+
+                        // The caller's own fields (formContent).
+                        Column {
+                            id: callerFields
+                            width: parent.width
+                            spacing: 12
+                        }
+
+                        Label {
+                            width: parent.width
+                            visible: popup.errorText !== ""
+                            text: "⚠ " + popup.errorText
+                            color: "#e74c3c"
+                            font.pixelSize: 11
+                            wrapMode: Text.WordWrap
+                        }
+
+                        RowLayout {
+                            width: parent.width
+                            visible: popup.generating
+                            spacing: 8
+                            BusyIndicator {
+                                running: popup.generating
+                                implicitWidth: 22; implicitHeight: 22
+                                Material.accent: "#9b59b6"
+                            }
+                            Label { text: qsTranslate("CreatingRecSet", "Asking Gemini…"); font.pixelSize: 12; color: "#7f8c8d" }
+                        }
                     }
                 }
             }
+        }
+
+        Column {
+            id: footer
+            Layout.fillWidth: true
 
             Rectangle { width: parent.width; height: 1; color: "#ececec" }
 

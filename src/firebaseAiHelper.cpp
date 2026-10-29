@@ -29,6 +29,8 @@ constexpr auto kRuleFunctionUrl = "https://europe-west1-passepartout-ca98f.cloud
 
 // Reporting isn't quota-bound, so both tiers share one function.
 constexpr auto kReportFunctionUrl = "https://europe-west1-passepartout-ca98f.cloudfunctions.net/report_ai_content";
+// Above RULE_FUNCTION_TIMEOUT_SEC in functions/main.py (120 s).
+constexpr int kRuleRequestTimeoutMs = 125000;
 
 constexpr auto kIdTokenSettingsKey = "Firebase/idToken";
 constexpr auto kRefreshTokenSettingsKey = "Firebase/refreshToken";
@@ -168,6 +170,8 @@ QString FirebaseAiHelper::userMessageFor(QNetworkReply* reply, int status, const
         return tr("Your session expired — please sign in again.");
     if (status == 429)
         return tr("You've used all your AI generations for this month. Try again next month.");
+    if (reply && reply->error() == QNetworkReply::TimeoutError)
+        return tr("The AI took too long to answer. Please try again.");
     // No HTTP status at all means the request never reached the server.
     if (status == 0 && reply && reply->error() != QNetworkReply::NoError
             && reply->error() != QNetworkReply::OperationCanceledError)
@@ -415,13 +419,19 @@ void FirebaseAiHelper::postGenerateRule(const QString& idToken, const QString& t
         {QStringLiteral("dragdropCount"), dragdropCount},
         {QStringLiteral("termLanguage"), termLang},
         {QStringLiteral("explanationLanguage"), explanationLang},
-        {QStringLiteral("includeTheory"), includeTheory}
+        {QStringLiteral("includeTheory"), includeTheory},
+        // Without it the function sends the plain-paragraph theory older
+        // app versions read (see _handle_generate_rules in functions/main.py).
+        {QStringLiteral("theoryFormat"), QStringLiteral("blocks")}
     };
 
     QNetworkRequest req{QUrl(QLatin1String(kRuleFunctionUrl))};
     req.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/json"));
     req.setRawHeader("Authorization", "Bearer " + idToken.toUtf8());
-    req.setTransferTimeout(30000); // the function itself calls Gemini, so allow more slack
+    // A structured explanation with tables can take Gemini over a minute —
+    // above the function's own time budget (RULE_GEMINI_BUDGET_SEC in
+    // functions/main.py), so the function always answers first.
+    req.setTransferTimeout(kRuleRequestTimeoutMs);
 
     auto* reply = m_nam->post(req, QJsonDocument(body).toJson(QJsonDocument::Compact));
     m_currentRuleReply = reply;
