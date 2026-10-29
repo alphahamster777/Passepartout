@@ -59,11 +59,14 @@ public:
 
     // Single explanation for the whole set — hidden during testing until the
     // user makes a mistake, but freely readable in a preview screen. Shape:
-    // { blocks: [ {kind: "text", value: string}
+    // { blocks: [ {kind: "text", value: string with **bold**/*italic*/"- " bullets}
+    //           | {kind: "heading", value: string, level: 1|2|3}
+    //           | {kind: "table", value: JSON array of rows of cell strings}
     //           | {kind: "image", value: path, imgHeight: int}
     //           | {kind: "audio", value: path} , ... ] } — an ordered mix of
-    // prose, photos and audio clips, edited and rendered in that same order
-    // everywhere (creator, preview, test popup).
+    // prose, headings, tables, photos and audio clips, edited and rendered
+    // in that same order everywhere (creator, preview, test popup). See
+    // TheoryFormat.js for how text and tables are formatted.
     Q_INVOKABLE QVariantMap getTheory() const { return m_theory; }
     Q_INVOKABLE void setTheory(const QVariantMap& theory) { m_theory = theory; }
 

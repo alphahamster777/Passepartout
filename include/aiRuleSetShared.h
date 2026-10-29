@@ -11,7 +11,9 @@
 // boundary) so both sides agree on the prompt wording, the JSON schema
 // Gemini is constrained to, and how a returned payload maps onto RuleSet's
 // {theory, questions} shape (see ruleSet.h). Photos/audio are intentionally
-// out of scope here — generated theory is text-only. All four question
+// out of scope here — generated theory is headings, formatted text and
+// tables only (no image links: see mediaHelper.h for why the app must not
+// pull pictures from Wikipedia/Wikimedia). All four question
 // types the app supports can be generated: "gap" and "mc" need their own
 // item shape (a gap sentence can have several blanks; mc needs an explicit
 // options list); "combobox" and "dragdrop" are both modeled as a single-
@@ -54,18 +56,19 @@ struct TypeCounts { int gap = 0; int mc = 0; int combobox = 0; int dragdrop = 0;
 // silently omitted from the prompt, which risked the model inventing some
 // anyway. termLanguageId governs the generated question sentences/options/
 // answers (the language being learned, same role as AiWordSetShared::
-// buildPrompt's fromLanguageId); explanationLanguageId governs the "theory"
-// paragraphs (same role as its toLanguageId) — so a learner can be quizzed
+// buildPrompt's fromLanguageId); explanationLanguageId governs the
+// explanation (same role as its toLanguageId) — so a learner can be quizzed
 // in the target language while still reading the rule explanation in one
 // they understand. includeTheory mirrors CreatingRuleSet.qml's "Explain
-// grammar" toggle (on by default) — false asks the model to leave "theory"
-// an empty array instead of writing one, matching functions/main.py's
-// build_rule_prompt(..., include_theory).
+// grammar" toggle (on by default) — false asks the model to leave
+// "theoryBlocks" an empty array instead of writing one, matching
+// functions/main.py's build_rule_prompt(..., include_theory).
 QString buildPrompt(const QString& theme, const TypeCounts& counts,
                      int termLanguageId, int explanationLanguageId, bool includeTheory = true);
 
 // The response JSON schema constraining the model to:
-// {"theory": ["paragraph", ...],
+// {"theoryBlocks": [{"kind": "heading"|"text"|"table", "text", "level",
+//                    "rows": [["cell", ...], ...]}, ...],
 //  "gapQuestions": [{"text","answers"}, ...],
 //  "mcQuestions": [{"text","options","correctIndex"}, ...],
 //  "comboQuestions": [{"text","options","correctIndex"}, ...],
@@ -79,13 +82,15 @@ QString buildPrompt(const QString& theme, const TypeCounts& counts,
 QJsonObject buildResponseSchema();
 
 // Turns the schema above (already parsed into a QJsonObject) into
-// {"theory": {"blocks": [{"kind":"text","value":...}, ...]},
+// {"theory": {"blocks": [{"kind":"heading"|"text"|"table","value":...}, ...]},
 //  "questions": [{"type","text",...}, ...],
 //  "requestedCount": <int>}
 // — "theory"/"questions" use the same saved/JSON question shape
 // RuleSetManager::getQuestionFromSetQML and readSetFromZip already return,
 // so callers can feed it straight through the same row-conversion logic
-// used for editing/importing a rule set. Malformed entries (an out-of-range
+// used for editing/importing a rule set. A payload without "theoryBlocks"
+// (from a Cloud Function deployed before it existed) has its plain "theory"
+// paragraphs read as text blocks instead. Malformed entries (an out-of-range
 // correctIndex, fewer than 2 options, a "gap" with no answers, a "gap" whose
 // "answers" count doesn't match its number of "___" blanks) are dropped
 // rather than surfaced as half-broken questions. Each type is capped at

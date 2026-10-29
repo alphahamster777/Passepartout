@@ -7,6 +7,7 @@ import QtMultimedia
 import LanguageHelper
 import AppController
 import FirebaseAiHelper
+import "TheoryFormat.js" as TheoryFormat
 
 Page {
     id: page
@@ -403,7 +404,8 @@ Page {
             blocksModelRef.append({
                 kind: b.kind || "text",
                 value: b.value || "",
-                imgHeight: b.imgHeight || (b.kind === "image" ? 200 : 0)
+                imgHeight: b.imgHeight || (b.kind === "image" ? 200 : 0),
+                level: b.level || (b.kind === "heading" ? 1 : 0)
             })
         }
     }
@@ -445,12 +447,49 @@ Page {
     }
 
     // The Rule Explanation is an ordered list of blocks — "text"
-    // (freely editable prose), "image" (with a resizable height) and
+    // (freely editable prose with **bold**/*italic*/"- " bullets), "heading" (title/subtitle/section,
+    // by "level"), "table", "image" (with a resizable height) and
     // "audio" — edited directly in place rather than as raw text with
     // placement markers, so what the creator sees here (photo included) is
     // exactly what a learner sees, and reordering is a plain drag of the
     // block itself rather than repositioning a marker inside a text blob.
     ListModel { id: theoryBlocksModel }
+
+    // Text-block formatting buttons. Each edits the TextArea in place and
+    // writes the result straight back to the block, since the buttons
+    // don't take focus away (so editingFinished wouldn't fire).
+    function wrapSelection(area, blockIndex, marker) {
+        var start = area.selectionStart
+        var end = area.selectionEnd
+        // "** word**" isn't bold (see TheoryFormat.js) — keep surrounding spaces
+        // outside the markers.
+        while (start < end && /\s/.test(area.text.charAt(start))) ++start
+        while (end > start && /\s/.test(area.text.charAt(end - 1))) --end
+        var selected = area.text.substring(start, end)
+        area.remove(start, end)
+        area.insert(start, marker + selected + marker)
+        if (selected === "")
+            area.cursorPosition = start + marker.length
+        else
+            area.select(start, end + 2 * marker.length)
+        theoryBlocksModel.set(blockIndex, { value: area.text })
+    }
+
+    // Turns every line touched by the selection into a "- " bullet, or
+    // back into plain lines when they all already are.
+    function toggleBullets(area, blockIndex) {
+        var t = area.text
+        var start = t.lastIndexOf("\n", area.selectionStart - 1) + 1
+        var end = t.indexOf("\n", area.selectionEnd)
+        if (end < 0) end = t.length
+        var lines = t.substring(start, end).split("\n")
+        var allBullets = lines.every(function(l) { return l.startsWith("- ") })
+        var replaced = lines.map(function(l) { return allBullets ? l.substring(2) : "- " + l }).join("\n")
+        area.remove(start, end)
+        area.insert(start, replaced)
+        area.cursorPosition = start + replaced.length
+        theoryBlocksModel.set(blockIndex, { value: area.text })
+    }
 
     MediaPlayer {
         id: theoryAudioPreviewPlayer
@@ -465,14 +504,21 @@ Page {
         id: theoryImagePickerDialog
         title: qsTr("Select Image")
         nameFilters: ["Images (*.jpg *.jpeg *.png *.gif *.bmp *.webp)"]
-        onAccepted: theoryBlocksModel.append({ kind: "image", value: selectedFile.toString(), imgHeight: 200 })
+        onAccepted: theoryBlocksModel.append({ kind: "image", value: selectedFile.toString(), imgHeight: 200, level: 0 })
+    }
+
+    FreeImagePickerPopup {
+        id: theoryFreeImagePicker
+        safeTop: page.SafeArea.margins.top
+        safeBottom: page.SafeArea.margins.bottom
+        onPicked: (url) => theoryBlocksModel.append({ kind: "image", value: url, imgHeight: 200, level: 0 })
     }
 
     FileDialog {
         id: theoryAudioPickerDialog
         title: qsTr("Select Audio")
         nameFilters: ["Audio (*.mp3 *.ogg *.wav *.m4a *.aac *.flac *.opus)"]
-        onAccepted: theoryBlocksModel.append({ kind: "audio", value: selectedFile.toString(), imgHeight: 0 })
+        onAccepted: theoryBlocksModel.append({ kind: "audio", value: selectedFile.toString(), imgHeight: 0, level: 0 })
     }
 
     background: Rectangle { color: "#f0f4f8" }
@@ -684,6 +730,12 @@ Page {
         anchors.fill: parent
         anchors.margins: 12
         clip: true
+        // Vertical-only. Left to itself, ScrollView sizes its content from
+        // the column's implicit width — which a wrapped Label reports as
+        // its full unwrapped text width — so the page could be dragged
+        // sideways and pushed its controls off-screen.
+        contentWidth: availableWidth
+        ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
 
         // Scrolls to the bottom the moment the page's content actually grows
         // taller after a card is added — contentItem.contentHeight is still
@@ -703,7 +755,7 @@ Page {
         }
 
         ColumnLayout {
-        width: pageScrollView.width
+        width: pageScrollView.availableWidth
         spacing: 10
 
         // Label { text: qsTr("Set Title"); font.pixelSize: 12; font.bold: true; color: "#2c3e50" }
@@ -759,6 +811,13 @@ Page {
             wrapMode: Text.WordWrap
             Layout.fillWidth: true
         }
+        Label {
+            text: qsTr("To format text, select it and tap Bold, Italic or • List. The marks this adds (**bold**, *italic*, \"- \" at a line's start) also work typed by hand, in table cells too, and show as formatting in the preview and test.")
+            font.pixelSize: 10
+            color: "#95a5a6"
+            wrapMode: Text.WordWrap
+            Layout.fillWidth: true
+        }
 
         Rectangle {
             Layout.fillWidth: true
@@ -780,6 +839,7 @@ Page {
                         required property string kind
                         required property string value
                         required property int imgHeight
+                        required property int level
                         Layout.fillWidth: true
                         implicitHeight: Math.max(blockRow.implicitHeight, 48)
                         radius: 8
@@ -814,15 +874,104 @@ Page {
                                 }
                             }
 
-                            // ── Text block ────────────────────────────────
-                            TextArea {
+                            // ── Text block — raw markers, with buttons
+                            // for the formatting it supports. ─────────────
+                            ColumnLayout {
                                 visible: blockDelegate.kind === "text"
                                 Layout.fillWidth: true
-                                text: blockDelegate.value
-                                placeholderText: qsTr("Explain the rule this set practices…")
-                                wrapMode: TextArea.Wrap
-                                selectByMouse: true
-                                onEditingFinished: theoryBlocksModel.set(blockDelegate.index, { value: text })
+                                spacing: 0
+
+                                // Select text, then tap one to wrap it in
+                                // **…** / *…* or turn its lines into "- "
+                                // bullets.
+                                RowLayout {
+                                    spacing: 2
+                                    Repeater {
+                                        model: [
+                                            { label: qsTr("Bold"), bold: true, italic: false, marker: "**" },
+                                            { label: qsTr("Italic"), bold: false, italic: true, marker: "*" },
+                                            { label: "• " + qsTr("List"), bold: false, italic: false, marker: "" }
+                                        ]
+                                        delegate: ToolButton {
+                                            id: formatButton
+                                            required property var modelData
+                                            implicitHeight: 32
+                                            leftPadding: 8; rightPadding: 8
+                                            // Keeps the TextArea focused, and
+                                            // so its selection intact.
+                                            focusPolicy: Qt.NoFocus
+                                            contentItem: Text {
+                                                text: formatButton.modelData.label
+                                                font.bold: formatButton.modelData.bold
+                                                font.italic: formatButton.modelData.italic
+                                                font.pixelSize: 13
+                                                color: "#2c3e50"
+                                                horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
+                                            }
+                                            onClicked: {
+                                                if (formatButton.modelData.marker === "")
+                                                    page.toggleBullets(blockTextArea, blockDelegate.index)
+                                                else
+                                                    page.wrapSelection(blockTextArea, blockDelegate.index, formatButton.modelData.marker)
+                                            }
+                                        }
+                                    }
+                                }
+
+                                TextArea {
+                                    id: blockTextArea
+                                    Layout.fillWidth: true
+                                    text: blockDelegate.value
+                                    placeholderText: qsTr("Explain the rule this set practices…")
+                                    wrapMode: TextArea.Wrap
+                                    selectByMouse: true
+                                    onEditingFinished: theoryBlocksModel.set(blockDelegate.index, { value: text })
+                                }
+                            }
+
+                            // ── Heading block — styled as the learner will
+                            // see it, with its level picked below. ─────────
+                            ColumnLayout {
+                                visible: blockDelegate.kind === "heading"
+                                Layout.fillWidth: true
+                                spacing: 4
+
+                                TextField {
+                                    Layout.fillWidth: true
+                                    text: blockDelegate.value
+                                    placeholderText: qsTr("Heading")
+                                    selectByMouse: true
+                                    color: blockDelegate.level === 2 ? "#2c3e50" : "#d7261e"
+                                    font.pixelSize: blockDelegate.level === 1 ? 24 : blockDelegate.level === 2 ? 20 : 17
+                                    font.bold: blockDelegate.level !== 2
+                                    onEditingFinished: theoryBlocksModel.set(blockDelegate.index, { value: text })
+                                }
+                                RowLayout {
+                                    spacing: 4
+                                    Repeater {
+                                        model: [qsTr("Title"), qsTr("Subtitle"), qsTr("Section")]
+                                        delegate: Button {
+                                            required property string modelData
+                                            required property int index
+                                            text: modelData
+                                            font.pixelSize: 12
+                                            flat: blockDelegate.level !== index + 1
+                                            highlighted: blockDelegate.level === index + 1
+                                            Material.accent: "#9b59b6"
+                                            onClicked: theoryBlocksModel.set(blockDelegate.index, { level: index + 1 })
+                                        }
+                                    }
+                                }
+                            }
+
+                            // ── Table block ───────────────────────────────
+                            TheoryTableEditor {
+                                visible: blockDelegate.kind === "table"
+                                Layout.fillWidth: true
+                                value: blockDelegate.kind === "table" ? blockDelegate.value : ""
+                                onTableEdited: function(value) {
+                                    theoryBlocksModel.set(blockDelegate.index, { value: value })
+                                }
                             }
 
                             // ── Photo block — shown directly, scalable via
@@ -937,18 +1086,46 @@ Page {
                     }
                 }
 
-                RowLayout {
+                GridLayout {
                     Layout.fillWidth: true
-                    spacing: 8
+                    columns: 3
+                    columnSpacing: 8
+                    rowSpacing: 0
                     Button {
                         Layout.fillWidth: true
-                        text: qsTr("+ Text")
-                        onClicked: theoryBlocksModel.append({ kind: "text", value: "", imgHeight: 0 })
+                        text: qsTr("+ Heading")
+                        onClicked: theoryBlocksModel.append({ kind: "heading", value: "", imgHeight: 0, level: 1 })
                     }
                     Button {
                         Layout.fillWidth: true
+                        text: qsTr("+ Text")
+                        onClicked: theoryBlocksModel.append({ kind: "text", value: "", imgHeight: 0, level: 0 })
+                    }
+                    Button {
+                        Layout.fillWidth: true
+                        text: qsTr("+ Table")
+                        onClicked: theoryBlocksModel.append({ kind: "table", value: JSON.stringify(TheoryFormat.emptyTable()), imgHeight: 0, level: 0 })
+                    }
+                    // One button for both photo sources, like a word card's
+                    // image box: a photo from the phone, or a free one
+                    // searched on Openverse.
+                    Button {
+                        id: addPhotoButton
+                        Layout.fillWidth: true
                         text: qsTr("+ Photo")
-                        onClicked: theoryImagePickerDialog.open()
+                        onClicked: addPhotoMenu.open()
+                        Menu {
+                            id: addPhotoMenu
+                            y: addPhotoButton.height
+                            MenuItem {
+                                text: qsTr("From phone")
+                                onTriggered: theoryImagePickerDialog.open()
+                            }
+                            MenuItem {
+                                text: qsTr("Search online")
+                                onTriggered: theoryFreeImagePicker.open()
+                            }
+                        }
                     }
                     Button {
                         Layout.fillWidth: true

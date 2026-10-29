@@ -14,6 +14,7 @@ import ShareHelper
 import GoogleSignInHelper
 import FirebaseAiHelper
 import AppLifecycleBridge
+import "TheoryFormat.js" as TheoryFormat
 
 ApplicationWindow {
     id: mainWindow
@@ -188,7 +189,8 @@ ApplicationWindow {
                 blocksModelRef.append({
                     kind: b.kind || "text",
                     value: b.value || "",
-                    imgHeight: b.imgHeight || (b.kind === "image" ? 200 : 0)
+                    imgHeight: b.imgHeight || (b.kind === "image" ? 200 : 0),
+                    level: b.level || (b.kind === "heading" ? 1 : 0)
                 })
             }
         }
@@ -753,13 +755,17 @@ ApplicationWindow {
                         mgr.clearQuestionsAt(setIdx)
                     }
 
-                    // Blank text blocks (e.g. a leftover "+ Text" the creator
-                    // never filled in) are dropped rather than persisted.
+                    // Blank text/heading/table blocks (e.g. a leftover "+ Text"
+                    // the creator never filled in) are dropped rather than
+                    // persisted.
                     var blocks = []
                     for (var bi = 0; bi < blocksModelRef.count; ++bi) {
                         var b = blocksModelRef.get(bi)
-                        if (b.kind === "text" && (b.value || "").trim() === "") continue
-                        blocks.push({ kind: b.kind, value: b.value, imgHeight: b.imgHeight || 0 })
+                        if ((b.kind === "text" || b.kind === "heading") && (b.value || "").trim() === "") continue
+                        if (b.kind === "table" && TheoryFormat.isTableEmpty(b.value)) continue
+                        var block = { kind: b.kind, value: b.value, imgHeight: b.imgHeight || 0 }
+                        if (b.kind === "heading") block.level = b.level || 1
+                        blocks.push(block)
                     }
                     mgr.setTheoryAt(setIdx, { blocks: blocks })
 

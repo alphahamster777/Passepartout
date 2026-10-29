@@ -81,6 +81,34 @@ private slots:
         QCOMPARE(blocks.first().toMap().value("kind").toString(), QStringLiteral("text"));
     }
 
+    void theoryBlocks_mapsHeadingsTextAndTables() {
+        const auto r = AiRuleSetShared::parseRuleSet(json(R"({"theoryBlocks":[
+            {"kind":"heading","text":"  Lokal\nadverbien ","level":7},
+            {"kind":"text","text":"**wo?**\\n*Ich bin draußen.*"},
+            {"kind":"table","rows":[["wo?","wohin?"],["rechts"],[]]},
+            {"kind":"table","rows":[["header only"]]},
+            {"kind":"text","text":"   "},
+            {"kind":"image","text":"x.png"}
+        ],"theory":["ignored when theoryBlocks is present"]})"), {});
+        const auto blocks = r.value("theory").toMap().value("blocks").toList();
+        QCOMPARE(blocks.size(), 3);
+        const auto heading = blocks.at(0).toMap();
+        QCOMPARE(heading.value("kind").toString(), QStringLiteral("heading"));
+        QCOMPARE(heading.value("value").toString(), QStringLiteral("Lokal adverbien"));
+        QCOMPARE(heading.value("level").toInt(), 3);
+        QCOMPARE(blocks.at(1).toMap().value("value").toString(), QStringLiteral("**wo?**\n*Ich bin draußen.*"));
+        const auto table = blocks.at(2).toMap();
+        QCOMPARE(table.value("kind").toString(), QStringLiteral("table"));
+        QCOMPARE(table.value("value").toString(), QStringLiteral(R"([["wo?","wohin?"],["rechts",""]])"));
+    }
+
+    void theory_legacyParagraphsWithoutTheoryBlocks() {
+        const auto r = AiRuleSetShared::parseRuleSet(json(R"({"theory":["Old backend."]})"), {});
+        const auto blocks = r.value("theory").toMap().value("blocks").toList();
+        QCOMPARE(blocks.size(), 1);
+        QCOMPARE(blocks.first().toMap().value("kind").toString(), QStringLiteral("text"));
+    }
+
     void gap_normalizesBlanksAndChecksAnswerCount() {
         const auto r = AiRuleSetShared::parseRuleSet(json(R"({"gapQuestions":[
             {"text":"I ______ home and she … too.","answers":["went","did"]},

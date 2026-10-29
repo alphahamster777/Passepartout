@@ -276,7 +276,7 @@ bool RuleSetManager::loadFromJson(const QString& filePath) {
 // manifest.json schema — mirrors RecSetManager's word-set .ppset format,
 // with "kind":"ruleset" so a future importer can tell the two apart:
 // { "version":1, "kind":"ruleset", "name":"...",
-//   "theory": { "blocks": [ {kind,value,imgHeight}, ... ] },
+//   "theory": { "blocks": [ {kind,value,imgHeight,level}, ... ] },
 //   "questions": [ {type,text,answers,options,...}, ... ] }
 // A theory block's "value" is embedded under media/ (like RecSet's
 // imagePath/audioPath) when it's a local image/audio path rather than a URL.
@@ -313,6 +313,8 @@ bool RuleSetManager::exportSetToZip(int idx, const QString& filePath) {
         blockObj["value"] = value;
         if (block.contains("imgHeight"))
             blockObj["imgHeight"] = block.value("imgHeight").toInt();
+        if (block.contains("level"))
+            blockObj["level"] = block.value("level").toInt();
         blocksArr.append(blockObj);
     }
     QJsonObject theoryObj;
@@ -390,6 +392,8 @@ QVariantMap RuleSetManager::readSetFromZip(const QString& filePath) {
         block[QStringLiteral("value")] = value;
         if (bo.contains(QStringLiteral("imgHeight")))
             block[QStringLiteral("imgHeight")] = bo[QStringLiteral("imgHeight")].toInt();
+        if (bo.contains(QStringLiteral("level")))
+            block[QStringLiteral("level")] = bo[QStringLiteral("level")].toInt();
         blocks.append(block);
     }
     QVariantMap theory;

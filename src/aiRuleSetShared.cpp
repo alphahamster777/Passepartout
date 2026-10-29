@@ -3,6 +3,7 @@
 #include "languageHelper.h"
 
 #include <QJsonArray>
+#include <QJsonDocument>
 #include <algorithm>
 
 namespace AiRuleSetShared {
@@ -37,6 +38,95 @@ QJsonObject singleBlankItemSchema() {
         }},
         {QStringLiteral("required"), QJsonArray{QStringLiteral("text"), QStringLiteral("options"), QStringLiteral("correctIndex")}}
     };
+}
+
+// One entry of "theoryBlocks" — {kind, text, level, rows}; which of the
+// other three fields matter depends on "kind" (see buildPrompt()).
+QJsonObject theoryBlockSchema() {
+    const QJsonObject stringType{{QStringLiteral("type"), QStringLiteral("STRING")}};
+    return QJsonObject{
+        {QStringLiteral("type"), QStringLiteral("OBJECT")},
+        {QStringLiteral("properties"), QJsonObject{
+            {QStringLiteral("kind"), QJsonObject{
+                {QStringLiteral("type"), QStringLiteral("STRING")},
+                {QStringLiteral("enum"), QJsonArray{QStringLiteral("heading"), QStringLiteral("text"), QStringLiteral("table")}}
+            }},
+            {QStringLiteral("text"), stringType},
+            {QStringLiteral("level"), QJsonObject{{QStringLiteral("type"), QStringLiteral("INTEGER")}}},
+            {QStringLiteral("rows"), QJsonObject{
+                {QStringLiteral("type"), QStringLiteral("ARRAY")},
+                {QStringLiteral("items"), QJsonObject{
+                    {QStringLiteral("type"), QStringLiteral("ARRAY")},
+                    {QStringLiteral("items"), stringType}
+                }}
+            }}
+        }},
+        {QStringLiteral("required"), QJsonArray{QStringLiteral("kind")}}
+    };
+}
+
+// Caps on what's kept from a generated explanation — looser than what
+// buildPrompt() asks for, so a model running slightly over still renders
+// rather than being dropped, but bounded so a runaway answer can't produce
+// an unusable page.
+constexpr int kMaxTheoryBlocks = 16;
+constexpr int kMaxTableRows = 12;
+constexpr int kMaxTableColumns = 6;
+
+// The model occasionally writes a line break as the two characters "\n"
+// instead of a real newline inside its JSON strings.
+QString theoryText(const QJsonValue& value) {
+    return value.toString().replace(QStringLiteral("\\n"), QStringLiteral("\n")).trimmed();
+}
+
+// Maps "theoryBlocks" onto RuleSet's theory blocks (see ruleSet.h): a
+// heading keeps its level (clamped to 1-3), a table becomes the JSON rows
+// string TheoryFormat.js expects, padded to a rectangle. Empty or unknown
+// blocks are dropped.
+QVariantList parseTheoryBlocks(const QJsonArray& items) {
+    QVariantList blocks;
+    for (const auto& v : items) {
+        if (blocks.size() >= kMaxTheoryBlocks) break;
+        const auto o = v.toObject();
+        const QString kind = o[QStringLiteral("kind")].toString();
+        QVariantMap block;
+        if (kind == QLatin1String("heading") || kind == QLatin1String("text")) {
+            QString text = theoryText(o[QStringLiteral("text")]);
+            if (text.isEmpty()) continue;
+            block[QStringLiteral("kind")] = kind;
+            if (kind == QLatin1String("heading")) {
+                text = text.simplified();
+                block[QStringLiteral("level")] = std::clamp(o[QStringLiteral("level")].toInt(3), 1, 3);
+            }
+            block[QStringLiteral("value")] = text;
+        } else if (kind == QLatin1String("table")) {
+            QJsonArray rows;
+            qsizetype columns = 0;
+            for (const auto& rv : o[QStringLiteral("rows")].toArray()) {
+                if (rows.size() >= kMaxTableRows) break;
+                QJsonArray cells;
+                for (const auto& cv : rv.toArray()) {
+                    if (cells.size() >= kMaxTableColumns) break;
+                    cells.append(theoryText(cv));
+                }
+                if (cells.isEmpty()) continue;
+                columns = std::max(columns, cells.size());
+                rows.append(cells);
+            }
+            if (rows.size() < 2) continue; // a header with nothing under it
+            for (qsizetype r = 0; r < rows.size(); ++r) {
+                QJsonArray cells = rows[r].toArray();
+                while (cells.size() < columns) cells.append(QString());
+                rows[r] = cells;
+            }
+            block[QStringLiteral("kind")] = kind;
+            block[QStringLiteral("value")] = QString::fromUtf8(QJsonDocument(rows).toJson(QJsonDocument::Compact));
+        } else {
+            continue;
+        }
+        blocks.append(block);
+    }
+    return blocks;
 }
 
 // Gemini doesn't always write a blank as exactly "___" (e.g. "____" or
@@ -91,11 +181,26 @@ QString buildPrompt(const QString& theme, const TypeCounts& counts,
 
     const QString theoryLine = includeTheory
         ? QStringLiteral(
-              "First write a short, clear grammar explanation in \"theory\", in %1, as 1 to 4 "
-              "short plain-text paragraphs (one paragraph per array entry) — this is the only "
-              "thing you write explaining the rule; do not describe or reference any images or "
-              "audio.\n").arg(explanationLang)
-        : QStringLiteral("Leave \"theory\" as an empty array — no grammar explanation was requested.\n");
+              "First write a clear, well-structured grammar explanation in \"theoryBlocks\", in %1, "
+              "laid out like a page of a good grammar textbook. Each entry is one block whose "
+              "\"kind\" is one of:\n"
+              "- \"heading\": a heading in \"text\", with \"level\" 1 (the lesson title — exactly "
+              "one, as the very first block), 2 (an optional short subtitle straight after the "
+              "title) or 3 (a section heading).\n"
+              "- \"text\": a paragraph in \"text\". Put key terms in **double asterisks** (bold) "
+              "and example sentences in *single asterisks* (italic); start each list item on its "
+              "own line with \"- \", and use line breaks (\\n) to put each example on its own "
+              "line. No other formatting — no \"#\", HTML, links or tables written as text.\n"
+              "- \"table\": a table in \"rows\" (an array of rows, each an array of cell strings): "
+              "the first row is the column headers, every row has the same number of cells, at "
+              "most 4 columns and 8 rows. Cells may use **bold** and line breaks. Use one wherever "
+              "forms line up side by side (endings, cases, conjugations, word pairs).\n"
+              "Use 4 to 10 blocks: the title, a short introduction with examples, then 1 to 3 "
+              "sections — include a table when the rule has forms that line up. Write example "
+              "sentences in %2, followed by a translation in %1 in parentheses when the two "
+              "languages differ. This is the only thing you write explaining the rule; do not "
+              "describe or reference any images or audio.\n").arg(explanationLang, termLang)
+        : QStringLiteral("Leave \"theoryBlocks\" as an empty array — no grammar explanation was requested.\n");
 
     return QStringLiteral(
         "Generate a grammar lesson for a language learner on the topic \"%1\".\n"
@@ -146,9 +251,8 @@ QJsonObject buildResponseSchema() {
     return QJsonObject{
         {QStringLiteral("type"), QStringLiteral("OBJECT")},
         {QStringLiteral("properties"), QJsonObject{
-            {QStringLiteral("theory"), QJsonObject{
-                {QStringLiteral("type"), QStringLiteral("ARRAY")},
-                {QStringLiteral("items"), QJsonObject{{QStringLiteral("type"), QStringLiteral("STRING")}}}
+            {QStringLiteral("theoryBlocks"), QJsonObject{
+                {QStringLiteral("type"), QStringLiteral("ARRAY")}, {QStringLiteral("items"), theoryBlockSchema()}
             }},
             {QStringLiteral("gapQuestions"), QJsonObject{
                 {QStringLiteral("type"), QStringLiteral("ARRAY")}, {QStringLiteral("items"), gapItem}
@@ -164,21 +268,26 @@ QJsonObject buildResponseSchema() {
             }}
         }},
         {QStringLiteral("required"), QJsonArray{
-            QStringLiteral("theory"), QStringLiteral("gapQuestions"), QStringLiteral("mcQuestions"),
+            QStringLiteral("theoryBlocks"), QStringLiteral("gapQuestions"), QStringLiteral("mcQuestions"),
             QStringLiteral("comboQuestions"), QStringLiteral("dragdropQuestions")
         }}
     };
 }
 
 QVariantMap parseRuleSet(const QJsonObject& payload, const TypeCounts& counts) {
-    QVariantList blocks;
-    for (const auto& p : payload[QStringLiteral("theory")].toArray()) {
-        const QString paragraph = p.toString().trimmed();
-        if (paragraph.isEmpty()) continue;
-        QVariantMap block;
-        block[QStringLiteral("kind")]  = QStringLiteral("text");
-        block[QStringLiteral("value")] = paragraph;
-        blocks.append(block);
+    // "theory" (plain paragraphs) is what a Cloud Function deployed before
+    // "theoryBlocks" existed still returns — read it when there are no
+    // blocks, so this client works against either backend.
+    QVariantList blocks = parseTheoryBlocks(payload[QStringLiteral("theoryBlocks")].toArray());
+    if (!payload.contains(QStringLiteral("theoryBlocks"))) {
+        for (const auto& p : payload[QStringLiteral("theory")].toArray()) {
+            const QString paragraph = p.toString().trimmed();
+            if (paragraph.isEmpty()) continue;
+            QVariantMap block;
+            block[QStringLiteral("kind")]  = QStringLiteral("text");
+            block[QStringLiteral("value")] = paragraph;
+            blocks.append(block);
+        }
     }
     QVariantMap theory;
     theory[QStringLiteral("blocks")] = blocks;

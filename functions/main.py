@@ -332,14 +332,14 @@ def _clamp_count(count: int) -> int:
 # control per question type in CreatingRuleSet.qml) rather than derived from
 # one combined total. term_lang governs the generated question
 # sentences/options/answers (the language being learned); explanation_lang
-# governs the "theory" paragraphs — same split as build_prompt()'s
+# governs the explanation ("theoryBlocks") — same split as build_prompt()'s
 # from_lang/to_lang for word sets, so a learner can be quizzed in the target
 # language while still reading the rule explanation in one they understand.
 # include_theory lets the creator opt out of that explanation altogether
 # (CreatingRuleSet.qml's "Explain grammar" toggle, on by default) — Gemini
-# is asked to leave "theory" as an empty array instead of spending output
-# tokens on it. build_rule_schema's "theory" stays required either way since
-# an empty array already satisfies that.
+# is asked to leave "theoryBlocks" as an empty array instead of spending
+# output tokens on it. build_rule_schema's "theoryBlocks" stays required
+# either way since an empty array already satisfies that.
 def build_rule_prompt(theme: str, gap_count: int, mc_count: int, combo_count: int, dragdrop_count: int,
                        term_lang: str, explanation_lang: str, include_theory: bool = True) -> str:
     gap_count, mc_count, combo_count, dragdrop_count = (
@@ -349,11 +349,27 @@ def build_rule_prompt(theme: str, gap_count: int, mc_count: int, combo_count: in
         return f"{target + RULE_PER_TYPE_REQUEST_BUFFER}" if target > 0 else "0 (leave this array empty)"
 
     theory_line = (
-        f'First write a short, clear grammar explanation in "theory", in {explanation_lang}, as 1 '
-        "to 4 short plain-text paragraphs (one paragraph per array entry) — this is the only "
-        "thing you write explaining the rule; do not describe or reference any images or audio.\n"
+        f'First write a clear, well-structured grammar explanation in "theoryBlocks", in {explanation_lang}, '
+        "laid out like a page of a good grammar textbook. Each entry is one block whose "
+        '"kind" is one of:\n'
+        '- "heading": a heading in "text", with "level" 1 (the lesson title — exactly '
+        "one, as the very first block), 2 (an optional short subtitle straight after the "
+        "title) or 3 (a section heading).\n"
+        '- "text": a paragraph in "text". Put key terms in **double asterisks** (bold) '
+        "and example sentences in *single asterisks* (italic); start each list item on its "
+        'own line with "- ", and use line breaks (\\n) to put each example on its own '
+        'line. No other formatting — no "#", HTML, links or tables written as text.\n'
+        '- "table": a table in "rows" (an array of rows, each an array of cell strings): '
+        "the first row is the column headers, every row has the same number of cells, at "
+        "most 4 columns and 8 rows. Cells may use **bold** and line breaks. Use one wherever "
+        "forms line up side by side (endings, cases, conjugations, word pairs).\n"
+        "Use 4 to 10 blocks: the title, a short introduction with examples, then 1 to 3 "
+        "sections — include a table when the rule has forms that line up. Write example "
+        f"sentences in {term_lang}, followed by a translation in {explanation_lang} in parentheses when the two "
+        "languages differ. This is the only thing you write explaining the rule; do not "
+        "describe or reference any images or audio.\n"
         if include_theory else
-        'Leave "theory" as an empty array — no grammar explanation was requested.\n'
+        'Leave "theoryBlocks" as an empty array — no grammar explanation was requested.\n'
     )
 
     return (
@@ -405,6 +421,20 @@ def _single_blank_item_schema() -> dict:
     }
 
 
+def _theory_block_schema() -> dict:
+    # Mirrors aiRuleSetShared.cpp's theoryBlockSchema().
+    return {
+        "type": "OBJECT",
+        "properties": {
+            "kind": {"type": "STRING", "enum": ["heading", "text", "table"]},
+            "text": {"type": "STRING"},
+            "level": {"type": "INTEGER"},
+            "rows": {"type": "ARRAY", "items": {"type": "ARRAY", "items": {"type": "STRING"}}},
+        },
+        "required": ["kind"],
+    }
+
+
 def build_rule_schema() -> dict:
     gap_item = {
         "type": "OBJECT",
@@ -418,14 +448,79 @@ def build_rule_schema() -> dict:
     return {
         "type": "OBJECT",
         "properties": {
-            "theory": {"type": "ARRAY", "items": {"type": "STRING"}},
+            "theoryBlocks": {"type": "ARRAY", "items": _theory_block_schema()},
             "gapQuestions": {"type": "ARRAY", "items": gap_item},
             "mcQuestions": {"type": "ARRAY", "items": single_blank_item},
             "comboQuestions": {"type": "ARRAY", "items": single_blank_item},
             "dragdropQuestions": {"type": "ARRAY", "items": single_blank_item},
         },
-        "required": ["theory", "gapQuestions", "mcQuestions", "comboQuestions", "dragdropQuestions"],
+        "required": ["theoryBlocks", "gapQuestions", "mcQuestions", "comboQuestions", "dragdropQuestions"],
     }
+
+
+# Same caps and cleanup as aiRuleSetShared.cpp's parseTheoryBlocks(), which
+# remains the authoritative mapping onto the app's blocks — this just keeps
+# malformed or oversized blocks from being sent at all.
+MAX_THEORY_BLOCKS = 16
+MAX_TABLE_ROWS = 12
+MAX_TABLE_COLUMNS = 6
+
+
+def _theory_text(value) -> str:
+    return (value if isinstance(value, str) else "").replace("\\n", "\n").strip()
+
+
+def _clean_theory_blocks(blocks: list) -> list:
+    cleaned = []
+    for b in blocks:
+        if len(cleaned) >= MAX_THEORY_BLOCKS:
+            break
+        if not isinstance(b, dict):
+            continue
+        kind = b.get("kind")
+        if kind in ("heading", "text"):
+            text = _theory_text(b.get("text"))
+            if not text:
+                continue
+            block = {"kind": kind, "text": text}
+            if kind == "heading":
+                block["text"] = " ".join(text.split())
+                try:
+                    block["level"] = max(1, min(3, int(b.get("level", 3))))
+                except (TypeError, ValueError):
+                    block["level"] = 3
+            cleaned.append(block)
+        elif kind == "table":
+            rows = []
+            for r in b.get("rows") or []:
+                if len(rows) >= MAX_TABLE_ROWS:
+                    break
+                cells = [_theory_text(c) for c in (r if isinstance(r, list) else [])][:MAX_TABLE_COLUMNS]
+                if cells:
+                    rows.append(cells)
+            if len(rows) < 2:
+                continue
+            columns = max(len(r) for r in rows)
+            cleaned.append({"kind": "table", "rows": [r + [""] * (columns - len(r)) for r in rows]})
+    return cleaned
+
+
+_STYLE_MARKERS = re.compile(r"\*\*(\S(?:.*?\S)?)\*\*|\*(\S(?:.*?\S)?)\*")
+
+
+def _legacy_theory(blocks: list) -> list:
+    """Flattens theoryBlocks into the plain "theory" paragraphs app versions
+    from before theoryBlocks existed read: formatting marks stripped, a
+    table as one "a | b | c" line per row."""
+    def plain(text: str) -> str:
+        return _STYLE_MARKERS.sub(lambda m: m.group(1) or m.group(2), text)
+    paragraphs = []
+    for b in blocks:
+        if b["kind"] == "table":
+            paragraphs.append("\n".join(" | ".join(plain(c).replace("\n", " ") for c in r) for r in b["rows"]))
+        else:
+            paragraphs.append(plain(b["text"]))
+    return paragraphs
 
 
 _BLANK_RUN = re.compile(r"_{2,}|\u2026{1,}|\[\s*\]|\(\s*\)")
@@ -843,7 +938,8 @@ def _handle_generate_rules(req: https_fn.Request, monthly_limit: int) -> https_f
     if not attempts:
         return _json_response({"code": "ai_failed", "error": "Gemini returned no usable content."}, 502)
 
-    theory = _drop_restricted(next((a.get("theory") for a in attempts if a.get("theory")), []) or [])
+    theory = _drop_restricted(_clean_theory_blocks(
+        next((a.get("theoryBlocks") for a in attempts if a.get("theoryBlocks")), []) or []))
     gap_questions = _drop_restricted(_merge_question_lists([a.get("gapQuestions") or [] for a in attempts]))
     mc_questions = _drop_restricted(_clean_single_blank_list(
         _merge_question_lists([a.get("mcQuestions") or [] for a in attempts])))
@@ -860,7 +956,8 @@ def _handle_generate_rules(req: https_fn.Request, monthly_limit: int) -> https_f
                                "limit": monthly_limit, "resetAt": reset_at}, 422)
 
     return _json_response(
-        {"theory": theory, "gapQuestions": gap_questions, "mcQuestions": mc_questions,
+        # "theory" is only for app versions that predate "theoryBlocks".
+        {"theoryBlocks": theory, "theory": _legacy_theory(theory), "gapQuestions": gap_questions, "mcQuestions": mc_questions,
          "comboQuestions": combo_questions, "dragdropQuestions": dragdrop_questions,
          "remaining": remaining, "limit": monthly_limit, "resetAt": reset_at},
         200,
