@@ -1,8 +1,14 @@
 package com.alphahamster.passepartout;
 
+import android.app.Activity;
 import android.content.Intent;
+import android.content.res.Configuration;
+import android.content.res.Resources;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
 
 import org.qtproject.qt.android.bindings.QtActivity;
 
@@ -10,6 +16,8 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.lang.reflect.Field;
+import java.util.Locale;
 
 // Qt's own QtActivity never overrides onNewIntent(), so when Android
 // delivers a new Intent to this already-running Activity (it uses
@@ -127,6 +135,71 @@ public class PassepartoutActivity extends QtActivity
         Intent intent = new Intent(Intent.ACTION_VIEW);
         intent.setData(Uri.fromFile(claimed));
         setIntent(intent);
+    }
+
+    // Called from AppController::applyInterfaceLanguage(). The few texts
+    // Android itself draws inside the app — Qt's Cut / Copy / Paste /
+    // Select all menu over a text selection takes them from android.R.string
+    // — follow this Activity's resource locale, which is the phone's system
+    // language, not the interface language chosen in Passepartout. This
+    // points those resources at the chosen one instead (an empty tag goes
+    // back to the system language). Only resource lookups change; nothing is
+    // restarted — so Qt's menu, whose buttons were labelled once when it was
+    // created, is relabelled as well (relabelQtEditMenus()).
+    public static void setResourceLocale(final Activity activity, final String languageTag)
+    {
+        if (activity == null)
+            return;
+        activity.runOnUiThread(() -> {
+            Locale locale = languageTag.isEmpty()
+                ? Resources.getSystem().getConfiguration().getLocales().get(0)
+                : Locale.forLanguageTag(languageTag);
+            for (Resources res : new Resources[] { activity.getResources(),
+                                                   activity.getApplicationContext().getResources() }) {
+                Configuration config = new Configuration(res.getConfiguration());
+                config.setLocale(locale);
+                res.updateConfiguration(config, res.getDisplayMetrics());
+            }
+            relabelQtEditMenus(activity, activity.getWindow().getDecorView());
+        });
+    }
+
+    // Qt's edit menu (org.qtproject.qt.android.EditContextView) belongs to
+    // the QtEditText view Qt keeps in the window for the keyboard, and has
+    // no public way in: reach it by Qt's own field names (Qt 6.11's
+    // QtEditText.m_editPopupMenu -> EditPopupMenu.m_view, each button's
+    // m_buttonId being the android.R.string it shows). proguard-rules.pro
+    // keeps those names. If a later Qt renames them, this only logs and
+    // the menu stays in the language it started in until the next launch.
+    private static void relabelQtEditMenus(Activity activity, View view)
+    {
+        if (view.getClass().getName().equals("org.qtproject.qt.android.QtEditText")) {
+            try {
+                Object menu = field(view.getClass(), "m_editPopupMenu").get(view);
+                ViewGroup menuView = (ViewGroup) field(menu.getClass(), "m_view").get(menu);
+                for (int i = 0; i < menuView.getChildCount(); ++i) {
+                    View button = menuView.getChildAt(i);
+                    if (button instanceof TextView) {
+                        int stringId = field(button.getClass(), "m_buttonId").getInt(button);
+                        ((TextView) button).setText(activity.getResources().getString(stringId));
+                    }
+                }
+            } catch (Exception e) {
+                android.util.Log.w("Passepartout", "Couldn't relabel Qt's edit menu", e);
+            }
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); ++i)
+                relabelQtEditMenus(activity, group.getChildAt(i));
+        }
+    }
+
+    private static Field field(Class<?> cls, String name) throws NoSuchFieldException
+    {
+        Field f = cls.getDeclaredField(name);
+        f.setAccessible(true);
+        return f;
     }
 
     private static native void nativeOnNewIntent();

@@ -7,6 +7,9 @@
 #include <QLocale>
 #include <QCoreApplication>
 #include <QQmlEngine>
+#ifdef Q_OS_ANDROID
+#include <QJniObject>
+#endif
 
 namespace {
 constexpr auto kInterfaceLanguageKey = "interfaceLanguage";
@@ -108,6 +111,20 @@ void AppController::applyInterfaceLanguage(int languageId) {
     static QTranslator translator;
     qApp->removeTranslator(&translator);
     const auto lang = static_cast<LanguageHelper::Language>(languageId);
+#ifdef Q_OS_ANDROID
+    // The edit menu over a text selection (Cut / Copy / Select all) is drawn
+    // by Android in its resource language — see
+    // PassepartoutActivity.setResourceLocale().
+    const QString tag = lang == LanguageHelper::NotSelected
+        ? QString() : LanguageHelper::localeCode(lang).replace(QLatin1Char('_'), QLatin1Char('-'));
+    QJniObject activity = QJniObject::callStaticObjectMethod(
+        "org/qtproject/qt/android/QtNative", "activity", "()Landroid/app/Activity;");
+    if (activity.isValid())
+        QJniObject::callStaticMethod<void>(
+            "com/alphahamster/passepartout/PassepartoutActivity", "setResourceLocale",
+            "(Landroid/app/Activity;Ljava/lang/String;)V",
+            activity.object(), QJniObject::fromString(tag).object<jstring>());
+#endif
     if (lang == LanguageHelper::English || lang == LanguageHelper::NotSelected)
         return;
     const QString code = LanguageHelper::localeCode(lang);
