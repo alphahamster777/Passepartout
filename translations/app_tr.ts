@@ -206,7 +206,7 @@
         <translation>İpucu Dili</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="+236"/>
+        <location filename="../AiGeneratorPopup.qml" line="+259"/>
         <location filename="../CreatingRecSet.qml" line="+879"/>
         <location filename="../LanguagePickerPopup.qml" line="+158"/>
         <source>Cancel</source>
@@ -218,7 +218,7 @@
         <translation>✨ Yapay Zeka Kelime Seti Oluşturucu</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="-118"/>
+        <location filename="../AiGeneratorPopup.qml" line="-124"/>
         <source>Powered by Gemini</source>
         <translation>Gemini destekli</translation>
     </message>
@@ -268,7 +268,7 @@
         <translation>Gemini&apos;ye soruluyor…</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+20"/>
         <source>Cancel request</source>
         <translation>İsteği İptal Et</translation>
     </message>
@@ -452,7 +452,7 @@
         <translation>%1dk içinde</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+44"/>
         <source>Select Image</source>
         <translation>Görsel Seç</translation>
     </message>
@@ -527,12 +527,12 @@
         <translation>🫳 Sürükle ve Bırak</translation>
     </message>
     <message>
-        <location line="+1198"/>
+        <location line="+1218"/>
         <source>Cancel</source>
         <translation>İptal</translation>
     </message>
     <message>
-        <location line="-1149"/>
+        <location line="-1169"/>
         <source>Set title…</source>
         <translation>Başlık girin…</translation>
     </message>
@@ -553,11 +553,11 @@
     </message>
     <message>
         <location line="+7"/>
-        <source>To format text, select it and tap Bold, Italic or • List. The marks this adds (**bold**, *italic*, &quot;- &quot; at a line&apos;s start) also work typed by hand, in table cells too, and show as formatting in the preview and test.</source>
-        <translation>Biçimlendirmek için metni seçip Kalın, İtalik veya • Liste&apos;ye dokunun. Eklenen işaretler (**kalın**, *italik*, satır başında &quot;- &quot;) elle yazıldığında da, tablo hücrelerinde de çalışır ve önizlemede ve testte biçimlendirme olarak görünür.</translation>
+        <source>To format text, select it and tap Bold, Italic or • List.</source>
+        <translation>Biçimlendirmek için metni seçip Kalın, İtalik veya • Liste&apos;ye dokunun.</translation>
     </message>
     <message>
-        <location line="+76"/>
+        <location filename="../TheoryFormatBar.qml" line="+85"/>
         <source>Bold</source>
         <translation>Kalın</translation>
     </message>
@@ -572,17 +572,17 @@
         <translation>Liste</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location filename="../CreatingRuleSet.qml" line="+80"/>
         <source>Explain the rule this set practices…</source>
         <translation>Bu setin pratik yaptığı kuralı açıklayın…</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+66"/>
         <source>Heading</source>
         <translation>Başlık</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+11"/>
         <source>Title</source>
         <translation>Ana başlık</translation>
     </message>
@@ -819,12 +819,12 @@
         <translation>Başlık gerekli</translation>
     </message>
     <message>
-        <location line="-1213"/>
+        <location line="-1233"/>
         <source>💡 Explain grammar</source>
         <translation>💡 Grameri açıkla</translation>
     </message>
     <message>
-        <location line="-578"/>
+        <location line="-542"/>
         <source>Could not load a %1 question: %2</source>
         <translation>%1 sorusu yüklenemedi: %2</translation>
     </message>
@@ -834,7 +834,7 @@
         <translation>İstenen %2 sorudan yalnızca %1 tanesi oluşturuldu — daha geniş bir konu deneyin veya yukarıdaki sayıları azaltın.</translation>
     </message>
     <message>
-        <location line="+486"/>
+        <location line="+450"/>
         <source>Explanation Language</source>
         <translation>Açıklama dili</translation>
     </message>
@@ -857,7 +857,7 @@
 <context>
     <name>FirebaseAiHelper</name>
     <message>
-        <location filename="../src/firebaseAiHelper.cpp" line="+153"/>
+        <location filename="../src/firebaseAiHelper.cpp" line="+155"/>
         <source>This topic can&apos;t be generated. The AI only creates content suitable for all ages — sexual, profane or offensive topics aren&apos;t supported. Please try a different topic.</source>
         <translation>Bu konu oluşturulamaz. Yapay zeka yalnızca her yaşa uygun içerik oluşturur — cinsel, kaba veya saldırgan konular desteklenmez. Lütfen farklı bir konu deneyin.</translation>
     </message>
@@ -879,30 +879,35 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+87"/>
+        <location line="+89"/>
         <location line="+128"/>
         <source>Enter a theme first.</source>
         <translation>Önce bir konu girin.</translation>
     </message>
     <message>
-        <location line="-213"/>
+        <location line="-215"/>
         <source>The theme is too long (max %1 characters).</source>
         <translation>Konu çok uzun (en fazla %1 karakter).</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+215"/>
+        <location line="+217"/>
         <source>Set at least one question type above zero.</source>
         <translation>En az bir soru türünü sıfırın üzerine ayarlayın.</translation>
     </message>
     <message>
-        <location line="-213"/>
-        <location line="+45"/>
+        <location line="-215"/>
+        <location line="+47"/>
         <source>Your session expired — please sign in again.</source>
         <translation>Oturumunuzun süresi doldu — lütfen tekrar oturum açın.</translation>
     </message>
     <message>
-        <location line="-39"/>
+        <location line="-43"/>
+        <source>The AI took too long to answer. Please try again.</source>
+        <translation>Yapay zekâ yanıt vermekte çok gecikti. Lütfen tekrar deneyin.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>Couldn&apos;t reach the server. Check your internet connection and try again.</source>
         <translation>Sunucuya ulaşılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.</translation>
     </message>
@@ -910,12 +915,12 @@
         <location line="+1"/>
         <location line="+44"/>
         <location line="+94"/>
-        <location line="+142"/>
+        <location line="+148"/>
         <source>Something went wrong. Please try again.</source>
         <translation>Bir sorun oluştu. Lütfen tekrar deneyin.</translation>
     </message>
     <message>
-        <location line="-267"/>
+        <location line="-273"/>
         <source>Not signed in.</source>
         <translation>Oturum açılmadı.</translation>
     </message>
@@ -1669,7 +1674,7 @@ Kelime seti veya kütüphane eklemek için + Oluştur&apos;a dokunun.</translati
 <context>
     <name>TheoryTableEditor</name>
     <message>
-        <location filename="../TheoryTableEditor.qml" line="+92"/>
+        <location filename="../TheoryTableEditor.qml" line="+140"/>
         <source>Rows</source>
         <translation>Satırlar</translation>
     </message>
@@ -1677,6 +1682,14 @@ Kelime seti veya kütüphane eklemek için + Oluştur&apos;a dokunun.</translati
         <location line="+21"/>
         <source>Columns</source>
         <translation>Sütunlar</translation>
+    </message>
+</context>
+<context>
+    <name>WordLetterPicker</name>
+    <message>
+        <location filename="../WordLetterPicker.qml" line="+19"/>
+        <source>Tap two letters to select part of the word:</source>
+        <translation>Kelimenin bir kısmını seçmek için iki harfe dokunun:</translation>
     </message>
 </context>
 </TS>

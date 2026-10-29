@@ -206,7 +206,7 @@
         <translation>इशाऱ्याची भाषा</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="+236"/>
+        <location filename="../AiGeneratorPopup.qml" line="+259"/>
         <location filename="../CreatingRecSet.qml" line="+879"/>
         <location filename="../LanguagePickerPopup.qml" line="+158"/>
         <source>Cancel</source>
@@ -218,7 +218,7 @@
         <translation>✨ एआय शब्द संच जनरेटर</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="-118"/>
+        <location filename="../AiGeneratorPopup.qml" line="-124"/>
         <source>Powered by Gemini</source>
         <translation>Gemini द्वारा समर्थित</translation>
     </message>
@@ -268,7 +268,7 @@
         <translation>Gemini ला विचारत आहे…</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+20"/>
         <source>Cancel request</source>
         <translation>विनंती रद्द करा</translation>
     </message>
@@ -452,7 +452,7 @@
         <translation>%1मि मध्ये</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+44"/>
         <source>Select Image</source>
         <translation>प्रतिमा निवडा</translation>
     </message>
@@ -527,12 +527,12 @@
         <translation>🫳 ड्रॅग आणि ड्रॉप</translation>
     </message>
     <message>
-        <location line="+1198"/>
+        <location line="+1218"/>
         <source>Cancel</source>
         <translation>रद्द करा</translation>
     </message>
     <message>
-        <location line="-1149"/>
+        <location line="-1169"/>
         <source>Set title…</source>
         <translation>शीर्षक प्रविष्ट करा…</translation>
     </message>
@@ -553,11 +553,11 @@
     </message>
     <message>
         <location line="+7"/>
-        <source>To format text, select it and tap Bold, Italic or • List. The marks this adds (**bold**, *italic*, &quot;- &quot; at a line&apos;s start) also work typed by hand, in table cells too, and show as formatting in the preview and test.</source>
-        <translation>मजकूर फॉरमॅट करण्यासाठी तो निवडा आणि ठळक, तिरका किंवा • यादी वर टॅप करा. जोडले जाणारे चिन्ह (**ठळक**, *तिरका*, ओळीच्या सुरुवातीला &quot;- &quot;) हाताने टाइप केल्यावरही, तक्त्याच्या सेलमध्येही काम करतात, आणि पूर्वावलोकन व चाचणीत फॉरमॅटिंग म्हणून दिसतात.</translation>
+        <source>To format text, select it and tap Bold, Italic or • List.</source>
+        <translation>मजकूर फॉरमॅट करण्यासाठी तो निवडा आणि ठळक, तिरका किंवा • यादी वर टॅप करा.</translation>
     </message>
     <message>
-        <location line="+76"/>
+        <location filename="../TheoryFormatBar.qml" line="+85"/>
         <source>Bold</source>
         <translation>ठळक</translation>
     </message>
@@ -572,17 +572,17 @@
         <translation>यादी</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location filename="../CreatingRuleSet.qml" line="+80"/>
         <source>Explain the rule this set practices…</source>
         <translation>हा संच सराव करत असलेला नियम स्पष्ट करा…</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+66"/>
         <source>Heading</source>
         <translation>शीर्षक</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+11"/>
         <source>Title</source>
         <translation>मुख्य शीर्षक</translation>
     </message>
@@ -819,12 +819,12 @@
         <translation>शीर्षक आवश्यक आहे</translation>
     </message>
     <message>
-        <location line="-1213"/>
+        <location line="-1233"/>
         <source>💡 Explain grammar</source>
         <translation>💡 व्याकरण स्पष्ट करा</translation>
     </message>
     <message>
-        <location line="-578"/>
+        <location line="-542"/>
         <source>Could not load a %1 question: %2</source>
         <translation>%1 प्रश्न लोड करता आला नाही: %2</translation>
     </message>
@@ -834,7 +834,7 @@
         <translation>विनंती केलेल्या %2 पैकी फक्त %1 प्रश्न तयार झाले — विस्तृत विषय वापरून पहा, किंवा वरील संख्या कमी करा.</translation>
     </message>
     <message>
-        <location line="+486"/>
+        <location line="+450"/>
         <source>Explanation Language</source>
         <translation>स्पष्टीकरणाची भाषा</translation>
     </message>
@@ -857,7 +857,7 @@
 <context>
     <name>FirebaseAiHelper</name>
     <message>
-        <location filename="../src/firebaseAiHelper.cpp" line="+153"/>
+        <location filename="../src/firebaseAiHelper.cpp" line="+155"/>
         <source>This topic can&apos;t be generated. The AI only creates content suitable for all ages — sexual, profane or offensive topics aren&apos;t supported. Please try a different topic.</source>
         <translation>हा विषय तयार करता येणार नाही. एआय फक्त सर्व वयोगटांसाठी योग्य सामग्री तयार करतो — लैंगिक, अश्लील किंवा आक्षेपार्ह विषयांना समर्थन नाही. कृपया दुसरा विषय वापरून पहा.</translation>
     </message>
@@ -879,30 +879,35 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+87"/>
+        <location line="+89"/>
         <location line="+128"/>
         <source>Enter a theme first.</source>
         <translation>आधी एक विषय प्रविष्ट करा.</translation>
     </message>
     <message>
-        <location line="-213"/>
+        <location line="-215"/>
         <source>The theme is too long (max %1 characters).</source>
         <translation>विषय खूप मोठा आहे (कमाल %1 वर्ण).</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+215"/>
+        <location line="+217"/>
         <source>Set at least one question type above zero.</source>
         <translation>किमान एक प्रश्न प्रकार शून्यापेक्षा जास्त सेट करा.</translation>
     </message>
     <message>
-        <location line="-213"/>
-        <location line="+45"/>
+        <location line="-215"/>
+        <location line="+47"/>
         <source>Your session expired — please sign in again.</source>
         <translation>तुमचे सत्र संपले आहे — कृपया पुन्हा साइन इन करा.</translation>
     </message>
     <message>
-        <location line="-39"/>
+        <location line="-43"/>
+        <source>The AI took too long to answer. Please try again.</source>
+        <translation>AI ला उत्तर द्यायला खूप वेळ लागला. कृपया पुन्हा प्रयत्न करा.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>Couldn&apos;t reach the server. Check your internet connection and try again.</source>
         <translation>सर्व्हरशी संपर्क होऊ शकला नाही. तुमचे इंटरनेट कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.</translation>
     </message>
@@ -910,12 +915,12 @@
         <location line="+1"/>
         <location line="+44"/>
         <location line="+94"/>
-        <location line="+142"/>
+        <location line="+148"/>
         <source>Something went wrong. Please try again.</source>
         <translation>काहीतरी चुकले. कृपया पुन्हा प्रयत्न करा.</translation>
     </message>
     <message>
-        <location line="-267"/>
+        <location line="-273"/>
         <source>Not signed in.</source>
         <translation>साइन इन केलेले नाही.</translation>
     </message>
@@ -1669,7 +1674,7 @@ Tap + Create to add a word set or library.</source>
 <context>
     <name>TheoryTableEditor</name>
     <message>
-        <location filename="../TheoryTableEditor.qml" line="+92"/>
+        <location filename="../TheoryTableEditor.qml" line="+140"/>
         <source>Rows</source>
         <translation>ओळी</translation>
     </message>
@@ -1677,6 +1682,14 @@ Tap + Create to add a word set or library.</source>
         <location line="+21"/>
         <source>Columns</source>
         <translation>स्तंभ</translation>
+    </message>
+</context>
+<context>
+    <name>WordLetterPicker</name>
+    <message>
+        <location filename="../WordLetterPicker.qml" line="+19"/>
+        <source>Tap two letters to select part of the word:</source>
+        <translation>शब्दाचा काही भाग निवडण्यासाठी दोन अक्षरांवर टॅप करा:</translation>
     </message>
 </context>
 </TS>

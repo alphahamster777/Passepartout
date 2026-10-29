@@ -206,7 +206,7 @@
         <translation>Ngôn ngữ gợi ý</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="+236"/>
+        <location filename="../AiGeneratorPopup.qml" line="+259"/>
         <location filename="../CreatingRecSet.qml" line="+879"/>
         <location filename="../LanguagePickerPopup.qml" line="+158"/>
         <source>Cancel</source>
@@ -218,7 +218,7 @@
         <translation>✨ Trình tạo bộ từ bằng AI</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="-118"/>
+        <location filename="../AiGeneratorPopup.qml" line="-124"/>
         <source>Powered by Gemini</source>
         <translation>Được hỗ trợ bởi Gemini</translation>
     </message>
@@ -268,7 +268,7 @@
         <translation>Đang hỏi Gemini…</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+20"/>
         <source>Cancel request</source>
         <translation>Hủy yêu cầu</translation>
     </message>
@@ -452,7 +452,7 @@
         <translation>trong %1p</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+44"/>
         <source>Select Image</source>
         <translation>Chọn hình ảnh</translation>
     </message>
@@ -527,12 +527,12 @@
         <translation>🫳 Kéo và thả</translation>
     </message>
     <message>
-        <location line="+1198"/>
+        <location line="+1218"/>
         <source>Cancel</source>
         <translation>Hủy</translation>
     </message>
     <message>
-        <location line="-1149"/>
+        <location line="-1169"/>
         <source>Set title…</source>
         <translation>Nhập tiêu đề…</translation>
     </message>
@@ -553,11 +553,11 @@
     </message>
     <message>
         <location line="+7"/>
-        <source>To format text, select it and tap Bold, Italic or • List. The marks this adds (**bold**, *italic*, &quot;- &quot; at a line&apos;s start) also work typed by hand, in table cells too, and show as formatting in the preview and test.</source>
-        <translation>Để định dạng, hãy chọn văn bản rồi chạm Đậm, Nghiêng hoặc • Danh sách. Các ký hiệu được thêm (**đậm**, *nghiêng*, &quot;- &quot; ở đầu dòng) cũng hoạt động khi gõ tay, kể cả trong ô bảng, và hiển thị thành định dạng trong phần xem trước và bài kiểm tra.</translation>
+        <source>To format text, select it and tap Bold, Italic or • List.</source>
+        <translation>Để định dạng, hãy chọn văn bản rồi chạm Đậm, Nghiêng hoặc • Danh sách.</translation>
     </message>
     <message>
-        <location line="+76"/>
+        <location filename="../TheoryFormatBar.qml" line="+85"/>
         <source>Bold</source>
         <translation>Đậm</translation>
     </message>
@@ -572,17 +572,17 @@
         <translation>Danh sách</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location filename="../CreatingRuleSet.qml" line="+80"/>
         <source>Explain the rule this set practices…</source>
         <translation>Giải thích quy tắc mà bộ này luyện tập…</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+66"/>
         <source>Heading</source>
         <translation>Tiêu đề mục</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+11"/>
         <source>Title</source>
         <translation>Tiêu đề</translation>
     </message>
@@ -819,12 +819,12 @@
         <translation>Cần có tiêu đề</translation>
     </message>
     <message>
-        <location line="-1213"/>
+        <location line="-1233"/>
         <source>💡 Explain grammar</source>
         <translation>💡 Giải thích ngữ pháp</translation>
     </message>
     <message>
-        <location line="-578"/>
+        <location line="-542"/>
         <source>Could not load a %1 question: %2</source>
         <translation>Không thể tải câu hỏi %1: %2</translation>
     </message>
@@ -834,7 +834,7 @@
         <translation>Chỉ tạo được %1 trong số %2 câu hỏi yêu cầu — hãy thử chủ đề rộng hơn, hoặc giảm số lượng ở trên.</translation>
     </message>
     <message>
-        <location line="+486"/>
+        <location line="+450"/>
         <source>Explanation Language</source>
         <translation>Ngôn ngữ giải thích</translation>
     </message>
@@ -857,7 +857,7 @@
 <context>
     <name>FirebaseAiHelper</name>
     <message>
-        <location filename="../src/firebaseAiHelper.cpp" line="+153"/>
+        <location filename="../src/firebaseAiHelper.cpp" line="+155"/>
         <source>This topic can&apos;t be generated. The AI only creates content suitable for all ages — sexual, profane or offensive topics aren&apos;t supported. Please try a different topic.</source>
         <translation>Không thể tạo nội dung cho chủ đề này. AI chỉ tạo nội dung phù hợp với mọi lứa tuổi — không hỗ trợ các chủ đề tình dục, tục tĩu hoặc xúc phạm. Vui lòng thử chủ đề khác.</translation>
     </message>
@@ -879,30 +879,35 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+87"/>
+        <location line="+89"/>
         <location line="+128"/>
         <source>Enter a theme first.</source>
         <translation>Hãy nhập chủ đề trước.</translation>
     </message>
     <message>
-        <location line="-213"/>
+        <location line="-215"/>
         <source>The theme is too long (max %1 characters).</source>
         <translation>Chủ đề quá dài (tối đa %1 ký tự).</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+215"/>
+        <location line="+217"/>
         <source>Set at least one question type above zero.</source>
         <translation>Hãy đặt ít nhất một loại câu hỏi lớn hơn 0.</translation>
     </message>
     <message>
-        <location line="-213"/>
-        <location line="+45"/>
+        <location line="-215"/>
+        <location line="+47"/>
         <source>Your session expired — please sign in again.</source>
         <translation>Phiên của bạn đã hết hạn — vui lòng đăng nhập lại.</translation>
     </message>
     <message>
-        <location line="-39"/>
+        <location line="-43"/>
+        <source>The AI took too long to answer. Please try again.</source>
+        <translation>AI phản hồi quá lâu. Vui lòng thử lại.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>Couldn&apos;t reach the server. Check your internet connection and try again.</source>
         <translation>Không thể kết nối tới máy chủ. Hãy kiểm tra kết nối internet và thử lại.</translation>
     </message>
@@ -910,12 +915,12 @@
         <location line="+1"/>
         <location line="+44"/>
         <location line="+94"/>
-        <location line="+142"/>
+        <location line="+148"/>
         <source>Something went wrong. Please try again.</source>
         <translation>Đã xảy ra lỗi. Vui lòng thử lại.</translation>
     </message>
     <message>
-        <location line="-267"/>
+        <location line="-273"/>
         <source>Not signed in.</source>
         <translation>Chưa đăng nhập.</translation>
     </message>
@@ -1669,7 +1674,7 @@ Chạm + Tạo để thêm bộ từ hoặc thư viện.</translation>
 <context>
     <name>TheoryTableEditor</name>
     <message>
-        <location filename="../TheoryTableEditor.qml" line="+92"/>
+        <location filename="../TheoryTableEditor.qml" line="+140"/>
         <source>Rows</source>
         <translation>Hàng</translation>
     </message>
@@ -1677,6 +1682,14 @@ Chạm + Tạo để thêm bộ từ hoặc thư viện.</translation>
         <location line="+21"/>
         <source>Columns</source>
         <translation>Cột</translation>
+    </message>
+</context>
+<context>
+    <name>WordLetterPicker</name>
+    <message>
+        <location filename="../WordLetterPicker.qml" line="+19"/>
+        <source>Tap two letters to select part of the word:</source>
+        <translation>Chạm vào hai chữ cái để chọn một phần của từ:</translation>
     </message>
 </context>
 </TS>

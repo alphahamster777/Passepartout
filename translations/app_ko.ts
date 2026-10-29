@@ -206,7 +206,7 @@
         <translation>힌트 언어</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="+236"/>
+        <location filename="../AiGeneratorPopup.qml" line="+259"/>
         <location filename="../CreatingRecSet.qml" line="+879"/>
         <location filename="../LanguagePickerPopup.qml" line="+158"/>
         <source>Cancel</source>
@@ -218,7 +218,7 @@
         <translation>✨ AI 단어 세트 생성기</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="-118"/>
+        <location filename="../AiGeneratorPopup.qml" line="-124"/>
         <source>Powered by Gemini</source>
         <translation>Gemini 기반</translation>
     </message>
@@ -268,7 +268,7 @@
         <translation>Gemini에 요청 중…</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+20"/>
         <source>Cancel request</source>
         <translation>요청 취소</translation>
     </message>
@@ -452,7 +452,7 @@
         <translation>%1분 후</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+44"/>
         <source>Select Image</source>
         <translation>이미지 선택</translation>
     </message>
@@ -527,12 +527,12 @@
         <translation>🫳 드래그 앤 드롭</translation>
     </message>
     <message>
-        <location line="+1198"/>
+        <location line="+1218"/>
         <source>Cancel</source>
         <translation>취소</translation>
     </message>
     <message>
-        <location line="-1149"/>
+        <location line="-1169"/>
         <source>Set title…</source>
         <translation>제목 입력…</translation>
     </message>
@@ -553,11 +553,11 @@
     </message>
     <message>
         <location line="+7"/>
-        <source>To format text, select it and tap Bold, Italic or • List. The marks this adds (**bold**, *italic*, &quot;- &quot; at a line&apos;s start) also work typed by hand, in table cells too, and show as formatting in the preview and test.</source>
-        <translation>서식을 지정하려면 텍스트를 선택하고 굵게, 기울임꼴 또는 • 목록을 탭하세요. 추가되는 기호(**굵게**, *기울임꼴*, 줄 맨 앞의 &quot;- &quot;)는 직접 입력해도, 표 셀 안에서도 작동하며 미리보기와 테스트에서 서식으로 표시됩니다.</translation>
+        <source>To format text, select it and tap Bold, Italic or • List.</source>
+        <translation>서식을 지정하려면 텍스트를 선택하고 굵게, 기울임꼴 또는 • 목록을 탭하세요.</translation>
     </message>
     <message>
-        <location line="+76"/>
+        <location filename="../TheoryFormatBar.qml" line="+85"/>
         <source>Bold</source>
         <translation>굵게</translation>
     </message>
@@ -572,17 +572,17 @@
         <translation>목록</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location filename="../CreatingRuleSet.qml" line="+80"/>
         <source>Explain the rule this set practices…</source>
         <translation>이 세트가 연습하는 규칙을 설명하세요…</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+66"/>
         <source>Heading</source>
         <translation>제목</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+11"/>
         <source>Title</source>
         <translation>대제목</translation>
     </message>
@@ -819,12 +819,12 @@
         <translation>제목이 필요합니다</translation>
     </message>
     <message>
-        <location line="-1213"/>
+        <location line="-1233"/>
         <source>💡 Explain grammar</source>
         <translation>💡 문법 설명</translation>
     </message>
     <message>
-        <location line="-578"/>
+        <location line="-542"/>
         <source>Could not load a %1 question: %2</source>
         <translation>%1 질문을 불러올 수 없습니다: %2</translation>
     </message>
@@ -834,7 +834,7 @@
         <translation>요청한 %2개 중 %1개의 질문만 생성되었습니다 — 더 넓은 주제를 시도하거나 위의 숫자를 줄여보세요.</translation>
     </message>
     <message>
-        <location line="+486"/>
+        <location line="+450"/>
         <source>Explanation Language</source>
         <translation>설명 언어</translation>
     </message>
@@ -857,7 +857,7 @@
 <context>
     <name>FirebaseAiHelper</name>
     <message>
-        <location filename="../src/firebaseAiHelper.cpp" line="+153"/>
+        <location filename="../src/firebaseAiHelper.cpp" line="+155"/>
         <source>This topic can&apos;t be generated. The AI only creates content suitable for all ages — sexual, profane or offensive topics aren&apos;t supported. Please try a different topic.</source>
         <translation>이 주제로는 생성할 수 없습니다. AI는 모든 연령에 적합한 콘텐츠만 만듭니다. 성적이거나 저속하거나 불쾌한 주제는 지원되지 않습니다. 다른 주제를 시도해 보세요.</translation>
     </message>
@@ -879,30 +879,35 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+87"/>
+        <location line="+89"/>
         <location line="+128"/>
         <source>Enter a theme first.</source>
         <translation>먼저 주제를 입력하세요.</translation>
     </message>
     <message>
-        <location line="-213"/>
+        <location line="-215"/>
         <source>The theme is too long (max %1 characters).</source>
         <translation>주제가 너무 깁니다(최대 %1자).</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+215"/>
+        <location line="+217"/>
         <source>Set at least one question type above zero.</source>
         <translation>질문 유형을 하나 이상 0보다 크게 설정하세요.</translation>
     </message>
     <message>
-        <location line="-213"/>
-        <location line="+45"/>
+        <location line="-215"/>
+        <location line="+47"/>
         <source>Your session expired — please sign in again.</source>
         <translation>세션이 만료되었습니다. 다시 로그인하세요.</translation>
     </message>
     <message>
-        <location line="-39"/>
+        <location line="-43"/>
+        <source>The AI took too long to answer. Please try again.</source>
+        <translation>AI 응답이 너무 오래 걸렸습니다. 다시 시도해 주세요.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>Couldn&apos;t reach the server. Check your internet connection and try again.</source>
         <translation>서버에 연결할 수 없습니다. 인터넷 연결을 확인하고 다시 시도하세요.</translation>
     </message>
@@ -910,12 +915,12 @@
         <location line="+1"/>
         <location line="+44"/>
         <location line="+94"/>
-        <location line="+142"/>
+        <location line="+148"/>
         <source>Something went wrong. Please try again.</source>
         <translation>문제가 발생했습니다. 다시 시도하세요.</translation>
     </message>
     <message>
-        <location line="-267"/>
+        <location line="-273"/>
         <source>Not signed in.</source>
         <translation>로그인되지 않았습니다.</translation>
     </message>
@@ -1669,7 +1674,7 @@ Tap + Create to add a word set or library.</source>
 <context>
     <name>TheoryTableEditor</name>
     <message>
-        <location filename="../TheoryTableEditor.qml" line="+92"/>
+        <location filename="../TheoryTableEditor.qml" line="+140"/>
         <source>Rows</source>
         <translation>행</translation>
     </message>
@@ -1677,6 +1682,14 @@ Tap + Create to add a word set or library.</source>
         <location line="+21"/>
         <source>Columns</source>
         <translation>열</translation>
+    </message>
+</context>
+<context>
+    <name>WordLetterPicker</name>
+    <message>
+        <location filename="../WordLetterPicker.qml" line="+19"/>
+        <source>Tap two letters to select part of the word:</source>
+        <translation>두 글자를 탭하여 단어의 일부를 선택하세요:</translation>
     </message>
 </context>
 </TS>

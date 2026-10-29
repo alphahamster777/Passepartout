@@ -206,7 +206,7 @@
         <translation>ヒントの言語</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="+236"/>
+        <location filename="../AiGeneratorPopup.qml" line="+259"/>
         <location filename="../CreatingRecSet.qml" line="+879"/>
         <location filename="../LanguagePickerPopup.qml" line="+158"/>
         <source>Cancel</source>
@@ -218,7 +218,7 @@
         <translation>✨ AI 単語セットジェネレーター</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="-118"/>
+        <location filename="../AiGeneratorPopup.qml" line="-124"/>
         <source>Powered by Gemini</source>
         <translation>Gemini 搭載</translation>
     </message>
@@ -268,7 +268,7 @@
         <translation>Gemini に問い合わせ中…</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+20"/>
         <source>Cancel request</source>
         <translation>リクエストをキャンセル</translation>
     </message>
@@ -452,7 +452,7 @@
         <translation>%1分後</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+44"/>
         <source>Select Image</source>
         <translation>画像を選択</translation>
     </message>
@@ -527,12 +527,12 @@
         <translation>🫳 ドラッグ＆ドロップ</translation>
     </message>
     <message>
-        <location line="+1198"/>
+        <location line="+1218"/>
         <source>Cancel</source>
         <translation>キャンセル</translation>
     </message>
     <message>
-        <location line="-1149"/>
+        <location line="-1169"/>
         <source>Set title…</source>
         <translation>タイトルを入力…</translation>
     </message>
@@ -553,11 +553,11 @@
     </message>
     <message>
         <location line="+7"/>
-        <source>To format text, select it and tap Bold, Italic or • List. The marks this adds (**bold**, *italic*, &quot;- &quot; at a line&apos;s start) also work typed by hand, in table cells too, and show as formatting in the preview and test.</source>
-        <translation>書式を設定するには、テキストを選択して「太字」「斜体」「• リスト」をタップします。追加される記号（**太字**、*斜体*、行頭の &quot;- &quot;）は手入力でも、表のセル内でも使え、プレビューとテストでは書式として表示されます。</translation>
+        <source>To format text, select it and tap Bold, Italic or • List.</source>
+        <translation>書式を設定するには、テキストを選択して「太字」「斜体」「• リスト」をタップします。</translation>
     </message>
     <message>
-        <location line="+76"/>
+        <location filename="../TheoryFormatBar.qml" line="+85"/>
         <source>Bold</source>
         <translation>太字</translation>
     </message>
@@ -572,17 +572,17 @@
         <translation>リスト</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location filename="../CreatingRuleSet.qml" line="+80"/>
         <source>Explain the rule this set practices…</source>
         <translation>このセットが練習するルールを説明してください…</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+66"/>
         <source>Heading</source>
         <translation>見出し</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+11"/>
         <source>Title</source>
         <translation>タイトル</translation>
     </message>
@@ -819,12 +819,12 @@
         <translation>タイトルは必須です</translation>
     </message>
     <message>
-        <location line="-1213"/>
+        <location line="-1233"/>
         <source>💡 Explain grammar</source>
         <translation>💡 文法を説明</translation>
     </message>
     <message>
-        <location line="-578"/>
+        <location line="-542"/>
         <source>Could not load a %1 question: %2</source>
         <translation>%1 の質問を読み込めませんでした: %2</translation>
     </message>
@@ -834,7 +834,7 @@
         <translation>要求された%2問中%1問しか生成されませんでした — より広いトピックを試すか、上の数を減らしてください。</translation>
     </message>
     <message>
-        <location line="+486"/>
+        <location line="+450"/>
         <source>Explanation Language</source>
         <translation>説明の言語</translation>
     </message>
@@ -857,7 +857,7 @@
 <context>
     <name>FirebaseAiHelper</name>
     <message>
-        <location filename="../src/firebaseAiHelper.cpp" line="+153"/>
+        <location filename="../src/firebaseAiHelper.cpp" line="+155"/>
         <source>This topic can&apos;t be generated. The AI only creates content suitable for all ages — sexual, profane or offensive topics aren&apos;t supported. Please try a different topic.</source>
         <translation>このトピックは生成できません。AI はすべての年齢に適したコンテンツのみを作成します。性的、卑猥、または不快なトピックには対応していません。別のトピックをお試しください。</translation>
     </message>
@@ -879,30 +879,35 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+87"/>
+        <location line="+89"/>
         <location line="+128"/>
         <source>Enter a theme first.</source>
         <translation>先にテーマを入力してください。</translation>
     </message>
     <message>
-        <location line="-213"/>
+        <location line="-215"/>
         <source>The theme is too long (max %1 characters).</source>
         <translation>テーマが長すぎます（最大 %1 文字）。</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+215"/>
+        <location line="+217"/>
         <source>Set at least one question type above zero.</source>
         <translation>少なくとも 1 つの問題タイプを 0 より大きくしてください。</translation>
     </message>
     <message>
-        <location line="-213"/>
-        <location line="+45"/>
+        <location line="-215"/>
+        <location line="+47"/>
         <source>Your session expired — please sign in again.</source>
         <translation>セッションの有効期限が切れました。もう一度サインインしてください。</translation>
     </message>
     <message>
-        <location line="-39"/>
+        <location line="-43"/>
+        <source>The AI took too long to answer. Please try again.</source>
+        <translation>AI の応答に時間がかかりすぎました。もう一度お試しください。</translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>Couldn&apos;t reach the server. Check your internet connection and try again.</source>
         <translation>サーバーに接続できませんでした。インターネット接続を確認して、もう一度お試しください。</translation>
     </message>
@@ -910,12 +915,12 @@
         <location line="+1"/>
         <location line="+44"/>
         <location line="+94"/>
-        <location line="+142"/>
+        <location line="+148"/>
         <source>Something went wrong. Please try again.</source>
         <translation>問題が発生しました。もう一度お試しください。</translation>
     </message>
     <message>
-        <location line="-267"/>
+        <location line="-273"/>
         <source>Not signed in.</source>
         <translation>サインインしていません。</translation>
     </message>
@@ -1669,7 +1674,7 @@ Tap + Create to add a word set or library.</source>
 <context>
     <name>TheoryTableEditor</name>
     <message>
-        <location filename="../TheoryTableEditor.qml" line="+92"/>
+        <location filename="../TheoryTableEditor.qml" line="+140"/>
         <source>Rows</source>
         <translation>行</translation>
     </message>
@@ -1677,6 +1682,14 @@ Tap + Create to add a word set or library.</source>
         <location line="+21"/>
         <source>Columns</source>
         <translation>列</translation>
+    </message>
+</context>
+<context>
+    <name>WordLetterPicker</name>
+    <message>
+        <location filename="../WordLetterPicker.qml" line="+19"/>
+        <source>Tap two letters to select part of the word:</source>
+        <translation>2 つの文字をタップして、単語の一部を選択します：</translation>
     </message>
 </context>
 </TS>

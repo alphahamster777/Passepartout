@@ -206,7 +206,7 @@
         <translation>Језик наговештаја</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="+236"/>
+        <location filename="../AiGeneratorPopup.qml" line="+259"/>
         <location filename="../CreatingRecSet.qml" line="+879"/>
         <location filename="../LanguagePickerPopup.qml" line="+158"/>
         <source>Cancel</source>
@@ -218,7 +218,7 @@
         <translation>✨ Генератор скупова речи са вештачком интелигенцијом</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="-118"/>
+        <location filename="../AiGeneratorPopup.qml" line="-124"/>
         <source>Powered by Gemini</source>
         <translation>Покреће Gemini</translation>
     </message>
@@ -268,7 +268,7 @@
         <translation>Питање за Gemini…</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+20"/>
         <source>Cancel request</source>
         <translation>Откажи захтев</translation>
     </message>
@@ -452,7 +452,7 @@
         <translation>за %1м</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+44"/>
         <source>Select Image</source>
         <translation>Изабери слику</translation>
     </message>
@@ -527,12 +527,12 @@
         <translation>🫳 Превуци и отпусти</translation>
     </message>
     <message>
-        <location line="+1198"/>
+        <location line="+1218"/>
         <source>Cancel</source>
         <translation>Откажи</translation>
     </message>
     <message>
-        <location line="-1149"/>
+        <location line="-1169"/>
         <source>Set title…</source>
         <translation>Унесите наслов…</translation>
     </message>
@@ -553,11 +553,11 @@
     </message>
     <message>
         <location line="+7"/>
-        <source>To format text, select it and tap Bold, Italic or • List. The marks this adds (**bold**, *italic*, &quot;- &quot; at a line&apos;s start) also work typed by hand, in table cells too, and show as formatting in the preview and test.</source>
-        <translation>За форматирање означите текст и додирните Подебљано, Курзив или • Листа. Додате ознаке (**подебљано**, *курзив*, &quot;- &quot; на почетку реда) раде и када их унесете ручно, и у ћелијама табеле, а у прегледу и тесту приказују се као форматирање.</translation>
+        <source>To format text, select it and tap Bold, Italic or • List.</source>
+        <translation>За форматирање означите текст и додирните Подебљано, Курзив или • Листа.</translation>
     </message>
     <message>
-        <location line="+76"/>
+        <location filename="../TheoryFormatBar.qml" line="+85"/>
         <source>Bold</source>
         <translation>Подебљано</translation>
     </message>
@@ -572,17 +572,17 @@
         <translation>Листа</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location filename="../CreatingRuleSet.qml" line="+80"/>
         <source>Explain the rule this set practices…</source>
         <translation>Објасните правило које овај скуп вежба…</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+66"/>
         <source>Heading</source>
         <translation>Наслов одељка</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+11"/>
         <source>Title</source>
         <translation>Наслов</translation>
     </message>
@@ -819,12 +819,12 @@
         <translation>Наслов је обавезан</translation>
     </message>
     <message>
-        <location line="-1213"/>
+        <location line="-1233"/>
         <source>💡 Explain grammar</source>
         <translation>💡 Објасни граматику</translation>
     </message>
     <message>
-        <location line="-578"/>
+        <location line="-542"/>
         <source>Could not load a %1 question: %2</source>
         <translation>Није могуће учитати питање %1: %2</translation>
     </message>
@@ -834,7 +834,7 @@
         <translation>Генерисано је само %1 од %2 тражених питања — покушајте ширу тему или смањите бројеве изнад.</translation>
     </message>
     <message>
-        <location line="+486"/>
+        <location line="+450"/>
         <source>Explanation Language</source>
         <translation>Језик објашњења</translation>
     </message>
@@ -857,7 +857,7 @@
 <context>
     <name>FirebaseAiHelper</name>
     <message>
-        <location filename="../src/firebaseAiHelper.cpp" line="+153"/>
+        <location filename="../src/firebaseAiHelper.cpp" line="+155"/>
         <source>This topic can&apos;t be generated. The AI only creates content suitable for all ages — sexual, profane or offensive topics aren&apos;t supported. Please try a different topic.</source>
         <translation>Ову тему није могуће генерисати. Вештачка интелигенција ствара само садржај прикладан за све узрасте — сексуалне, вулгарне или увредљиве теме нису подржане. Покушајте са другом темом.</translation>
     </message>
@@ -879,30 +879,35 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+87"/>
+        <location line="+89"/>
         <location line="+128"/>
         <source>Enter a theme first.</source>
         <translation>Прво унесите тему.</translation>
     </message>
     <message>
-        <location line="-213"/>
+        <location line="-215"/>
         <source>The theme is too long (max %1 characters).</source>
         <translation>Тема је предугачка (највише %1 знакова).</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+215"/>
+        <location line="+217"/>
         <source>Set at least one question type above zero.</source>
         <translation>Поставите бар један тип питања изнад нуле.</translation>
     </message>
     <message>
-        <location line="-213"/>
-        <location line="+45"/>
+        <location line="-215"/>
+        <location line="+47"/>
         <source>Your session expired — please sign in again.</source>
         <translation>Ваша сесија је истекла — пријавите се поново.</translation>
     </message>
     <message>
-        <location line="-39"/>
+        <location line="-43"/>
+        <source>The AI took too long to answer. Please try again.</source>
+        <translation>Вештачкој интелигенцији је требало предуго да одговори. Покушајте поново.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>Couldn&apos;t reach the server. Check your internet connection and try again.</source>
         <translation>Није могуће повезати се са сервером. Проверите интернет везу и покушајте поново.</translation>
     </message>
@@ -910,12 +915,12 @@
         <location line="+1"/>
         <location line="+44"/>
         <location line="+94"/>
-        <location line="+142"/>
+        <location line="+148"/>
         <source>Something went wrong. Please try again.</source>
         <translation>Дошло је до грешке. Покушајте поново.</translation>
     </message>
     <message>
-        <location line="-267"/>
+        <location line="-273"/>
         <source>Not signed in.</source>
         <translation>Нисте пријављени.</translation>
     </message>
@@ -1669,7 +1674,7 @@ Tap + Create to add a word set or library.</source>
 <context>
     <name>TheoryTableEditor</name>
     <message>
-        <location filename="../TheoryTableEditor.qml" line="+92"/>
+        <location filename="../TheoryTableEditor.qml" line="+140"/>
         <source>Rows</source>
         <translation>Редови</translation>
     </message>
@@ -1677,6 +1682,14 @@ Tap + Create to add a word set or library.</source>
         <location line="+21"/>
         <source>Columns</source>
         <translation>Колоне</translation>
+    </message>
+</context>
+<context>
+    <name>WordLetterPicker</name>
+    <message>
+        <location filename="../WordLetterPicker.qml" line="+19"/>
+        <source>Tap two letters to select part of the word:</source>
+        <translation>Додирните два слова да бисте означили део речи:</translation>
     </message>
 </context>
 </TS>

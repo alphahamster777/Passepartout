@@ -206,7 +206,7 @@
         <translation>Jezik namiga</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="+236"/>
+        <location filename="../AiGeneratorPopup.qml" line="+259"/>
         <location filename="../CreatingRecSet.qml" line="+879"/>
         <location filename="../LanguagePickerPopup.qml" line="+158"/>
         <source>Cancel</source>
@@ -218,7 +218,7 @@
         <translation>✨ Generator naborov besed z UI</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="-118"/>
+        <location filename="../AiGeneratorPopup.qml" line="-124"/>
         <source>Powered by Gemini</source>
         <translation>Poganja Gemini</translation>
     </message>
@@ -268,7 +268,7 @@
         <translation>Sprašujem Gemini…</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+20"/>
         <source>Cancel request</source>
         <translation>Prekliči zahtevo</translation>
     </message>
@@ -452,7 +452,7 @@
         <translation>čez %1m</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+44"/>
         <source>Select Image</source>
         <translation>Izberi sliko</translation>
     </message>
@@ -527,12 +527,12 @@
         <translation>🫳 Povleci in spusti</translation>
     </message>
     <message>
-        <location line="+1198"/>
+        <location line="+1218"/>
         <source>Cancel</source>
         <translation>Prekliči</translation>
     </message>
     <message>
-        <location line="-1149"/>
+        <location line="-1169"/>
         <source>Set title…</source>
         <translation>Vnesite naslov…</translation>
     </message>
@@ -553,11 +553,11 @@
     </message>
     <message>
         <location line="+7"/>
-        <source>To format text, select it and tap Bold, Italic or • List. The marks this adds (**bold**, *italic*, &quot;- &quot; at a line&apos;s start) also work typed by hand, in table cells too, and show as formatting in the preview and test.</source>
-        <translation>Za oblikovanje označite besedilo in tapnite Krepko, Ležeče ali • Seznam. Dodane oznake (**krepko**, *ležeče*, &quot;- &quot; na začetku vrstice) delujejo tudi, če jih vtipkate ročno, tudi v celicah tabele, in so v predogledu in preizkusu prikazane kot oblikovanje.</translation>
+        <source>To format text, select it and tap Bold, Italic or • List.</source>
+        <translation>Za oblikovanje označite besedilo in tapnite Krepko, Ležeče ali • Seznam.</translation>
     </message>
     <message>
-        <location line="+76"/>
+        <location filename="../TheoryFormatBar.qml" line="+85"/>
         <source>Bold</source>
         <translation>Krepko</translation>
     </message>
@@ -572,17 +572,17 @@
         <translation>Seznam</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location filename="../CreatingRuleSet.qml" line="+80"/>
         <source>Explain the rule this set practices…</source>
         <translation>Razložite pravilo, ki ga ta nabor vadi…</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+66"/>
         <source>Heading</source>
         <translation>Naslov razdelka</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+11"/>
         <source>Title</source>
         <translation>Naslov</translation>
     </message>
@@ -819,12 +819,12 @@
         <translation>Naslov je obvezen</translation>
     </message>
     <message>
-        <location line="-1213"/>
+        <location line="-1233"/>
         <source>💡 Explain grammar</source>
         <translation>💡 Razloži slovnico</translation>
     </message>
     <message>
-        <location line="-578"/>
+        <location line="-542"/>
         <source>Could not load a %1 question: %2</source>
         <translation>Vprašanja %1 ni bilo mogoče naložiti: %2</translation>
     </message>
@@ -834,7 +834,7 @@
         <translation>Ustvarjenih je bilo le %1 od %2 zahtevanih vprašanj — poskusite s širšo temo ali zmanjšajte zgornje številke.</translation>
     </message>
     <message>
-        <location line="+486"/>
+        <location line="+450"/>
         <source>Explanation Language</source>
         <translation>Jezik razlage</translation>
     </message>
@@ -857,7 +857,7 @@
 <context>
     <name>FirebaseAiHelper</name>
     <message>
-        <location filename="../src/firebaseAiHelper.cpp" line="+153"/>
+        <location filename="../src/firebaseAiHelper.cpp" line="+155"/>
         <source>This topic can&apos;t be generated. The AI only creates content suitable for all ages — sexual, profane or offensive topics aren&apos;t supported. Please try a different topic.</source>
         <translation>Te teme ni mogoče ustvariti. UI ustvarja le vsebino, primerno za vse starosti — spolne, vulgarne ali žaljive teme niso podprte. Poskusite z drugo temo.</translation>
     </message>
@@ -879,30 +879,35 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+87"/>
+        <location line="+89"/>
         <location line="+128"/>
         <source>Enter a theme first.</source>
         <translation>Najprej vnesite temo.</translation>
     </message>
     <message>
-        <location line="-213"/>
+        <location line="-215"/>
         <source>The theme is too long (max %1 characters).</source>
         <translation>Tema je predolga (največ %1 znakov).</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+215"/>
+        <location line="+217"/>
         <source>Set at least one question type above zero.</source>
         <translation>Nastavite vsaj eno vrsto vprašanj nad nič.</translation>
     </message>
     <message>
-        <location line="-213"/>
-        <location line="+45"/>
+        <location line="-215"/>
+        <location line="+47"/>
         <source>Your session expired — please sign in again.</source>
         <translation>Vaša seja je potekla — prijavite se znova.</translation>
     </message>
     <message>
-        <location line="-39"/>
+        <location line="-43"/>
+        <source>The AI took too long to answer. Please try again.</source>
+        <translation>UI je predolgo odgovarjala. Poskusite znova.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>Couldn&apos;t reach the server. Check your internet connection and try again.</source>
         <translation>Strežnika ni mogoče doseči. Preverite internetno povezavo in poskusite znova.</translation>
     </message>
@@ -910,12 +915,12 @@
         <location line="+1"/>
         <location line="+44"/>
         <location line="+94"/>
-        <location line="+142"/>
+        <location line="+148"/>
         <source>Something went wrong. Please try again.</source>
         <translation>Prišlo je do napake. Poskusite znova.</translation>
     </message>
     <message>
-        <location line="-267"/>
+        <location line="-273"/>
         <source>Not signed in.</source>
         <translation>Niste prijavljeni.</translation>
     </message>
@@ -1669,7 +1674,7 @@ Dotaknite se + Ustvari, da dodate nabor besed ali knjižnico.</translation>
 <context>
     <name>TheoryTableEditor</name>
     <message>
-        <location filename="../TheoryTableEditor.qml" line="+92"/>
+        <location filename="../TheoryTableEditor.qml" line="+140"/>
         <source>Rows</source>
         <translation>Vrstice</translation>
     </message>
@@ -1677,6 +1682,14 @@ Dotaknite se + Ustvari, da dodate nabor besed ali knjižnico.</translation>
         <location line="+21"/>
         <source>Columns</source>
         <translation>Stolpci</translation>
+    </message>
+</context>
+<context>
+    <name>WordLetterPicker</name>
+    <message>
+        <location filename="../WordLetterPicker.qml" line="+19"/>
+        <source>Tap two letters to select part of the word:</source>
+        <translation>Tapnite dve črki, da označite del besede:</translation>
     </message>
 </context>
 </TS>

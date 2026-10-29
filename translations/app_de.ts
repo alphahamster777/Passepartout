@@ -206,7 +206,7 @@
         <translation>Hinweissprache</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="+236"/>
+        <location filename="../AiGeneratorPopup.qml" line="+259"/>
         <location filename="../CreatingRecSet.qml" line="+879"/>
         <location filename="../LanguagePickerPopup.qml" line="+158"/>
         <source>Cancel</source>
@@ -218,7 +218,7 @@
         <translation>✨ KI-Wortset-Generator</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="-118"/>
+        <location filename="../AiGeneratorPopup.qml" line="-124"/>
         <source>Powered by Gemini</source>
         <translation>Unterstützt durch Gemini</translation>
     </message>
@@ -268,7 +268,7 @@
         <translation>Frage Gemini…</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+20"/>
         <source>Cancel request</source>
         <translation>Anfrage abbrechen</translation>
     </message>
@@ -452,7 +452,7 @@
         <translation>in %1Min.</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+44"/>
         <source>Select Image</source>
         <translation>Bild auswählen</translation>
     </message>
@@ -527,12 +527,12 @@
         <translation>🫳 Ziehen &amp; Ablegen</translation>
     </message>
     <message>
-        <location line="+1198"/>
+        <location line="+1218"/>
         <source>Cancel</source>
         <translation>Abbrechen</translation>
     </message>
     <message>
-        <location line="-1149"/>
+        <location line="-1169"/>
         <source>Set title…</source>
         <translation>Titel eingeben…</translation>
     </message>
@@ -553,11 +553,11 @@
     </message>
     <message>
         <location line="+7"/>
-        <source>To format text, select it and tap Bold, Italic or • List. The marks this adds (**bold**, *italic*, &quot;- &quot; at a line&apos;s start) also work typed by hand, in table cells too, and show as formatting in the preview and test.</source>
-        <translation>Zum Formatieren Text markieren und auf Fett, Kursiv oder • Liste tippen. Die eingefügten Zeichen (**fett**, *kursiv*, &quot;- &quot; am Zeilenanfang) funktionieren auch von Hand getippt, auch in Tabellenzellen, und erscheinen in Vorschau und Test als Formatierung.</translation>
+        <source>To format text, select it and tap Bold, Italic or • List.</source>
+        <translation>Zum Formatieren Text markieren und auf Fett, Kursiv oder • Liste tippen.</translation>
     </message>
     <message>
-        <location line="+76"/>
+        <location filename="../TheoryFormatBar.qml" line="+85"/>
         <source>Bold</source>
         <translation>Fett</translation>
     </message>
@@ -572,17 +572,17 @@
         <translation>Liste</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location filename="../CreatingRuleSet.qml" line="+80"/>
         <source>Explain the rule this set practices…</source>
         <translation>Erkläre die Regel, die dieses Set übt…</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+66"/>
         <source>Heading</source>
         <translation>Überschrift</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+11"/>
         <source>Title</source>
         <translation>Titel</translation>
     </message>
@@ -819,12 +819,12 @@
         <translation>Titel ist erforderlich</translation>
     </message>
     <message>
-        <location line="-1213"/>
+        <location line="-1233"/>
         <source>💡 Explain grammar</source>
         <translation>💡 Grammatik erklären</translation>
     </message>
     <message>
-        <location line="-578"/>
+        <location line="-542"/>
         <source>Could not load a %1 question: %2</source>
         <translation>%1-Frage konnte nicht geladen werden: %2</translation>
     </message>
@@ -834,7 +834,7 @@
         <translation>Nur %1 von %2 angeforderten Fragen wurden generiert — versuche ein breiteres Thema oder verringere die Zahlen oben.</translation>
     </message>
     <message>
-        <location line="+486"/>
+        <location line="+450"/>
         <source>Explanation Language</source>
         <translation>Erklärungssprache</translation>
     </message>
@@ -857,7 +857,7 @@
 <context>
     <name>FirebaseAiHelper</name>
     <message>
-        <location filename="../src/firebaseAiHelper.cpp" line="+153"/>
+        <location filename="../src/firebaseAiHelper.cpp" line="+155"/>
         <source>This topic can&apos;t be generated. The AI only creates content suitable for all ages — sexual, profane or offensive topics aren&apos;t supported. Please try a different topic.</source>
         <translation>Zu diesem Thema kann nichts erzeugt werden. Die KI erstellt nur Inhalte, die für alle Altersgruppen geeignet sind — sexuelle, vulgäre oder beleidigende Themen werden nicht unterstützt. Bitte versuche ein anderes Thema.</translation>
     </message>
@@ -879,30 +879,35 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+87"/>
+        <location line="+89"/>
         <location line="+128"/>
         <source>Enter a theme first.</source>
         <translation>Gib zuerst ein Thema ein.</translation>
     </message>
     <message>
-        <location line="-213"/>
+        <location line="-215"/>
         <source>The theme is too long (max %1 characters).</source>
         <translation>Das Thema ist zu lang (max. %1 Zeichen).</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+215"/>
+        <location line="+217"/>
         <source>Set at least one question type above zero.</source>
         <translation>Setze mindestens einen Fragetyp auf mehr als null.</translation>
     </message>
     <message>
-        <location line="-213"/>
-        <location line="+45"/>
+        <location line="-215"/>
+        <location line="+47"/>
         <source>Your session expired — please sign in again.</source>
         <translation>Deine Sitzung ist abgelaufen — bitte melde dich erneut an.</translation>
     </message>
     <message>
-        <location line="-39"/>
+        <location line="-43"/>
+        <source>The AI took too long to answer. Please try again.</source>
+        <translation>Die KI hat zu lange für die Antwort gebraucht. Bitte versuche es erneut.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>Couldn&apos;t reach the server. Check your internet connection and try again.</source>
         <translation>Server nicht erreichbar. Prüfe deine Internetverbindung und versuche es erneut.</translation>
     </message>
@@ -910,12 +915,12 @@
         <location line="+1"/>
         <location line="+44"/>
         <location line="+94"/>
-        <location line="+142"/>
+        <location line="+148"/>
         <source>Something went wrong. Please try again.</source>
         <translation>Etwas ist schiefgelaufen. Bitte versuche es erneut.</translation>
     </message>
     <message>
-        <location line="-267"/>
+        <location line="-273"/>
         <source>Not signed in.</source>
         <translation>Nicht angemeldet.</translation>
     </message>
@@ -1669,7 +1674,7 @@ Tippe auf + Erstellen, um ein Wortset oder eine Bibliothek hinzuzufügen.</trans
 <context>
     <name>TheoryTableEditor</name>
     <message>
-        <location filename="../TheoryTableEditor.qml" line="+92"/>
+        <location filename="../TheoryTableEditor.qml" line="+140"/>
         <source>Rows</source>
         <translation>Zeilen</translation>
     </message>
@@ -1677,6 +1682,14 @@ Tippe auf + Erstellen, um ein Wortset oder eine Bibliothek hinzuzufügen.</trans
         <location line="+21"/>
         <source>Columns</source>
         <translation>Spalten</translation>
+    </message>
+</context>
+<context>
+    <name>WordLetterPicker</name>
+    <message>
+        <location filename="../WordLetterPicker.qml" line="+19"/>
+        <source>Tap two letters to select part of the word:</source>
+        <translation>Tippe auf zwei Buchstaben, um einen Teil des Wortes auszuwählen:</translation>
     </message>
 </context>
 </TS>

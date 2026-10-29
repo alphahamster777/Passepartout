@@ -206,7 +206,7 @@
         <translation>Norādes valoda</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="+236"/>
+        <location filename="../AiGeneratorPopup.qml" line="+259"/>
         <location filename="../CreatingRecSet.qml" line="+879"/>
         <location filename="../LanguagePickerPopup.qml" line="+158"/>
         <source>Cancel</source>
@@ -218,7 +218,7 @@
         <translation>✨ AI vārdu kopu ģenerators</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="-118"/>
+        <location filename="../AiGeneratorPopup.qml" line="-124"/>
         <source>Powered by Gemini</source>
         <translation>Darbojas ar Gemini</translation>
     </message>
@@ -268,7 +268,7 @@
         <translation>Jautā Gemini…</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+20"/>
         <source>Cancel request</source>
         <translation>Atcelt pieprasījumu</translation>
     </message>
@@ -452,7 +452,7 @@
         <translation>pēc %1min</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+44"/>
         <source>Select Image</source>
         <translation>Izvēlēties attēlu</translation>
     </message>
@@ -527,12 +527,12 @@
         <translation>🫳 Vilkt un nomest</translation>
     </message>
     <message>
-        <location line="+1198"/>
+        <location line="+1218"/>
         <source>Cancel</source>
         <translation>Atcelt</translation>
     </message>
     <message>
-        <location line="-1149"/>
+        <location line="-1169"/>
         <source>Set title…</source>
         <translation>Ievadiet nosaukumu…</translation>
     </message>
@@ -553,11 +553,11 @@
     </message>
     <message>
         <location line="+7"/>
-        <source>To format text, select it and tap Bold, Italic or • List. The marks this adds (**bold**, *italic*, &quot;- &quot; at a line&apos;s start) also work typed by hand, in table cells too, and show as formatting in the preview and test.</source>
-        <translation>Lai formatētu, atlasiet tekstu un pieskarieties Treknraksts, Slīpraksts vai • Saraksts. Pievienotās zīmes (**treknraksts**, *slīpraksts*, &quot;- &quot; rindas sākumā) darbojas arī, ja tās ieraksta ar roku, arī tabulas šūnās, un priekšskatījumā un testā tiek rādītas kā formatējums.</translation>
+        <source>To format text, select it and tap Bold, Italic or • List.</source>
+        <translation>Lai formatētu, atlasiet tekstu un pieskarieties Treknraksts, Slīpraksts vai • Saraksts.</translation>
     </message>
     <message>
-        <location line="+76"/>
+        <location filename="../TheoryFormatBar.qml" line="+85"/>
         <source>Bold</source>
         <translation>Treknraksts</translation>
     </message>
@@ -572,17 +572,17 @@
         <translation>Saraksts</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location filename="../CreatingRuleSet.qml" line="+80"/>
         <source>Explain the rule this set practices…</source>
         <translation>Paskaidrojiet noteikumu, ko šis kopums trenē…</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+66"/>
         <source>Heading</source>
         <translation>Virsraksts</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+11"/>
         <source>Title</source>
         <translation>Nosaukums</translation>
     </message>
@@ -819,12 +819,12 @@
         <translation>Nosaukums ir obligāts</translation>
     </message>
     <message>
-        <location line="-1213"/>
+        <location line="-1233"/>
         <source>💡 Explain grammar</source>
         <translation>💡 Paskaidrot gramatiku</translation>
     </message>
     <message>
-        <location line="-578"/>
+        <location line="-542"/>
         <source>Could not load a %1 question: %2</source>
         <translation>Neizdevās ielādēt %1 jautājumu: %2</translation>
     </message>
@@ -834,7 +834,7 @@
         <translation>Izveidoti tikai %1 no %2 pieprasītajiem jautājumiem — izmēģiniet plašāku tēmu vai samaziniet iepriekš norādītos skaitļus.</translation>
     </message>
     <message>
-        <location line="+486"/>
+        <location line="+450"/>
         <source>Explanation Language</source>
         <translation>Skaidrojuma valoda</translation>
     </message>
@@ -857,7 +857,7 @@
 <context>
     <name>FirebaseAiHelper</name>
     <message>
-        <location filename="../src/firebaseAiHelper.cpp" line="+153"/>
+        <location filename="../src/firebaseAiHelper.cpp" line="+155"/>
         <source>This topic can&apos;t be generated. The AI only creates content suitable for all ages — sexual, profane or offensive topics aren&apos;t supported. Please try a different topic.</source>
         <translation>Par šo tēmu nevar izveidot saturu. AI veido tikai visām vecuma grupām piemērotu saturu — seksuālas, rupjas vai aizvainojošas tēmas netiek atbalstītas. Lūdzu, izmēģiniet citu tēmu.</translation>
     </message>
@@ -879,30 +879,35 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+87"/>
+        <location line="+89"/>
         <location line="+128"/>
         <source>Enter a theme first.</source>
         <translation>Vispirms ievadiet tēmu.</translation>
     </message>
     <message>
-        <location line="-213"/>
+        <location line="-215"/>
         <source>The theme is too long (max %1 characters).</source>
         <translation>Tēma ir pārāk gara (maks. %1 rakstzīmes).</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+215"/>
+        <location line="+217"/>
         <source>Set at least one question type above zero.</source>
         <translation>Iestatiet vismaz viena jautājumu veida skaitu lielāku par nulli.</translation>
     </message>
     <message>
-        <location line="-213"/>
-        <location line="+45"/>
+        <location line="-215"/>
+        <location line="+47"/>
         <source>Your session expired — please sign in again.</source>
         <translation>Jūsu sesija ir beigusies — lūdzu, pierakstieties vēlreiz.</translation>
     </message>
     <message>
-        <location line="-39"/>
+        <location line="-43"/>
+        <source>The AI took too long to answer. Please try again.</source>
+        <translation>MI atbildēja pārāk ilgi. Mēģiniet vēlreiz.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>Couldn&apos;t reach the server. Check your internet connection and try again.</source>
         <translation>Neizdevās sazināties ar serveri. Pārbaudiet interneta savienojumu un mēģiniet vēlreiz.</translation>
     </message>
@@ -910,12 +915,12 @@
         <location line="+1"/>
         <location line="+44"/>
         <location line="+94"/>
-        <location line="+142"/>
+        <location line="+148"/>
         <source>Something went wrong. Please try again.</source>
         <translation>Radās kļūda. Lūdzu, mēģiniet vēlreiz.</translation>
     </message>
     <message>
-        <location line="-267"/>
+        <location line="-273"/>
         <source>Not signed in.</source>
         <translation>Nav pierakstīts.</translation>
     </message>
@@ -1669,7 +1674,7 @@ Pieskarieties + Izveidot, lai pievienotu vārdu kopu vai bibliotēku.</translati
 <context>
     <name>TheoryTableEditor</name>
     <message>
-        <location filename="../TheoryTableEditor.qml" line="+92"/>
+        <location filename="../TheoryTableEditor.qml" line="+140"/>
         <source>Rows</source>
         <translation>Rindas</translation>
     </message>
@@ -1677,6 +1682,14 @@ Pieskarieties + Izveidot, lai pievienotu vārdu kopu vai bibliotēku.</translati
         <location line="+21"/>
         <source>Columns</source>
         <translation>Kolonnas</translation>
+    </message>
+</context>
+<context>
+    <name>WordLetterPicker</name>
+    <message>
+        <location filename="../WordLetterPicker.qml" line="+19"/>
+        <source>Tap two letters to select part of the word:</source>
+        <translation>Pieskarieties diviem burtiem, lai atlasītu vārda daļu:</translation>
     </message>
 </context>
 </TS>

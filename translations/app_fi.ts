@@ -206,7 +206,7 @@
         <translation>Vihjeen kieli</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="+236"/>
+        <location filename="../AiGeneratorPopup.qml" line="+259"/>
         <location filename="../CreatingRecSet.qml" line="+879"/>
         <location filename="../LanguagePickerPopup.qml" line="+158"/>
         <source>Cancel</source>
@@ -218,7 +218,7 @@
         <translation>✨ Tekoälyn sanastogeneraattori</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="-118"/>
+        <location filename="../AiGeneratorPopup.qml" line="-124"/>
         <source>Powered by Gemini</source>
         <translation>Gemini-pohjainen</translation>
     </message>
@@ -268,7 +268,7 @@
         <translation>Kysytään Geministä…</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+20"/>
         <source>Cancel request</source>
         <translation>Peruuta pyyntö</translation>
     </message>
@@ -452,7 +452,7 @@
         <translation>%1min kuluttua</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+44"/>
         <source>Select Image</source>
         <translation>Valitse kuva</translation>
     </message>
@@ -527,12 +527,12 @@
         <translation>🫳 Vedä ja pudota</translation>
     </message>
     <message>
-        <location line="+1198"/>
+        <location line="+1218"/>
         <source>Cancel</source>
         <translation>Peruuta</translation>
     </message>
     <message>
-        <location line="-1149"/>
+        <location line="-1169"/>
         <source>Set title…</source>
         <translation>Anna otsikko…</translation>
     </message>
@@ -553,11 +553,11 @@
     </message>
     <message>
         <location line="+7"/>
-        <source>To format text, select it and tap Bold, Italic or • List. The marks this adds (**bold**, *italic*, &quot;- &quot; at a line&apos;s start) also work typed by hand, in table cells too, and show as formatting in the preview and test.</source>
-        <translation>Muotoile valitsemalla teksti ja napauttamalla Lihavointi, Kursiivi tai • Luettelo. Lisätyt merkit (**lihava**, *kursiivi*, &quot;- &quot; rivin alussa) toimivat myös käsin kirjoitettuina, myös taulukon soluissa, ja näkyvät muotoiluna esikatselussa ja testissä.</translation>
+        <source>To format text, select it and tap Bold, Italic or • List.</source>
+        <translation>Muotoile valitsemalla teksti ja napauttamalla Lihavointi, Kursiivi tai • Luettelo.</translation>
     </message>
     <message>
-        <location line="+76"/>
+        <location filename="../TheoryFormatBar.qml" line="+85"/>
         <source>Bold</source>
         <translation>Lihavointi</translation>
     </message>
@@ -572,17 +572,17 @@
         <translation>Luettelo</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location filename="../CreatingRuleSet.qml" line="+80"/>
         <source>Explain the rule this set practices…</source>
         <translation>Selitä sääntö, jota tämä kokoelma harjoittaa…</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+66"/>
         <source>Heading</source>
         <translation>Otsikko</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+11"/>
         <source>Title</source>
         <translation>Pääotsikko</translation>
     </message>
@@ -819,12 +819,12 @@
         <translation>Otsikko vaaditaan</translation>
     </message>
     <message>
-        <location line="-1213"/>
+        <location line="-1233"/>
         <source>💡 Explain grammar</source>
         <translation>💡 Selitä kielioppi</translation>
     </message>
     <message>
-        <location line="-578"/>
+        <location line="-542"/>
         <source>Could not load a %1 question: %2</source>
         <translation>Kysymystä %1 ei voitu ladata: %2</translation>
     </message>
@@ -834,7 +834,7 @@
         <translation>Vain %1 pyydetystä %2 kysymyksestä luotiin — kokeile laajempaa aihetta tai pienennä yllä olevia lukuja.</translation>
     </message>
     <message>
-        <location line="+486"/>
+        <location line="+450"/>
         <source>Explanation Language</source>
         <translation>Selityksen kieli</translation>
     </message>
@@ -857,7 +857,7 @@
 <context>
     <name>FirebaseAiHelper</name>
     <message>
-        <location filename="../src/firebaseAiHelper.cpp" line="+153"/>
+        <location filename="../src/firebaseAiHelper.cpp" line="+155"/>
         <source>This topic can&apos;t be generated. The AI only creates content suitable for all ages — sexual, profane or offensive topics aren&apos;t supported. Please try a different topic.</source>
         <translation>Tästä aiheesta ei voi luoda sisältöä. Tekoäly luo vain kaikenikäisille sopivaa sisältöä — seksuaalisia, rivoja tai loukkaavia aiheita ei tueta. Kokeile toista aihetta.</translation>
     </message>
@@ -879,30 +879,35 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+87"/>
+        <location line="+89"/>
         <location line="+128"/>
         <source>Enter a theme first.</source>
         <translation>Kirjoita ensin aihe.</translation>
     </message>
     <message>
-        <location line="-213"/>
+        <location line="-215"/>
         <source>The theme is too long (max %1 characters).</source>
         <translation>Aihe on liian pitkä (enintään %1 merkkiä).</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+215"/>
+        <location line="+217"/>
         <source>Set at least one question type above zero.</source>
         <translation>Aseta vähintään yhden kysymystyypin määräksi enemmän kuin nolla.</translation>
     </message>
     <message>
-        <location line="-213"/>
-        <location line="+45"/>
+        <location line="-215"/>
+        <location line="+47"/>
         <source>Your session expired — please sign in again.</source>
         <translation>Istuntosi on vanhentunut — kirjaudu uudelleen sisään.</translation>
     </message>
     <message>
-        <location line="-39"/>
+        <location line="-43"/>
+        <source>The AI took too long to answer. Please try again.</source>
+        <translation>Tekoälyllä kesti liian kauan vastata. Yritä uudelleen.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>Couldn&apos;t reach the server. Check your internet connection and try again.</source>
         <translation>Palvelimeen ei saatu yhteyttä. Tarkista internetyhteys ja yritä uudelleen.</translation>
     </message>
@@ -910,12 +915,12 @@
         <location line="+1"/>
         <location line="+44"/>
         <location line="+94"/>
-        <location line="+142"/>
+        <location line="+148"/>
         <source>Something went wrong. Please try again.</source>
         <translation>Jokin meni vikaan. Yritä uudelleen.</translation>
     </message>
     <message>
-        <location line="-267"/>
+        <location line="-273"/>
         <source>Not signed in.</source>
         <translation>Et ole kirjautunut sisään.</translation>
     </message>
@@ -1669,7 +1674,7 @@ Napauta + Luo lisätäksesi sanaston tai kirjaston.</translation>
 <context>
     <name>TheoryTableEditor</name>
     <message>
-        <location filename="../TheoryTableEditor.qml" line="+92"/>
+        <location filename="../TheoryTableEditor.qml" line="+140"/>
         <source>Rows</source>
         <translation>Rivit</translation>
     </message>
@@ -1677,6 +1682,14 @@ Napauta + Luo lisätäksesi sanaston tai kirjaston.</translation>
         <location line="+21"/>
         <source>Columns</source>
         <translation>Sarakkeet</translation>
+    </message>
+</context>
+<context>
+    <name>WordLetterPicker</name>
+    <message>
+        <location filename="../WordLetterPicker.qml" line="+19"/>
+        <source>Tap two letters to select part of the word:</source>
+        <translation>Valitse osa sanasta napauttamalla kahta kirjainta:</translation>
     </message>
 </context>
 </TS>

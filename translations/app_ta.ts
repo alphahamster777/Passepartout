@@ -206,7 +206,7 @@
         <translation>குறிப்பின் மொழி</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="+236"/>
+        <location filename="../AiGeneratorPopup.qml" line="+259"/>
         <location filename="../CreatingRecSet.qml" line="+879"/>
         <location filename="../LanguagePickerPopup.qml" line="+158"/>
         <source>Cancel</source>
@@ -218,7 +218,7 @@
         <translation>✨ AI சொல் தொகுப்பு உருவாக்கி</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="-118"/>
+        <location filename="../AiGeneratorPopup.qml" line="-124"/>
         <source>Powered by Gemini</source>
         <translation>Gemini மூலம் இயங்குகிறது</translation>
     </message>
@@ -268,7 +268,7 @@
         <translation>Gemini-டம் கேட்கிறது…</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+20"/>
         <source>Cancel request</source>
         <translation>கோரிக்கையை ரத்துசெய்</translation>
     </message>
@@ -452,7 +452,7 @@
         <translation>%1நி நிமிடத்தில்</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+44"/>
         <source>Select Image</source>
         <translation>படத்தைத் தேர்ந்தெடு</translation>
     </message>
@@ -527,12 +527,12 @@
         <translation>🫳 இழுத்து விடு</translation>
     </message>
     <message>
-        <location line="+1198"/>
+        <location line="+1218"/>
         <source>Cancel</source>
         <translation>ரத்துசெய்</translation>
     </message>
     <message>
-        <location line="-1149"/>
+        <location line="-1169"/>
         <source>Set title…</source>
         <translation>தலைப்பை உள்ளிடவும்…</translation>
     </message>
@@ -553,11 +553,11 @@
     </message>
     <message>
         <location line="+7"/>
-        <source>To format text, select it and tap Bold, Italic or • List. The marks this adds (**bold**, *italic*, &quot;- &quot; at a line&apos;s start) also work typed by hand, in table cells too, and show as formatting in the preview and test.</source>
-        <translation>உரையை வடிவமைக்க, அதைத் தேர்ந்தெடுத்து தடிமன், சாய்வு அல்லது • பட்டியல் என்பதைத் தட்டவும். சேர்க்கப்படும் குறிகள் (**தடிமன்**, *சாய்வு*, வரியின் தொடக்கத்தில் &quot;- &quot;) கையால் தட்டச்சு செய்தாலும், அட்டவணைக் கலங்களிலும் வேலை செய்யும்; முன்னோட்டத்திலும் தேர்விலும் வடிவமைப்பாகக் காட்டப்படும்.</translation>
+        <source>To format text, select it and tap Bold, Italic or • List.</source>
+        <translation>உரையை வடிவமைக்க, அதைத் தேர்ந்தெடுத்து தடிமன், சாய்வு அல்லது • பட்டியல் என்பதைத் தட்டவும்.</translation>
     </message>
     <message>
-        <location line="+76"/>
+        <location filename="../TheoryFormatBar.qml" line="+85"/>
         <source>Bold</source>
         <translation>தடிமன்</translation>
     </message>
@@ -572,17 +572,17 @@
         <translation>பட்டியல்</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location filename="../CreatingRuleSet.qml" line="+80"/>
         <source>Explain the rule this set practices…</source>
         <translation>இந்தத் தொகுப்பு பயிற்சி செய்யும் விதியை விளக்கவும்…</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+66"/>
         <source>Heading</source>
         <translation>தலைப்பு</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+11"/>
         <source>Title</source>
         <translation>முதன்மைத் தலைப்பு</translation>
     </message>
@@ -819,12 +819,12 @@
         <translation>தலைப்பு தேவை</translation>
     </message>
     <message>
-        <location line="-1213"/>
+        <location line="-1233"/>
         <source>💡 Explain grammar</source>
         <translation>💡 இலக்கணத்தை விளக்கு</translation>
     </message>
     <message>
-        <location line="-578"/>
+        <location line="-542"/>
         <source>Could not load a %1 question: %2</source>
         <translation>%1 கேள்வியை ஏற்ற முடியவில்லை: %2</translation>
     </message>
@@ -834,7 +834,7 @@
         <translation>கோரிய %2 இல் %1 கேள்விகள் மட்டுமே உருவாக்கப்பட்டன — பரந்த தலைப்பை முயற்சிக்கவும், அல்லது மேலே உள்ள எண்களைக் குறைக்கவும்.</translation>
     </message>
     <message>
-        <location line="+486"/>
+        <location line="+450"/>
         <source>Explanation Language</source>
         <translation>விளக்க மொழி</translation>
     </message>
@@ -857,7 +857,7 @@
 <context>
     <name>FirebaseAiHelper</name>
     <message>
-        <location filename="../src/firebaseAiHelper.cpp" line="+153"/>
+        <location filename="../src/firebaseAiHelper.cpp" line="+155"/>
         <source>This topic can&apos;t be generated. The AI only creates content suitable for all ages — sexual, profane or offensive topics aren&apos;t supported. Please try a different topic.</source>
         <translation>இந்தத் தலைப்பில் உருவாக்க முடியாது. AI எல்லா வயதினருக்கும் ஏற்ற உள்ளடக்கத்தை மட்டுமே உருவாக்கும் — பாலியல், ஆபாசமான அல்லது புண்படுத்தும் தலைப்புகள் ஆதரிக்கப்படாது. வேறு தலைப்பை முயலவும்.</translation>
     </message>
@@ -879,30 +879,35 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+87"/>
+        <location line="+89"/>
         <location line="+128"/>
         <source>Enter a theme first.</source>
         <translation>முதலில் ஒரு தலைப்பை உள்ளிடவும்.</translation>
     </message>
     <message>
-        <location line="-213"/>
+        <location line="-215"/>
         <source>The theme is too long (max %1 characters).</source>
         <translation>தலைப்பு மிக நீளமாக உள்ளது (அதிகபட்சம் %1 எழுத்துகள்).</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+215"/>
+        <location line="+217"/>
         <source>Set at least one question type above zero.</source>
         <translation>குறைந்தது ஒரு கேள்வி வகையைப் பூஜ்ஜியத்திற்கு மேல் அமைக்கவும்.</translation>
     </message>
     <message>
-        <location line="-213"/>
-        <location line="+45"/>
+        <location line="-215"/>
+        <location line="+47"/>
         <source>Your session expired — please sign in again.</source>
         <translation>உங்கள் அமர்வு காலாவதியானது — மீண்டும் உள்நுழையவும்.</translation>
     </message>
     <message>
-        <location line="-39"/>
+        <location line="-43"/>
+        <source>The AI took too long to answer. Please try again.</source>
+        <translation>AI பதிலளிக்க அதிக நேரம் எடுத்தது. மீண்டும் முயலவும்.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>Couldn&apos;t reach the server. Check your internet connection and try again.</source>
         <translation>சேவையகத்தை அணுக முடியவில்லை. உங்கள் இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.</translation>
     </message>
@@ -910,12 +915,12 @@
         <location line="+1"/>
         <location line="+44"/>
         <location line="+94"/>
-        <location line="+142"/>
+        <location line="+148"/>
         <source>Something went wrong. Please try again.</source>
         <translation>ஏதோ தவறு ஏற்பட்டது. மீண்டும் முயலவும்.</translation>
     </message>
     <message>
-        <location line="-267"/>
+        <location line="-273"/>
         <source>Not signed in.</source>
         <translation>உள்நுழையவில்லை.</translation>
     </message>
@@ -1669,7 +1674,7 @@ Tap + Create to add a word set or library.</source>
 <context>
     <name>TheoryTableEditor</name>
     <message>
-        <location filename="../TheoryTableEditor.qml" line="+92"/>
+        <location filename="../TheoryTableEditor.qml" line="+140"/>
         <source>Rows</source>
         <translation>வரிசைகள்</translation>
     </message>
@@ -1677,6 +1682,14 @@ Tap + Create to add a word set or library.</source>
         <location line="+21"/>
         <source>Columns</source>
         <translation>நெடுவரிசைகள்</translation>
+    </message>
+</context>
+<context>
+    <name>WordLetterPicker</name>
+    <message>
+        <location filename="../WordLetterPicker.qml" line="+19"/>
+        <source>Tap two letters to select part of the word:</source>
+        <translation>சொல்லின் ஒரு பகுதியைத் தேர்ந்தெடுக்க இரண்டு எழுத்துகளைத் தட்டவும்:</translation>
     </message>
 </context>
 </TS>

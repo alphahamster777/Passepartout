@@ -206,7 +206,7 @@
         <translation>Мова падказкі</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="+236"/>
+        <location filename="../AiGeneratorPopup.qml" line="+259"/>
         <location filename="../CreatingRecSet.qml" line="+879"/>
         <location filename="../LanguagePickerPopup.qml" line="+158"/>
         <source>Cancel</source>
@@ -218,7 +218,7 @@
         <translation>✨ Генератар набораў слоў са ШІ</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="-118"/>
+        <location filename="../AiGeneratorPopup.qml" line="-124"/>
         <source>Powered by Gemini</source>
         <translation>На аснове Gemini</translation>
     </message>
@@ -268,7 +268,7 @@
         <translation>Запыт да Gemini…</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+20"/>
         <source>Cancel request</source>
         <translation>Скасаваць запыт</translation>
     </message>
@@ -452,7 +452,7 @@
         <translation>праз %1хв</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+44"/>
         <source>Select Image</source>
         <translation>Выбраць выяву</translation>
     </message>
@@ -527,12 +527,12 @@
         <translation>🫳 Перацягнуць</translation>
     </message>
     <message>
-        <location line="+1198"/>
+        <location line="+1218"/>
         <source>Cancel</source>
         <translation>Скасаваць</translation>
     </message>
     <message>
-        <location line="-1149"/>
+        <location line="-1169"/>
         <source>Set title…</source>
         <translation>Увядзіце назву…</translation>
     </message>
@@ -553,11 +553,11 @@
     </message>
     <message>
         <location line="+7"/>
-        <source>To format text, select it and tap Bold, Italic or • List. The marks this adds (**bold**, *italic*, &quot;- &quot; at a line&apos;s start) also work typed by hand, in table cells too, and show as formatting in the preview and test.</source>
-        <translation>Каб адфарматаваць тэкст, вылучыце яго і націсніце Тлусты, Курсіў або • Спіс. Дададзеныя пазнакі (**тлусты**, *курсіў*, &quot;- &quot; у пачатку радка) працуюць і пры ўводзе ўручную, таксама ў ячэйках табліцы, і паказваюцца як фарматаванне ў перадпраглядзе і тэсце.</translation>
+        <source>To format text, select it and tap Bold, Italic or • List.</source>
+        <translation>Каб адфарматаваць тэкст, вылучыце яго і націсніце Тлусты, Курсіў або • Спіс.</translation>
     </message>
     <message>
-        <location line="+76"/>
+        <location filename="../TheoryFormatBar.qml" line="+85"/>
         <source>Bold</source>
         <translation>Тлусты</translation>
     </message>
@@ -572,17 +572,17 @@
         <translation>Спіс</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location filename="../CreatingRuleSet.qml" line="+80"/>
         <source>Explain the rule this set practices…</source>
         <translation>Растлумачце правіла, якое практыкуе гэты набор…</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+66"/>
         <source>Heading</source>
         <translation>Загаловак</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+11"/>
         <source>Title</source>
         <translation>Назва</translation>
     </message>
@@ -819,12 +819,12 @@
         <translation>Патрабуецца назва</translation>
     </message>
     <message>
-        <location line="-1213"/>
+        <location line="-1233"/>
         <source>💡 Explain grammar</source>
         <translation>💡 Растлумачыць граматыку</translation>
     </message>
     <message>
-        <location line="-578"/>
+        <location line="-542"/>
         <source>Could not load a %1 question: %2</source>
         <translation>Не ўдалося загрузіць пытанне %1: %2</translation>
     </message>
@@ -834,7 +834,7 @@
         <translation>Створана толькі %1 з %2 запытаных пытанняў — паспрабуйце шырэйшую тэму або паменшыце лічбы вышэй.</translation>
     </message>
     <message>
-        <location line="+486"/>
+        <location line="+450"/>
         <source>Explanation Language</source>
         <translation>Мова тлумачэння</translation>
     </message>
@@ -857,7 +857,7 @@
 <context>
     <name>FirebaseAiHelper</name>
     <message>
-        <location filename="../src/firebaseAiHelper.cpp" line="+153"/>
+        <location filename="../src/firebaseAiHelper.cpp" line="+155"/>
         <source>This topic can&apos;t be generated. The AI only creates content suitable for all ages — sexual, profane or offensive topics aren&apos;t supported. Please try a different topic.</source>
         <translation>Гэтую тэму немагчыма згенераваць. ШІ стварае толькі кантэнт, прыдатны для ўсіх узростаў — сэксуальныя, лаянкавыя або абразлівыя тэмы не падтрымліваюцца. Паспрабуйце іншую тэму.</translation>
     </message>
@@ -879,30 +879,35 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+87"/>
+        <location line="+89"/>
         <location line="+128"/>
         <source>Enter a theme first.</source>
         <translation>Спачатку ўвядзіце тэму.</translation>
     </message>
     <message>
-        <location line="-213"/>
+        <location line="-215"/>
         <source>The theme is too long (max %1 characters).</source>
         <translation>Тэма занадта доўгая (макс. %1 сімвалаў).</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+215"/>
+        <location line="+217"/>
         <source>Set at least one question type above zero.</source>
         <translation>Задайце хаця б для аднаго тыпу пытанняў значэнне больш за нуль.</translation>
     </message>
     <message>
-        <location line="-213"/>
-        <location line="+45"/>
+        <location line="-215"/>
+        <location line="+47"/>
         <source>Your session expired — please sign in again.</source>
         <translation>Тэрмін вашага сеансу скончыўся — увайдзіце зноў.</translation>
     </message>
     <message>
-        <location line="-39"/>
+        <location line="-43"/>
+        <source>The AI took too long to answer. Please try again.</source>
+        <translation>ШІ занадта доўга не адказваў. Паспрабуйце яшчэ раз.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>Couldn&apos;t reach the server. Check your internet connection and try again.</source>
         <translation>Не ўдалося злучыцца з серверам. Праверце падключэнне да інтэрнэту і паспрабуйце зноў.</translation>
     </message>
@@ -910,12 +915,12 @@
         <location line="+1"/>
         <location line="+44"/>
         <location line="+94"/>
-        <location line="+142"/>
+        <location line="+148"/>
         <source>Something went wrong. Please try again.</source>
         <translation>Нешта пайшло не так. Паспрабуйце яшчэ раз.</translation>
     </message>
     <message>
-        <location line="-267"/>
+        <location line="-273"/>
         <source>Not signed in.</source>
         <translation>Уваход не выкананы.</translation>
     </message>
@@ -1669,7 +1674,7 @@ Tap + Create to add a word set or library.</source>
 <context>
     <name>TheoryTableEditor</name>
     <message>
-        <location filename="../TheoryTableEditor.qml" line="+92"/>
+        <location filename="../TheoryTableEditor.qml" line="+140"/>
         <source>Rows</source>
         <translation>Радкі</translation>
     </message>
@@ -1677,6 +1682,14 @@ Tap + Create to add a word set or library.</source>
         <location line="+21"/>
         <source>Columns</source>
         <translation>Слупкі</translation>
+    </message>
+</context>
+<context>
+    <name>WordLetterPicker</name>
+    <message>
+        <location filename="../WordLetterPicker.qml" line="+19"/>
+        <source>Tap two letters to select part of the word:</source>
+        <translation>Націсніце на дзве літары, каб вылучыць частку слова:</translation>
     </message>
 </context>
 </TS>

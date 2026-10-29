@@ -206,7 +206,7 @@
         <translation>Langue de l&apos;indice</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="+236"/>
+        <location filename="../AiGeneratorPopup.qml" line="+259"/>
         <location filename="../CreatingRecSet.qml" line="+879"/>
         <location filename="../LanguagePickerPopup.qml" line="+158"/>
         <source>Cancel</source>
@@ -218,7 +218,7 @@
         <translation>✨ Générateur d&apos;ensembles de mots par IA</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="-118"/>
+        <location filename="../AiGeneratorPopup.qml" line="-124"/>
         <source>Powered by Gemini</source>
         <translation>Propulsé par Gemini</translation>
     </message>
@@ -268,7 +268,7 @@
         <translation>Interrogation de Gemini…</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+20"/>
         <source>Cancel request</source>
         <translation>Annuler la demande</translation>
     </message>
@@ -452,7 +452,7 @@
         <translation>dans %1min</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+44"/>
         <source>Select Image</source>
         <translation>Sélectionner une image</translation>
     </message>
@@ -527,12 +527,12 @@
         <translation>🫳 Glisser-déposer</translation>
     </message>
     <message>
-        <location line="+1198"/>
+        <location line="+1218"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
     <message>
-        <location line="-1149"/>
+        <location line="-1169"/>
         <source>Set title…</source>
         <translation>Saisir le titre…</translation>
     </message>
@@ -553,11 +553,11 @@
     </message>
     <message>
         <location line="+7"/>
-        <source>To format text, select it and tap Bold, Italic or • List. The marks this adds (**bold**, *italic*, &quot;- &quot; at a line&apos;s start) also work typed by hand, in table cells too, and show as formatting in the preview and test.</source>
-        <translation>Pour mettre en forme, sélectionnez du texte et touchez Gras, Italique ou • Liste. Les marques ajoutées (**gras**, *italique*, &quot;- &quot; en début de ligne) fonctionnent aussi tapées à la main, y compris dans les cellules de tableau, et s&apos;affichent mises en forme dans l&apos;aperçu et le test.</translation>
+        <source>To format text, select it and tap Bold, Italic or • List.</source>
+        <translation>Pour mettre en forme, sélectionnez du texte et touchez Gras, Italique ou • Liste.</translation>
     </message>
     <message>
-        <location line="+76"/>
+        <location filename="../TheoryFormatBar.qml" line="+85"/>
         <source>Bold</source>
         <translation>Gras</translation>
     </message>
@@ -572,17 +572,17 @@
         <translation>Liste</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location filename="../CreatingRuleSet.qml" line="+80"/>
         <source>Explain the rule this set practices…</source>
         <translation>Expliquez la règle que pratique cet ensemble…</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+66"/>
         <source>Heading</source>
         <translation>Titre de section</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+11"/>
         <source>Title</source>
         <translation>Titre</translation>
     </message>
@@ -819,12 +819,12 @@
         <translation>Le titre est obligatoire</translation>
     </message>
     <message>
-        <location line="-1213"/>
+        <location line="-1233"/>
         <source>💡 Explain grammar</source>
         <translation>💡 Expliquer la grammaire</translation>
     </message>
     <message>
-        <location line="-578"/>
+        <location line="-542"/>
         <source>Could not load a %1 question: %2</source>
         <translation>Impossible de charger la question %1 : %2</translation>
     </message>
@@ -834,7 +834,7 @@
         <translation>Seulement %1 question(s) sur %2 demandées ont été générées — essayez un sujet plus large ou réduisez les nombres ci-dessus.</translation>
     </message>
     <message>
-        <location line="+486"/>
+        <location line="+450"/>
         <source>Explanation Language</source>
         <translation>Langue de l&apos;explication</translation>
     </message>
@@ -857,7 +857,7 @@
 <context>
     <name>FirebaseAiHelper</name>
     <message>
-        <location filename="../src/firebaseAiHelper.cpp" line="+153"/>
+        <location filename="../src/firebaseAiHelper.cpp" line="+155"/>
         <source>This topic can&apos;t be generated. The AI only creates content suitable for all ages — sexual, profane or offensive topics aren&apos;t supported. Please try a different topic.</source>
         <translation>Ce sujet ne peut pas être généré. L&apos;IA ne crée que du contenu adapté à tous les âges — les sujets sexuels, vulgaires ou offensants ne sont pas pris en charge. Veuillez essayer un autre sujet.</translation>
     </message>
@@ -879,30 +879,35 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+87"/>
+        <location line="+89"/>
         <location line="+128"/>
         <source>Enter a theme first.</source>
         <translation>Saisissez d&apos;abord un thème.</translation>
     </message>
     <message>
-        <location line="-213"/>
+        <location line="-215"/>
         <source>The theme is too long (max %1 characters).</source>
         <translation>Le thème est trop long (%1 caractères max.).</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+215"/>
+        <location line="+217"/>
         <source>Set at least one question type above zero.</source>
         <translation>Réglez au moins un type de question au-dessus de zéro.</translation>
     </message>
     <message>
-        <location line="-213"/>
-        <location line="+45"/>
+        <location line="-215"/>
+        <location line="+47"/>
         <source>Your session expired — please sign in again.</source>
         <translation>Votre session a expiré — veuillez vous reconnecter.</translation>
     </message>
     <message>
-        <location line="-39"/>
+        <location line="-43"/>
+        <source>The AI took too long to answer. Please try again.</source>
+        <translation>L&apos;IA a mis trop de temps à répondre. Veuillez réessayer.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>Couldn&apos;t reach the server. Check your internet connection and try again.</source>
         <translation>Impossible de joindre le serveur. Vérifiez votre connexion Internet et réessayez.</translation>
     </message>
@@ -910,12 +915,12 @@
         <location line="+1"/>
         <location line="+44"/>
         <location line="+94"/>
-        <location line="+142"/>
+        <location line="+148"/>
         <source>Something went wrong. Please try again.</source>
         <translation>Une erreur s&apos;est produite. Veuillez réessayer.</translation>
     </message>
     <message>
-        <location line="-267"/>
+        <location line="-273"/>
         <source>Not signed in.</source>
         <translation>Non connecté.</translation>
     </message>
@@ -1669,7 +1674,7 @@ Touchez + Créer pour ajouter un ensemble de mots ou une bibliothèque.</transla
 <context>
     <name>TheoryTableEditor</name>
     <message>
-        <location filename="../TheoryTableEditor.qml" line="+92"/>
+        <location filename="../TheoryTableEditor.qml" line="+140"/>
         <source>Rows</source>
         <translation>Lignes</translation>
     </message>
@@ -1677,6 +1682,14 @@ Touchez + Créer pour ajouter un ensemble de mots ou une bibliothèque.</transla
         <location line="+21"/>
         <source>Columns</source>
         <translation>Colonnes</translation>
+    </message>
+</context>
+<context>
+    <name>WordLetterPicker</name>
+    <message>
+        <location filename="../WordLetterPicker.qml" line="+19"/>
+        <source>Tap two letters to select part of the word:</source>
+        <translation>Touchez deux lettres pour sélectionner une partie du mot :</translation>
     </message>
 </context>
 </TS>

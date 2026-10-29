@@ -206,7 +206,7 @@
         <translation>ইঙ্গিতের ভাষা</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="+236"/>
+        <location filename="../AiGeneratorPopup.qml" line="+259"/>
         <location filename="../CreatingRecSet.qml" line="+879"/>
         <location filename="../LanguagePickerPopup.qml" line="+158"/>
         <source>Cancel</source>
@@ -218,7 +218,7 @@
         <translation>✨ এআই শব্দ সেট জেনারেটর</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="-118"/>
+        <location filename="../AiGeneratorPopup.qml" line="-124"/>
         <source>Powered by Gemini</source>
         <translation>Gemini দ্বারা চালিত</translation>
     </message>
@@ -268,7 +268,7 @@
         <translation>Gemini-কে জিজ্ঞাসা করা হচ্ছে…</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+20"/>
         <source>Cancel request</source>
         <translation>অনুরোধ বাতিল করুন</translation>
     </message>
@@ -452,7 +452,7 @@
         <translation>%1মিনিট পরে</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+44"/>
         <source>Select Image</source>
         <translation>ছবি নির্বাচন করুন</translation>
     </message>
@@ -527,12 +527,12 @@
         <translation>🫳 টেনে ছাড়ুন</translation>
     </message>
     <message>
-        <location line="+1198"/>
+        <location line="+1218"/>
         <source>Cancel</source>
         <translation>বাতিল করুন</translation>
     </message>
     <message>
-        <location line="-1149"/>
+        <location line="-1169"/>
         <source>Set title…</source>
         <translation>শিরোনাম লিখুন…</translation>
     </message>
@@ -553,11 +553,11 @@
     </message>
     <message>
         <location line="+7"/>
-        <source>To format text, select it and tap Bold, Italic or • List. The marks this adds (**bold**, *italic*, &quot;- &quot; at a line&apos;s start) also work typed by hand, in table cells too, and show as formatting in the preview and test.</source>
-        <translation>লেখা ফরম্যাট করতে সেটি নির্বাচন করে বোল্ড, ইটালিক বা • তালিকা ট্যাপ করুন। যোগ হওয়া চিহ্নগুলো (**বোল্ড**, *ইটালিক*, লাইনের শুরুতে &quot;- &quot;) হাতে টাইপ করলেও, টেবিলের ঘরেও কাজ করে, এবং প্রিভিউ ও পরীক্ষায় ফরম্যাটিং হিসেবে দেখায়।</translation>
+        <source>To format text, select it and tap Bold, Italic or • List.</source>
+        <translation>লেখা ফরম্যাট করতে সেটি নির্বাচন করে বোল্ড, ইটালিক বা • তালিকা ট্যাপ করুন।</translation>
     </message>
     <message>
-        <location line="+76"/>
+        <location filename="../TheoryFormatBar.qml" line="+85"/>
         <source>Bold</source>
         <translation>বোল্ড</translation>
     </message>
@@ -572,17 +572,17 @@
         <translation>তালিকা</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location filename="../CreatingRuleSet.qml" line="+80"/>
         <source>Explain the rule this set practices…</source>
         <translation>এই সেটটি যে নিয়ম অনুশীলন করে তা ব্যাখ্যা করুন…</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+66"/>
         <source>Heading</source>
         <translation>শিরোনাম</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+11"/>
         <source>Title</source>
         <translation>মূল শিরোনাম</translation>
     </message>
@@ -819,12 +819,12 @@
         <translation>শিরোনাম আবশ্যক</translation>
     </message>
     <message>
-        <location line="-1213"/>
+        <location line="-1233"/>
         <source>💡 Explain grammar</source>
         <translation>💡 ব্যাকরণ ব্যাখ্যা করুন</translation>
     </message>
     <message>
-        <location line="-578"/>
+        <location line="-542"/>
         <source>Could not load a %1 question: %2</source>
         <translation>%1 প্রশ্ন লোড করা যায়নি: %2</translation>
     </message>
@@ -834,7 +834,7 @@
         <translation>অনুরোধ করা %2 টির মধ্যে মাত্র %1 টি প্রশ্ন তৈরি হয়েছে — একটি বিস্তৃত বিষয় চেষ্টা করুন, অথবা উপরের সংখ্যা কমান।</translation>
     </message>
     <message>
-        <location line="+486"/>
+        <location line="+450"/>
         <source>Explanation Language</source>
         <translation>ব্যাখ্যার ভাষা</translation>
     </message>
@@ -857,7 +857,7 @@
 <context>
     <name>FirebaseAiHelper</name>
     <message>
-        <location filename="../src/firebaseAiHelper.cpp" line="+153"/>
+        <location filename="../src/firebaseAiHelper.cpp" line="+155"/>
         <source>This topic can&apos;t be generated. The AI only creates content suitable for all ages — sexual, profane or offensive topics aren&apos;t supported. Please try a different topic.</source>
         <translation>এই বিষয়টি তৈরি করা যাবে না। এআই শুধুমাত্র সব বয়সের জন্য উপযুক্ত কনটেন্ট তৈরি করে — যৌন, অশ্লীল বা আপত্তিকর বিষয় সমর্থিত নয়। অনুগ্রহ করে অন্য একটি বিষয় চেষ্টা করুন।</translation>
     </message>
@@ -879,30 +879,35 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+87"/>
+        <location line="+89"/>
         <location line="+128"/>
         <source>Enter a theme first.</source>
         <translation>প্রথমে একটি বিষয় লিখুন।</translation>
     </message>
     <message>
-        <location line="-213"/>
+        <location line="-215"/>
         <source>The theme is too long (max %1 characters).</source>
         <translation>বিষয়টি খুব দীর্ঘ (সর্বোচ্চ %1 অক্ষর)।</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+215"/>
+        <location line="+217"/>
         <source>Set at least one question type above zero.</source>
         <translation>অন্তত একটি প্রশ্নের ধরন শূন্যের বেশি সেট করুন।</translation>
     </message>
     <message>
-        <location line="-213"/>
-        <location line="+45"/>
+        <location line="-215"/>
+        <location line="+47"/>
         <source>Your session expired — please sign in again.</source>
         <translation>আপনার সেশনের মেয়াদ শেষ হয়েছে — অনুগ্রহ করে আবার সাইন ইন করুন।</translation>
     </message>
     <message>
-        <location line="-39"/>
+        <location line="-43"/>
+        <source>The AI took too long to answer. Please try again.</source>
+        <translation>AI উত্তর দিতে অনেক বেশি সময় নিয়েছে। আবার চেষ্টা করুন।</translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>Couldn&apos;t reach the server. Check your internet connection and try again.</source>
         <translation>সার্ভারে পৌঁছানো যায়নি। আপনার ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</translation>
     </message>
@@ -910,12 +915,12 @@
         <location line="+1"/>
         <location line="+44"/>
         <location line="+94"/>
-        <location line="+142"/>
+        <location line="+148"/>
         <source>Something went wrong. Please try again.</source>
         <translation>কিছু ভুল হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।</translation>
     </message>
     <message>
-        <location line="-267"/>
+        <location line="-273"/>
         <source>Not signed in.</source>
         <translation>সাইন ইন করা নেই।</translation>
     </message>
@@ -1669,7 +1674,7 @@ Tap + Create to add a word set or library.</source>
 <context>
     <name>TheoryTableEditor</name>
     <message>
-        <location filename="../TheoryTableEditor.qml" line="+92"/>
+        <location filename="../TheoryTableEditor.qml" line="+140"/>
         <source>Rows</source>
         <translation>সারি</translation>
     </message>
@@ -1677,6 +1682,14 @@ Tap + Create to add a word set or library.</source>
         <location line="+21"/>
         <source>Columns</source>
         <translation>কলাম</translation>
+    </message>
+</context>
+<context>
+    <name>WordLetterPicker</name>
+    <message>
+        <location filename="../WordLetterPicker.qml" line="+19"/>
+        <source>Tap two letters to select part of the word:</source>
+        <translation>শব্দের একটি অংশ নির্বাচন করতে দুটি অক্ষরে ট্যাপ করুন:</translation>
     </message>
 </context>
 </TS>

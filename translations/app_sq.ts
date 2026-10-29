@@ -206,7 +206,7 @@
         <translation>Gjuha e ndihmës</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="+236"/>
+        <location filename="../AiGeneratorPopup.qml" line="+259"/>
         <location filename="../CreatingRecSet.qml" line="+879"/>
         <location filename="../LanguagePickerPopup.qml" line="+158"/>
         <source>Cancel</source>
@@ -218,7 +218,7 @@
         <translation>✨ Gjeneruesi i grupeve të fjalëve me AI</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="-118"/>
+        <location filename="../AiGeneratorPopup.qml" line="-124"/>
         <source>Powered by Gemini</source>
         <translation>Mundësuar nga Gemini</translation>
     </message>
@@ -268,7 +268,7 @@
         <translation>Duke pyetur Gemini…</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+20"/>
         <source>Cancel request</source>
         <translation>Anulo kërkesën</translation>
     </message>
@@ -452,7 +452,7 @@
         <translation>brenda %1m</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+44"/>
         <source>Select Image</source>
         <translation>Zgjidh imazhin</translation>
     </message>
@@ -527,12 +527,12 @@
         <translation>🫳 Zvarrit dhe lësho</translation>
     </message>
     <message>
-        <location line="+1198"/>
+        <location line="+1218"/>
         <source>Cancel</source>
         <translation>Anulo</translation>
     </message>
     <message>
-        <location line="-1149"/>
+        <location line="-1169"/>
         <source>Set title…</source>
         <translation>Vendos titullin…</translation>
     </message>
@@ -553,11 +553,11 @@
     </message>
     <message>
         <location line="+7"/>
-        <source>To format text, select it and tap Bold, Italic or • List. The marks this adds (**bold**, *italic*, &quot;- &quot; at a line&apos;s start) also work typed by hand, in table cells too, and show as formatting in the preview and test.</source>
-        <translation>Për të formatuar, përzgjidhni tekstin dhe prekni Të trasha, Të pjerrëta ose • Listë. Shenjat që shtohen (**të trasha**, *të pjerrëta*, &quot;- &quot; në fillim të rreshtit) funksionojnë edhe kur shkruhen me dorë, edhe në qelizat e tabelës, dhe shfaqen si formatim në pamjen paraprake dhe në test.</translation>
+        <source>To format text, select it and tap Bold, Italic or • List.</source>
+        <translation>Për të formatuar, përzgjidhni tekstin dhe prekni Të trasha, Të pjerrëta ose • Listë.</translation>
     </message>
     <message>
-        <location line="+76"/>
+        <location filename="../TheoryFormatBar.qml" line="+85"/>
         <source>Bold</source>
         <translation>Të trasha</translation>
     </message>
@@ -572,17 +572,17 @@
         <translation>Listë</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location filename="../CreatingRuleSet.qml" line="+80"/>
         <source>Explain the rule this set practices…</source>
         <translation>Shpjegoni rregullin që praktikon ky grup…</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+66"/>
         <source>Heading</source>
         <translation>Titull seksioni</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+11"/>
         <source>Title</source>
         <translation>Titull</translation>
     </message>
@@ -819,12 +819,12 @@
         <translation>Titulli kërkohet</translation>
     </message>
     <message>
-        <location line="-1213"/>
+        <location line="-1233"/>
         <source>💡 Explain grammar</source>
         <translation>💡 Shpjego gramatikën</translation>
     </message>
     <message>
-        <location line="-578"/>
+        <location line="-542"/>
         <source>Could not load a %1 question: %2</source>
         <translation>Nuk u ngarkua dot pyetja %1: %2</translation>
     </message>
@@ -834,7 +834,7 @@
         <translation>U gjeneruan vetëm %1 nga %2 pyetjet e kërkuara — provoni një temë më të gjerë, ose ulni numrat më sipër.</translation>
     </message>
     <message>
-        <location line="+486"/>
+        <location line="+450"/>
         <source>Explanation Language</source>
         <translation>Gjuha e shpjegimit</translation>
     </message>
@@ -857,7 +857,7 @@
 <context>
     <name>FirebaseAiHelper</name>
     <message>
-        <location filename="../src/firebaseAiHelper.cpp" line="+153"/>
+        <location filename="../src/firebaseAiHelper.cpp" line="+155"/>
         <source>This topic can&apos;t be generated. The AI only creates content suitable for all ages — sexual, profane or offensive topics aren&apos;t supported. Please try a different topic.</source>
         <translation>Kjo temë nuk mund të krijohet. AI krijon vetëm përmbajtje të përshtatshme për të gjitha moshat — temat seksuale, vulgare ose fyese nuk mbështeten. Provo një temë tjetër.</translation>
     </message>
@@ -879,30 +879,35 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+87"/>
+        <location line="+89"/>
         <location line="+128"/>
         <source>Enter a theme first.</source>
         <translation>Fillimisht shkruaj një temë.</translation>
     </message>
     <message>
-        <location line="-213"/>
+        <location line="-215"/>
         <source>The theme is too long (max %1 characters).</source>
         <translation>Tema është shumë e gjatë (maks. %1 karaktere).</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+215"/>
+        <location line="+217"/>
         <source>Set at least one question type above zero.</source>
         <translation>Vendos të paktën një lloj pyetjeje mbi zero.</translation>
     </message>
     <message>
-        <location line="-213"/>
-        <location line="+45"/>
+        <location line="-215"/>
+        <location line="+47"/>
         <source>Your session expired — please sign in again.</source>
         <translation>Sesioni yt skadoi — identifikohu përsëri.</translation>
     </message>
     <message>
-        <location line="-39"/>
+        <location line="-43"/>
+        <source>The AI took too long to answer. Please try again.</source>
+        <translation>IA vonoi shumë të përgjigjej. Ju lutemi provoni sërish.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>Couldn&apos;t reach the server. Check your internet connection and try again.</source>
         <translation>Nuk u arrit lidhja me serverin. Kontrollo lidhjen me internetin dhe provo përsëri.</translation>
     </message>
@@ -910,12 +915,12 @@
         <location line="+1"/>
         <location line="+44"/>
         <location line="+94"/>
-        <location line="+142"/>
+        <location line="+148"/>
         <source>Something went wrong. Please try again.</source>
         <translation>Diçka shkoi keq. Provo përsëri.</translation>
     </message>
     <message>
-        <location line="-267"/>
+        <location line="-273"/>
         <source>Not signed in.</source>
         <translation>Nuk je i identifikuar.</translation>
     </message>
@@ -1669,7 +1674,7 @@ Trokit + Krijo për të shtuar një grup fjalësh ose bibliotekë.</translation>
 <context>
     <name>TheoryTableEditor</name>
     <message>
-        <location filename="../TheoryTableEditor.qml" line="+92"/>
+        <location filename="../TheoryTableEditor.qml" line="+140"/>
         <source>Rows</source>
         <translation>Rreshta</translation>
     </message>
@@ -1677,6 +1682,14 @@ Trokit + Krijo për të shtuar një grup fjalësh ose bibliotekë.</translation>
         <location line="+21"/>
         <source>Columns</source>
         <translation>Kolona</translation>
+    </message>
+</context>
+<context>
+    <name>WordLetterPicker</name>
+    <message>
+        <location filename="../WordLetterPicker.qml" line="+19"/>
+        <source>Tap two letters to select part of the word:</source>
+        <translation>Prekni dy shkronja për të përzgjedhur një pjesë të fjalës:</translation>
     </message>
 </context>
 </TS>

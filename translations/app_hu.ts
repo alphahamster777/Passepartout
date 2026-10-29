@@ -206,7 +206,7 @@
         <translation>Segítség nyelve</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="+236"/>
+        <location filename="../AiGeneratorPopup.qml" line="+259"/>
         <location filename="../CreatingRecSet.qml" line="+879"/>
         <location filename="../LanguagePickerPopup.qml" line="+158"/>
         <source>Cancel</source>
@@ -218,7 +218,7 @@
         <translation>✨ AI szókészlet-generátor</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="-118"/>
+        <location filename="../AiGeneratorPopup.qml" line="-124"/>
         <source>Powered by Gemini</source>
         <translation>A Gemini hajtja</translation>
     </message>
@@ -268,7 +268,7 @@
         <translation>Kérdezés a Geminitől…</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+20"/>
         <source>Cancel request</source>
         <translation>Kérés megszakítása</translation>
     </message>
@@ -452,7 +452,7 @@
         <translation>%1p múlva</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+44"/>
         <source>Select Image</source>
         <translation>Kép kiválasztása</translation>
     </message>
@@ -527,12 +527,12 @@
         <translation>🫳 Húzd és ejtsd</translation>
     </message>
     <message>
-        <location line="+1198"/>
+        <location line="+1218"/>
         <source>Cancel</source>
         <translation>Mégse</translation>
     </message>
     <message>
-        <location line="-1149"/>
+        <location line="-1169"/>
         <source>Set title…</source>
         <translation>Add meg a címet…</translation>
     </message>
@@ -553,11 +553,11 @@
     </message>
     <message>
         <location line="+7"/>
-        <source>To format text, select it and tap Bold, Italic or • List. The marks this adds (**bold**, *italic*, &quot;- &quot; at a line&apos;s start) also work typed by hand, in table cells too, and show as formatting in the preview and test.</source>
-        <translation>A formázáshoz jelöld ki a szöveget, és koppints a Félkövér, Dőlt vagy • Lista gombra. A beszúrt jelek (**félkövér**, *dőlt*, &quot;- &quot; a sor elején) kézzel beírva is működnek, táblázatcellákban is, és az előnézetben és a tesztben formázásként jelennek meg.</translation>
+        <source>To format text, select it and tap Bold, Italic or • List.</source>
+        <translation>A formázáshoz jelöld ki a szöveget, és koppints a Félkövér, Dőlt vagy • Lista gombra.</translation>
     </message>
     <message>
-        <location line="+76"/>
+        <location filename="../TheoryFormatBar.qml" line="+85"/>
         <source>Bold</source>
         <translation>Félkövér</translation>
     </message>
@@ -572,17 +572,17 @@
         <translation>Lista</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location filename="../CreatingRuleSet.qml" line="+80"/>
         <source>Explain the rule this set practices…</source>
         <translation>Magyarázd el a szabályt, amelyet ez a készlet gyakorol…</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+66"/>
         <source>Heading</source>
         <translation>Címsor</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+11"/>
         <source>Title</source>
         <translation>Cím</translation>
     </message>
@@ -819,12 +819,12 @@
         <translation>A cím megadása kötelező</translation>
     </message>
     <message>
-        <location line="-1213"/>
+        <location line="-1233"/>
         <source>💡 Explain grammar</source>
         <translation>💡 Nyelvtan magyarázata</translation>
     </message>
     <message>
-        <location line="-578"/>
+        <location line="-542"/>
         <source>Could not load a %1 question: %2</source>
         <translation>Nem sikerült betölteni a(z) %1 kérdést: %2</translation>
     </message>
@@ -834,7 +834,7 @@
         <translation>Csak %1 kérdés készült el a kért %2-ból — próbálj tágabb témát, vagy csökkentsd a fenti számokat.</translation>
     </message>
     <message>
-        <location line="+486"/>
+        <location line="+450"/>
         <source>Explanation Language</source>
         <translation>Magyarázat nyelve</translation>
     </message>
@@ -857,7 +857,7 @@
 <context>
     <name>FirebaseAiHelper</name>
     <message>
-        <location filename="../src/firebaseAiHelper.cpp" line="+153"/>
+        <location filename="../src/firebaseAiHelper.cpp" line="+155"/>
         <source>This topic can&apos;t be generated. The AI only creates content suitable for all ages — sexual, profane or offensive topics aren&apos;t supported. Please try a different topic.</source>
         <translation>Ehhez a témához nem lehet tartalmat készíteni. Az AI csak minden korosztály számára megfelelő tartalmat hoz létre — szexuális, trágár vagy sértő témák nem támogatottak. Kérjük, próbálj egy másik témát.</translation>
     </message>
@@ -879,30 +879,35 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+87"/>
+        <location line="+89"/>
         <location line="+128"/>
         <source>Enter a theme first.</source>
         <translation>Először adj meg egy témát.</translation>
     </message>
     <message>
-        <location line="-213"/>
+        <location line="-215"/>
         <source>The theme is too long (max %1 characters).</source>
         <translation>A téma túl hosszú (legfeljebb %1 karakter).</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+215"/>
+        <location line="+217"/>
         <source>Set at least one question type above zero.</source>
         <translation>Legalább egy kérdéstípust állíts nullánál nagyobbra.</translation>
     </message>
     <message>
-        <location line="-213"/>
-        <location line="+45"/>
+        <location line="-215"/>
+        <location line="+47"/>
         <source>Your session expired — please sign in again.</source>
         <translation>A munkameneted lejárt — kérjük, jelentkezz be újra.</translation>
     </message>
     <message>
-        <location line="-39"/>
+        <location line="-43"/>
+        <source>The AI took too long to answer. Please try again.</source>
+        <translation>Az MI túl sokáig nem válaszolt. Próbáld újra.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>Couldn&apos;t reach the server. Check your internet connection and try again.</source>
         <translation>Nem sikerült elérni a szervert. Ellenőrizd az internetkapcsolatot, és próbáld újra.</translation>
     </message>
@@ -910,12 +915,12 @@
         <location line="+1"/>
         <location line="+44"/>
         <location line="+94"/>
-        <location line="+142"/>
+        <location line="+148"/>
         <source>Something went wrong. Please try again.</source>
         <translation>Hiba történt. Kérjük, próbáld újra.</translation>
     </message>
     <message>
-        <location line="-267"/>
+        <location line="-273"/>
         <source>Not signed in.</source>
         <translation>Nem vagy bejelentkezve.</translation>
     </message>
@@ -1669,7 +1674,7 @@ Koppints a + Létrehozás gombra szókészlet vagy könyvtár hozzáadásához.<
 <context>
     <name>TheoryTableEditor</name>
     <message>
-        <location filename="../TheoryTableEditor.qml" line="+92"/>
+        <location filename="../TheoryTableEditor.qml" line="+140"/>
         <source>Rows</source>
         <translation>Sorok</translation>
     </message>
@@ -1677,6 +1682,14 @@ Koppints a + Létrehozás gombra szókészlet vagy könyvtár hozzáadásához.<
         <location line="+21"/>
         <source>Columns</source>
         <translation>Oszlopok</translation>
+    </message>
+</context>
+<context>
+    <name>WordLetterPicker</name>
+    <message>
+        <location filename="../WordLetterPicker.qml" line="+19"/>
+        <source>Tap two letters to select part of the word:</source>
+        <translation>Koppints két betűre a szó egy részének kijelöléséhez:</translation>
     </message>
 </context>
 </TS>

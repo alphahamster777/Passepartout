@@ -206,7 +206,7 @@
         <translation>Vihje keel</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="+236"/>
+        <location filename="../AiGeneratorPopup.qml" line="+259"/>
         <location filename="../CreatingRecSet.qml" line="+879"/>
         <location filename="../LanguagePickerPopup.qml" line="+158"/>
         <source>Cancel</source>
@@ -218,7 +218,7 @@
         <translation>✨ AI sõnakomplektide generaator</translation>
     </message>
     <message>
-        <location filename="../AiGeneratorPopup.qml" line="-118"/>
+        <location filename="../AiGeneratorPopup.qml" line="-124"/>
         <source>Powered by Gemini</source>
         <translation>Käitab Gemini</translation>
     </message>
@@ -268,7 +268,7 @@
         <translation>Küsin Geminilt…</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+20"/>
         <source>Cancel request</source>
         <translation>Tühista päring</translation>
     </message>
@@ -452,7 +452,7 @@
         <translation>%1min pärast</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+44"/>
         <source>Select Image</source>
         <translation>Vali pilt</translation>
     </message>
@@ -527,12 +527,12 @@
         <translation>🫳 Lohista ja aseta</translation>
     </message>
     <message>
-        <location line="+1198"/>
+        <location line="+1218"/>
         <source>Cancel</source>
         <translation>Tühista</translation>
     </message>
     <message>
-        <location line="-1149"/>
+        <location line="-1169"/>
         <source>Set title…</source>
         <translation>Sisesta pealkiri…</translation>
     </message>
@@ -553,11 +553,11 @@
     </message>
     <message>
         <location line="+7"/>
-        <source>To format text, select it and tap Bold, Italic or • List. The marks this adds (**bold**, *italic*, &quot;- &quot; at a line&apos;s start) also work typed by hand, in table cells too, and show as formatting in the preview and test.</source>
-        <translation>Vormindamiseks vali tekst ja puuduta Paks, Kaldkiri või • Loend. Lisatud märgid (**paks**, *kaldkiri*, &quot;- &quot; rea alguses) toimivad ka käsitsi sisestatuna, ka tabeli lahtrites, ning eelvaates ja testis kuvatakse neid vormindusena.</translation>
+        <source>To format text, select it and tap Bold, Italic or • List.</source>
+        <translation>Vormindamiseks vali tekst ja puuduta Paks, Kaldkiri või • Loend.</translation>
     </message>
     <message>
-        <location line="+76"/>
+        <location filename="../TheoryFormatBar.qml" line="+85"/>
         <source>Bold</source>
         <translation>Paks</translation>
     </message>
@@ -572,17 +572,17 @@
         <translation>Loend</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location filename="../CreatingRuleSet.qml" line="+80"/>
         <source>Explain the rule this set practices…</source>
         <translation>Selgita reeglit, mida see komplekt harjutab…</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+66"/>
         <source>Heading</source>
         <translation>Pealkiri</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+11"/>
         <source>Title</source>
         <translation>Tiitel</translation>
     </message>
@@ -819,12 +819,12 @@
         <translation>Pealkiri on nõutav</translation>
     </message>
     <message>
-        <location line="-1213"/>
+        <location line="-1233"/>
         <source>💡 Explain grammar</source>
         <translation>💡 Selgita grammatikat</translation>
     </message>
     <message>
-        <location line="-578"/>
+        <location line="-542"/>
         <source>Could not load a %1 question: %2</source>
         <translation>Küsimust %1 ei õnnestunud laadida: %2</translation>
     </message>
@@ -834,7 +834,7 @@
         <translation>Loodi ainult %1 küsimust %2-st soovitust — proovi laiemat teemat või vähenda ülaltoodud arve.</translation>
     </message>
     <message>
-        <location line="+486"/>
+        <location line="+450"/>
         <source>Explanation Language</source>
         <translation>Selgituse keel</translation>
     </message>
@@ -857,7 +857,7 @@
 <context>
     <name>FirebaseAiHelper</name>
     <message>
-        <location filename="../src/firebaseAiHelper.cpp" line="+153"/>
+        <location filename="../src/firebaseAiHelper.cpp" line="+155"/>
         <source>This topic can&apos;t be generated. The AI only creates content suitable for all ages — sexual, profane or offensive topics aren&apos;t supported. Please try a different topic.</source>
         <translation>Seda teemat ei saa luua. AI loob ainult igale vanusele sobivat sisu — seksuaalseid, roppe või solvavaid teemasid ei toetata. Proovi mõnda muud teemat.</translation>
     </message>
@@ -879,30 +879,35 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+87"/>
+        <location line="+89"/>
         <location line="+128"/>
         <source>Enter a theme first.</source>
         <translation>Sisesta kõigepealt teema.</translation>
     </message>
     <message>
-        <location line="-213"/>
+        <location line="-215"/>
         <source>The theme is too long (max %1 characters).</source>
         <translation>Teema on liiga pikk (max %1 märki).</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+215"/>
+        <location line="+217"/>
         <source>Set at least one question type above zero.</source>
         <translation>Määra vähemalt ühe küsimusetüübi arv suuremaks kui null.</translation>
     </message>
     <message>
-        <location line="-213"/>
-        <location line="+45"/>
+        <location line="-215"/>
+        <location line="+47"/>
         <source>Your session expired — please sign in again.</source>
         <translation>Sinu seanss aegus — logi uuesti sisse.</translation>
     </message>
     <message>
-        <location line="-39"/>
+        <location line="-43"/>
+        <source>The AI took too long to answer. Please try again.</source>
+        <translation>Tehisintellekt vastas liiga kaua. Proovi uuesti.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>Couldn&apos;t reach the server. Check your internet connection and try again.</source>
         <translation>Serveriga ei saanud ühendust. Kontrolli internetiühendust ja proovi uuesti.</translation>
     </message>
@@ -910,12 +915,12 @@
         <location line="+1"/>
         <location line="+44"/>
         <location line="+94"/>
-        <location line="+142"/>
+        <location line="+148"/>
         <source>Something went wrong. Please try again.</source>
         <translation>Midagi läks valesti. Proovi uuesti.</translation>
     </message>
     <message>
-        <location line="-267"/>
+        <location line="-273"/>
         <source>Not signed in.</source>
         <translation>Pole sisse logitud.</translation>
     </message>
@@ -1669,7 +1674,7 @@ Puuduta + Loo, et lisada sõnakomplekt või teek.</translation>
 <context>
     <name>TheoryTableEditor</name>
     <message>
-        <location filename="../TheoryTableEditor.qml" line="+92"/>
+        <location filename="../TheoryTableEditor.qml" line="+140"/>
         <source>Rows</source>
         <translation>Read</translation>
     </message>
@@ -1677,6 +1682,14 @@ Puuduta + Loo, et lisada sõnakomplekt või teek.</translation>
         <location line="+21"/>
         <source>Columns</source>
         <translation>Veerud</translation>
+    </message>
+</context>
+<context>
+    <name>WordLetterPicker</name>
+    <message>
+        <location filename="../WordLetterPicker.qml" line="+19"/>
+        <source>Tap two letters to select part of the word:</source>
+        <translation>Sõna osa valimiseks puuduta kahte tähte:</translation>
     </message>
 </context>
 </TS>
