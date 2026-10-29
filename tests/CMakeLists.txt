@@ -12,6 +12,9 @@ endfunction()
 
 passepartout_add_test(tst_contentfilter ContentFilter)
 passepartout_add_test(tst_aisetshared AiWordSetShared AiRuleSetShared)
+# QTextDocument needs a QGuiApplication (fonts), hence offscreen.
+passepartout_add_test(tst_theorytextformat TheoryTextFormat)
+set_tests_properties(tst_theorytextformat PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 passepartout_add_test(tst_setstorage AppController RecSetManager RecSet DictRec RuleSet)
 # Builds malicious .ppset fixtures with the same QZipWriter the app uses.
 if(Qt6_VERSION VERSION_GREATER_EQUAL "6.10.0")

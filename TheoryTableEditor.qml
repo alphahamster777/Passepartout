@@ -4,10 +4,11 @@ import QtQuick.Layouts
 import "TheoryFormat.js" as TheoryFormat
 
 // CreatingRuleSet.qml's editor for a theory "table" block — a grid of cell
-// fields shaped like the rendered table (TheoryTableView.qml), plus
-// Rows/Columns − + buttons that remove the last or add one more. Emits
-// tableEdited() with the new JSON value; the owner writes it back into its
-// block model.
+// fields shaped like the rendered table (TheoryTableView.qml), a Bold /
+// Italic / • List bar for the cell being edited (cells show formatting, not
+// marks, like the text blocks — see theoryTextFormat.h), plus Rows/Columns
+// − + buttons that remove the last or add one more. Emits tableEdited()
+// with the new JSON value; the owner writes it back into its block model.
 //
 // The grid's Repeaters are driven by plain row/column counts rather than
 // the parsed array, and a cell is only committed on editingFinished — so
@@ -28,7 +29,16 @@ ColumnLayout {
         return editor.rows.map(function(row) { return row.slice() })
     }
 
+    // The cell the format bar acts on — the last one tapped into.
+    property var activeCell: null
+
     spacing: 6
+
+    TheoryFormatBar {
+        id: cellFormatBar
+        Layout.fillWidth: true
+        target: editor.activeCell
+    }
 
     Rectangle {
         Layout.fillWidth: true
@@ -59,9 +69,10 @@ ColumnLayout {
                             Layout.fillWidth: true
                             Layout.preferredWidth: 1
                             Layout.fillHeight: true
-                            text: editor.rows[rowDelegate.row][index]
+                            textFormat: TextEdit.RichText
                             wrapMode: TextArea.Wrap
-                            selectByMouse: true
+                            // See CreatingRuleSet.qml's blockTextArea.
+                            selectByMouse: Qt.platform.os !== "android" && Qt.platform.os !== "ios"
                             font.pixelSize: 13
                             font.bold: rowDelegate.row === 0
                             color: rowDelegate.row === 0 ? "white" : "#2c3e50"
@@ -71,17 +82,54 @@ ColumnLayout {
                                 border.width: cellField.activeFocus ? 2 : 0
                                 border.color: "#9b59b6"
                             }
-                            onEditingFinished: {
-                                if (text === editor.rows[rowDelegate.row][index]) return
-                                var updated = editor.copyRows()
-                                updated[rowDelegate.row][index] = text
-                                editor.tableEdited(JSON.stringify(updated))
+
+                            // Same load/save cycle as CreatingRuleSet.qml's
+                            // text blocks.
+                            readonly property string storedValue: editor.rows[rowDelegate.row][index]
+                            function loadCell() {
+                                if (storedValue !== cellFormatter.markup())
+                                    cellFormatter.setMarkup(storedValue)
+                            }
+                            function saveCell() {
+                                var markup = cellFormatter.markup()
+                                if (markup !== editor.rows[rowDelegate.row][index]) {
+                                    var updated = editor.copyRows()
+                                    updated[rowDelegate.row][index] = markup
+                                    editor.tableEdited(JSON.stringify(updated))
+                                }
+                                return markup
+                            }
+                            function applyFormat(action) {
+                                if (action === "bold")
+                                    cellFormatter.toggleBold(selectionStart, selectionEnd)
+                                else if (action === "italic")
+                                    cellFormatter.toggleItalic(selectionStart, selectionEnd)
+                                else
+                                    cellFormatter.toggleBullets(selectionStart, selectionEnd)
+                                saveCell()
+                            }
+                            onStoredValueChanged: loadCell()
+                            Component.onCompleted: loadCell()
+                            onActiveFocusChanged: if (activeFocus) editor.activeCell = cellField
+                            // Re-load so anything pasted in shows as saved.
+                            onEditingFinished: cellFormatter.setMarkup(saveCell())
+
+                            WordSelectHandler {}
+
+                            TheoryTextFormatter {
+                                id: cellFormatter
+                                document: cellField.textDocument
                             }
                         }
                     }
                 }
             }
         }
+    }
+
+    WordLetterPicker {
+        Layout.fillWidth: true
+        formatBar: cellFormatBar
     }
 
     // "Rows  − +        Columns  − +" — removing takes the last row/column.

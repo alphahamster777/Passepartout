@@ -455,42 +455,6 @@ Page {
     // block itself rather than repositioning a marker inside a text blob.
     ListModel { id: theoryBlocksModel }
 
-    // Text-block formatting buttons. Each edits the TextArea in place and
-    // writes the result straight back to the block, since the buttons
-    // don't take focus away (so editingFinished wouldn't fire).
-    function wrapSelection(area, blockIndex, marker) {
-        var start = area.selectionStart
-        var end = area.selectionEnd
-        // "** word**" isn't bold (see TheoryFormat.js) — keep surrounding spaces
-        // outside the markers.
-        while (start < end && /\s/.test(area.text.charAt(start))) ++start
-        while (end > start && /\s/.test(area.text.charAt(end - 1))) --end
-        var selected = area.text.substring(start, end)
-        area.remove(start, end)
-        area.insert(start, marker + selected + marker)
-        if (selected === "")
-            area.cursorPosition = start + marker.length
-        else
-            area.select(start, end + 2 * marker.length)
-        theoryBlocksModel.set(blockIndex, { value: area.text })
-    }
-
-    // Turns every line touched by the selection into a "- " bullet, or
-    // back into plain lines when they all already are.
-    function toggleBullets(area, blockIndex) {
-        var t = area.text
-        var start = t.lastIndexOf("\n", area.selectionStart - 1) + 1
-        var end = t.indexOf("\n", area.selectionEnd)
-        if (end < 0) end = t.length
-        var lines = t.substring(start, end).split("\n")
-        var allBullets = lines.every(function(l) { return l.startsWith("- ") })
-        var replaced = lines.map(function(l) { return allBullets ? l.substring(2) : "- " + l }).join("\n")
-        area.remove(start, end)
-        area.insert(start, replaced)
-        area.cursorPosition = start + replaced.length
-        theoryBlocksModel.set(blockIndex, { value: area.text })
-    }
-
     MediaPlayer {
         id: theoryAudioPreviewPlayer
         audioOutput: AudioOutput {}
@@ -812,7 +776,7 @@ Page {
             Layout.fillWidth: true
         }
         Label {
-            text: qsTr("To format text, select it and tap Bold, Italic or • List. The marks this adds (**bold**, *italic*, \"- \" at a line's start) also work typed by hand, in table cells too, and show as formatting in the preview and test.")
+            text: qsTr("To format text, select it and tap Bold, Italic or • List.")
             font.pixelSize: 10
             color: "#95a5a6"
             wrapMode: Text.WordWrap
@@ -874,58 +838,77 @@ Page {
                                 }
                             }
 
-                            // ── Text block — raw markers, with buttons
-                            // for the formatting it supports. ─────────────
+                            // ── Text block — edited as formatted text, like
+                            // a word processor; stored as TheoryFormat.js
+                            // markup (see theoryTextFormat.h). ─────────────
                             ColumnLayout {
                                 visible: blockDelegate.kind === "text"
                                 Layout.fillWidth: true
                                 spacing: 0
 
-                                // Select text, then tap one to wrap it in
-                                // **…** / *…* or turn its lines into "- "
-                                // bullets.
-                                RowLayout {
-                                    spacing: 2
-                                    Repeater {
-                                        model: [
-                                            { label: qsTr("Bold"), bold: true, italic: false, marker: "**" },
-                                            { label: qsTr("Italic"), bold: false, italic: true, marker: "*" },
-                                            { label: "• " + qsTr("List"), bold: false, italic: false, marker: "" }
-                                        ]
-                                        delegate: ToolButton {
-                                            id: formatButton
-                                            required property var modelData
-                                            implicitHeight: 32
-                                            leftPadding: 8; rightPadding: 8
-                                            // Keeps the TextArea focused, and
-                                            // so its selection intact.
-                                            focusPolicy: Qt.NoFocus
-                                            contentItem: Text {
-                                                text: formatButton.modelData.label
-                                                font.bold: formatButton.modelData.bold
-                                                font.italic: formatButton.modelData.italic
-                                                font.pixelSize: 13
-                                                color: "#2c3e50"
-                                                horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
-                                            }
-                                            onClicked: {
-                                                if (formatButton.modelData.marker === "")
-                                                    page.toggleBullets(blockTextArea, blockDelegate.index)
-                                                else
-                                                    page.wrapSelection(blockTextArea, blockDelegate.index, formatButton.modelData.marker)
-                                            }
-                                        }
-                                    }
+                                TheoryFormatBar {
+                                    id: blockFormatBar
+                                    Layout.fillWidth: true
+                                    target: blockTextArea
                                 }
 
                                 TextArea {
                                     id: blockTextArea
                                     Layout.fillWidth: true
-                                    text: blockDelegate.value
+                                    textFormat: TextEdit.RichText
                                     placeholderText: qsTr("Explain the rule this set practices…")
                                     wrapMode: TextArea.Wrap
-                                    selectByMouse: true
-                                    onEditingFinished: theoryBlocksModel.set(blockDelegate.index, { value: text })
+                                    // On a phone, long-press selection is the
+                                    // system's own (with its handles); mouse-
+                                    // style selection on top of it treated the
+                                    // finger lifting as a tap and dropped it.
+                                    selectByMouse: Qt.platform.os !== "android" && Qt.platform.os !== "ios"
+
+                                    // Loads the block — when the delegate is
+                                    // created, and when the model changes it
+                                    // from elsewhere (an AI result, an import).
+                                    readonly property string storedValue: blockDelegate.kind === "text" ? blockDelegate.value : ""
+                                    function loadBlock() {
+                                        if (storedValue !== blockFormatter.markup())
+                                            blockFormatter.setMarkup(storedValue)
+                                    }
+                                    function saveBlock() {
+                                        var markup = blockFormatter.markup()
+                                        if (markup !== blockDelegate.value)
+                                            theoryBlocksModel.set(blockDelegate.index, { value: markup })
+                                        return markup
+                                    }
+                                    // For TheoryFormatBar. The buttons don't
+                                    // take focus, so editingFinished won't
+                                    // fire — save straight away.
+                                    function applyFormat(action) {
+                                        if (action === "bold")
+                                            blockFormatter.toggleBold(selectionStart, selectionEnd)
+                                        else if (action === "italic")
+                                            blockFormatter.toggleItalic(selectionStart, selectionEnd)
+                                        else
+                                            blockFormatter.toggleBullets(selectionStart, selectionEnd)
+                                        saveBlock()
+                                    }
+                                    onStoredValueChanged: loadBlock()
+                                    Component.onCompleted: loadBlock()
+                                    // Re-load so anything pasted in from
+                                    // elsewhere (fonts, colors, images) shows
+                                    // as it will be saved.
+                                    onEditingFinished: blockFormatter.setMarkup(saveBlock())
+
+                                    WordSelectHandler {}
+
+                                    TheoryTextFormatter {
+                                        id: blockFormatter
+                                        document: blockTextArea.textDocument
+                                    }
+                                }
+
+                                WordLetterPicker {
+                                    Layout.fillWidth: true
+                                    Layout.topMargin: 4
+                                    formatBar: blockFormatBar
                                 }
                             }
 
@@ -940,7 +923,8 @@ Page {
                                     Layout.fillWidth: true
                                     text: blockDelegate.value
                                     placeholderText: qsTr("Heading")
-                                    selectByMouse: true
+                                    // See blockTextArea.
+                                    selectByMouse: Qt.platform.os !== "android" && Qt.platform.os !== "ios"
                                     color: blockDelegate.level === 2 ? "#2c3e50" : "#d7261e"
                                     font.pixelSize: blockDelegate.level === 1 ? 24 : blockDelegate.level === 2 ? 20 : 17
                                     font.bold: blockDelegate.level !== 2

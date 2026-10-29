@@ -369,6 +369,16 @@ qt_add_qml_module(AppController
 
 target_link_libraries(AppController PRIVATE Qt6::Core Qt6::Qml RecSetManager)
 
+# Markup <-> rich-text conversion for the theory text editor (see
+# theoryTextFormat.h); its QML front end, TheoryTextFormatter, is part of
+# appPassepartout's own module below.
+add_library(TheoryTextFormat STATIC
+    ${CMAKE_SOURCE_DIR}/include/theoryTextFormat.h
+    ${CMAKE_SOURCE_DIR}/src/theoryTextFormat.cpp
+)
+target_include_directories(TheoryTextFormat PUBLIC ${CMAKE_SOURCE_DIR}/include)
+target_link_libraries(TheoryTextFormat PUBLIC Qt6::Gui)
+
 add_library(PopupBackHandler STATIC
     ${CMAKE_SOURCE_DIR}/include/popupBackHandler.h
     ${CMAKE_SOURCE_DIR}/src/popupBackHandler.cpp
@@ -385,8 +395,9 @@ qt_add_qml_module(appPassepartout
     VERSION 1.0
     QML_FILES Main.qml Results.qml SetDirMenu.qml SpellingTest.qml SetPreviewMenu.qml CreatingRecSet.qml CameraCapture.qml AboutOpenSourcePage.qml LicenseTextPage.qml FlashCard.qml CreatingRuleSet.qml RuleSetPreview.qml RuleTest.qml AiContentNotice.qml
         LanguagePickerPopup.qml AiCountSpin.qml AiLanguageField.qml AiGeneratorPopup.qml
-        TheoryBlocksView.qml TheoryTableView.qml TheoryTableEditor.qml TheoryFormat.js
+        TheoryBlocksView.qml TheoryTableView.qml TheoryTableEditor.qml TheoryFormatBar.qml WordLetterPicker.qml WordSelectHandler.qml TheoryFormat.js
         ComboQuestionView.qml DragDropQuestionView.qml FreeImagePickerPopup.qml
+    SOURCES include/theoryTextFormatter.h src/theoryTextFormatter.cpp
     IMPORTS LeitnerTestController SpellingTestController FlashCardController RuleTestController LanguageHelper
 )
 
@@ -412,6 +423,7 @@ target_link_libraries(appPassepartout
             SpellingTestController LeitnerTestController FlashCardController
             RuleTestController
             AppController PopupBackHandler
+            Qt6::Quick TheoryTextFormat
 )
 
 qt_add_resources(appPassepartout "license_resources"
