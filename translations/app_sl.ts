@@ -15,10 +15,6 @@
         <translation>&lt;b&gt;Passepartout&lt;/b&gt;&lt;font color=&apos;#1e88e5&apos;&gt; v%1&lt;/font&gt;</translation>
     </message>
     <message>
-        <source>Vocabulary trainer for memorizing word sets.</source>
-        <translation type="vanished">Trener besedišča za pomnjenje naborov besed.</translation>
-    </message>
-    <message>
         <location line="+12"/>
         <source>Trainer for vocabulary and grammar.</source>
         <translation>Trener besedišča in slovnice.</translation>
@@ -200,7 +196,7 @@
         <translation>Uvozi nabor besed</translation>
     </message>
     <message>
-        <location line="+69"/>
+        <location line="+8"/>
         <source>Word Language</source>
         <translation>Jezik besede</translation>
     </message>
@@ -210,34 +206,34 @@
         <translation>Jezik namiga</translation>
     </message>
     <message>
-        <location line="+124"/>
-        <location line="+339"/>
-        <location line="+835"/>
+        <location filename="../AiGeneratorPopup.qml" line="+236"/>
+        <location filename="../CreatingRecSet.qml" line="+879"/>
+        <location filename="../LanguagePickerPopup.qml" line="+158"/>
         <source>Cancel</source>
         <translation>Prekliči</translation>
     </message>
     <message>
-        <location line="-1081"/>
+        <location filename="../CreatingRecSet.qml" line="-844"/>
         <source>✨ AI Word Set Generator</source>
         <translation>✨ Generator naborov besed z UI</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location filename="../AiGeneratorPopup.qml" line="-118"/>
         <source>Powered by Gemini</source>
         <translation>Poganja Gemini</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location filename="../CreatingRecSet.qml" line="+1"/>
         <source>🎯 Theme</source>
         <translation>🎯 Tema</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+1"/>
         <source>Describe the set you want — e.g. &quot;kitchen items you&apos;d find in a French household&quot; or &quot;business travel phrases for a conference&quot;…</source>
         <translation>Opišite nabor, ki ga želite — npr. „kuhinjski pripomočki, ki bi jih našli v francoskem gospodinjstvu“ ali „fraze za poslovno potovanje na konferenco“…</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location filename="../AiGeneratorPopup.qml" line="+73"/>
         <source>%1/%2</source>
         <translation>%1/%2</translation>
     </message>
@@ -252,22 +248,22 @@
         <translation>UI se lahko zmoti. Ustvari se le vsebina, primerna za vse starosti — kar koli neprimernega označite z 🚩 Prijavi.</translation>
     </message>
     <message>
-        <location line="+54"/>
+        <location filename="../CreatingRecSet.qml" line="+24"/>
         <source>Word language</source>
         <translation>Jezik besede</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+10"/>
         <source>Hint language</source>
         <translation>Jezik namiga</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+13"/>
         <source>🔢 Number of words</source>
         <translation>🔢 Število besed</translation>
     </message>
     <message>
-        <location line="+74"/>
+        <location filename="../AiGeneratorPopup.qml" line="+73"/>
         <source>Asking Gemini…</source>
         <translation>Sprašujem Gemini…</translation>
     </message>
@@ -277,12 +273,12 @@
         <translation>Prekliči zahtevo</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+34"/>
         <source>✨ Generate</source>
         <translation>✨ Ustvari</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location filename="../CreatingRecSet.qml" line="+25"/>
         <source>✨ AI</source>
         <translation>✨ UI</translation>
     </message>
@@ -436,7 +432,7 @@
 <context>
     <name>CreatingRuleSet</name>
     <message>
-        <location filename="../CreatingRuleSet.qml" line="+418"/>
+        <location filename="../CreatingRuleSet.qml" line="+420"/>
         <source>soon</source>
         <translation>kmalu</translation>
     </message>
@@ -456,12 +452,12 @@
         <translation>čez %1m</translation>
     </message>
     <message>
-        <location line="+43"/>
+        <location line="+80"/>
         <source>Select Image</source>
         <translation>Izberi sliko</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+14"/>
         <source>Select Audio</source>
         <translation>Izberi zvok</translation>
     </message>
@@ -491,37 +487,22 @@
         <translation>Uvozi nabor pravil</translation>
     </message>
     <message>
-        <location line="+365"/>
+        <location line="+36"/>
         <source>✨ AI Rule Set Generator</source>
         <translation>✨ Generator naborov pravil z UI</translation>
     </message>
     <message>
-        <location line="+5"/>
-        <source>Powered by Gemini</source>
-        <translation>Poganja Gemini</translation>
-    </message>
-    <message>
-        <location line="+19"/>
-        <source>%1 of %2 generations left this month — resets %3</source>
-        <translation>Ta mesec preostane %1 od %2 generiranj — ponastavitev %3</translation>
-    </message>
-    <message>
-        <location line="+19"/>
+        <location line="+1"/>
         <source>🎯 Rule/topic to explain</source>
         <translation>🎯 Pravilo/tema za razlago</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+1"/>
         <source>Describe the rule you want — e.g. &quot;present simple vs present continuous&quot; or &quot;third conditional sentences&quot;…</source>
         <translation>Opišite pravilo, ki ga želite — npr. &quot;sedanjik enostavni proti sedanjiku trajnemu&quot; ali &quot;pogojni stavki tretje vrste&quot;…</translation>
     </message>
     <message>
-        <location line="+13"/>
-        <source>%1/%2</source>
-        <translation>%1/%2</translation>
-    </message>
-    <message>
-        <location line="+89"/>
+        <location line="+65"/>
         <source>🔢 Questions per type</source>
         <translation>🔢 Vprašanj na vrsto</translation>
     </message>
@@ -546,34 +527,12 @@
         <translation>🫳 Povleci in spusti</translation>
     </message>
     <message>
-        <location line="+23"/>
-        <source>Asking Gemini…</source>
-        <translation>Sprašujem Gemini…</translation>
-    </message>
-    <message>
-        <location line="+14"/>
-        <source>Cancel request</source>
-        <translation>Prekliči zahtevo</translation>
-    </message>
-    <message>
-        <location line="-358"/>
-        <location line="+358"/>
-        <location line="+1115"/>
+        <location line="+1198"/>
         <source>Cancel</source>
         <translation>Prekliči</translation>
     </message>
     <message>
-        <location line="-1307"/>
-        <source>AI can make mistakes. Only content suitable for all ages is generated — use 🚩 Report to flag anything inappropriate.</source>
-        <translation>UI se lahko zmoti. Ustvari se le vsebina, primerna za vse starosti — kar koli neprimernega označite z 🚩 Prijavi.</translation>
-    </message>
-    <message>
-        <location line="+227"/>
-        <source>✨ Generate</source>
-        <translation>✨ Ustvari</translation>
-    </message>
-    <message>
-        <location line="+56"/>
+        <location line="-1149"/>
         <source>Set title…</source>
         <translation>Vnesite naslov…</translation>
     </message>
@@ -593,27 +552,87 @@
         <translation>Uporabite ▲▼ za preurejanje bloka. Povlecite kot // fotografije za spremembo velikosti.</translation>
     </message>
     <message>
-        <location line="+66"/>
+        <location line="+7"/>
+        <source>To format text, select it and tap Bold, Italic or • List. The marks this adds (**bold**, *italic*, &quot;- &quot; at a line&apos;s start) also work typed by hand, in table cells too, and show as formatting in the preview and test.</source>
+        <translation>Za oblikovanje označite besedilo in tapnite Krepko, Ležeče ali • Seznam. Dodane oznake (**krepko**, *ležeče*, &quot;- &quot; na začetku vrstice) delujejo tudi, če jih vtipkate ročno, tudi v celicah tabele, in so v predogledu in preizkusu prikazane kot oblikovanje.</translation>
+    </message>
+    <message>
+        <location line="+76"/>
+        <source>Bold</source>
+        <translation>Krepko</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Italic</source>
+        <translation>Ležeče</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>List</source>
+        <translation>Seznam</translation>
+    </message>
+    <message>
+        <location line="+32"/>
         <source>Explain the rule this set practices…</source>
         <translation>Razložite pravilo, ki ga ta nabor vadi…</translation>
     </message>
     <message>
-        <location line="+93"/>
+        <location line="+17"/>
+        <source>Heading</source>
+        <translation>Naslov razdelka</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Title</source>
+        <translation>Naslov</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Subtitle</source>
+        <translation>Podnaslov</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Section</source>
+        <translation>Razdelek</translation>
+    </message>
+    <message>
+        <location line="+112"/>
         <source>Audio clip</source>
         <translation>Zvočni posnetek</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+32"/>
+        <source>+ Heading</source>
+        <translation>+ Naslov</translation>
+    </message>
+    <message>
+        <location line="+5"/>
         <source>+ Text</source>
         <translation>+ Besedilo</translation>
     </message>
     <message>
         <location line="+5"/>
+        <source>+ Table</source>
+        <translation>+ Tabela</translation>
+    </message>
+    <message>
+        <location line="+9"/>
         <source>+ Photo</source>
         <translation>+ Fotografija</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+6"/>
+        <source>From phone</source>
+        <translation>Iz telefona</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Search online</source>
+        <translation>Išči na spletu</translation>
+    </message>
+    <message>
+        <location line="+7"/>
         <source>+ Audio</source>
         <translation>+ Zvok</translation>
     </message>
@@ -800,12 +819,12 @@
         <translation>Naslov je obvezen</translation>
     </message>
     <message>
-        <location line="-1167"/>
+        <location line="-1213"/>
         <source>💡 Explain grammar</source>
         <translation>💡 Razloži slovnico</translation>
     </message>
     <message>
-        <location line="-962"/>
+        <location line="-578"/>
         <source>Could not load a %1 question: %2</source>
         <translation>Vprašanja %1 ni bilo mogoče naložiti: %2</translation>
     </message>
@@ -815,22 +834,22 @@
         <translation>Ustvarjenih je bilo le %1 od %2 zahtevanih vprašanj — poskusite s širšo temo ali zmanjšajte zgornje številke.</translation>
     </message>
     <message>
-        <location line="+557"/>
+        <location line="+486"/>
         <source>Explanation Language</source>
         <translation>Jezik razlage</translation>
     </message>
     <message>
-        <location line="+355"/>
+        <location line="+59"/>
         <source>Explanation language</source>
         <translation>Jezik razlage</translation>
     </message>
     <message>
-        <location line="-355"/>
+        <location line="-59"/>
         <source>Topic Language</source>
         <translation>Jezik teme</translation>
     </message>
     <message>
-        <location line="+321"/>
+        <location line="+50"/>
         <source>Topic language</source>
         <translation>Jezik teme</translation>
     </message>
@@ -935,6 +954,64 @@
     </message>
 </context>
 <context>
+    <name>FreeImagePickerPopup</name>
+    <message>
+        <location filename="../FreeImagePickerPopup.qml" line="+108"/>
+        <source>Public Domain Photos</source>
+        <translation>Fotografije v javni domeni</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Only public-domain (CC0) photos from Openverse — free to use for anything, no credit needed. English search words find the most.</source>
+        <translation>Samo fotografije v javni domeni (CC0) iz Openverse — prosto za kakršno koli rabo, brez navedbe avtorja. Angleške besede najdejo največ.</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>e.g. staircase, open door</source>
+        <translation>npr. staircase, open door</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Search</source>
+        <translation>Išči</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Searching…</source>
+        <translation>Iskanje …</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Openverse isn&apos;t answering — check your internet connection, or try again later.</source>
+        <translation>Openverse se ne odziva — preverite internetno povezavo ali poskusite pozneje.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Couldn&apos;t download that photo — try another one.</source>
+        <translation>Fotografije ni bilo mogoče prenesti — poskusite drugo.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Downloading…</source>
+        <translation>Prenašanje …</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>No free photos found. Try another word.</source>
+        <translation>Ni prostih fotografij. Poskusite drugo besedo.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Tap a photo to add it.</source>
+        <translation>Tapnite fotografijo, da jo dodate.</translation>
+    </message>
+    <message>
+        <location line="+71"/>
+        <source>Cancel</source>
+        <translation>Prekliči</translation>
+    </message>
+</context>
+<context>
     <name>LanguageHelper</name>
     <message>
         <location filename="../src/languageHelper.cpp" line="+34"/>
@@ -953,7 +1030,7 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../Main.qml" line="+306"/>
+        <location filename="../Main.qml" line="+312"/>
         <source>Passepartout</source>
         <translation>Passepartout</translation>
     </message>
@@ -971,10 +1048,6 @@
         <location line="+0"/>
         <source>Sign in with Google</source>
         <translation>Prijava z Googlom</translation>
-    </message>
-    <message>
-        <source>A library or set with this name already exists here.</source>
-        <translation type="vanished">Knjižnica ali nabor s tem imenom že obstaja tukaj.</translation>
     </message>
     <message>
         <location line="+317"/>
@@ -1052,15 +1125,11 @@
         <source>Find another set</source>
         <translation>Poišči drug niz</translation>
     </message>
-    <message>
-        <source>Practice Again</source>
-        <translation type="vanished">Vadi znova</translation>
-    </message>
 </context>
 <context>
     <name>RuleSetPreview</name>
     <message>
-        <location filename="../RuleSetPreview.qml" line="+65"/>
+        <location filename="../RuleSetPreview.qml" line="+55"/>
         <source>Reset Test Progress?</source>
         <translation>Ponastaviti napredek testa?</translation>
     </message>
@@ -1068,22 +1137,6 @@
         <location line="+5"/>
         <source>This clears your progress on this rule set and starts a fresh session.</source>
         <translation>S tem boste izbrisali svoj napredek v tem naboru pravil in začeli novo sejo.</translation>
-    </message>
-    <message>
-        <source>%1 questions</source>
-        <translation type="vanished">%1 vprašanj</translation>
-    </message>
-    <message>
-        <source>Completed: %1 / %2</source>
-        <translation type="vanished">Dokončano: %1 / %2</translation>
-    </message>
-    <message>
-        <source>In progress: %1 / %2</source>
-        <translation type="vanished">V teku: %1 / %2</translation>
-    </message>
-    <message>
-        <source>← Reset</source>
-        <translation type="vanished">← Ponastavi</translation>
     </message>
     <message>
         <location line="+185"/>
@@ -1106,12 +1159,7 @@
         <translation>Za ta nabor ni bila dodana razlaga.</translation>
     </message>
     <message>
-        <location line="+65"/>
-        <source>Audio clip</source>
-        <translation>Zvočni posnetek</translation>
-    </message>
-    <message>
-        <location line="+28"/>
+        <location line="+33"/>
         <source>✍️ Spelling strictness</source>
         <translation>✍️ Strogost črkovanja</translation>
     </message>
@@ -1136,7 +1184,7 @@
         <translation>Začni test</translation>
     </message>
     <message>
-        <location line="-316"/>
+        <location line="-256"/>
         <source>Test is completed</source>
         <translation>Test je zaključen</translation>
     </message>
@@ -1154,22 +1202,22 @@
 <context>
     <name>RuleTest</name>
     <message>
-        <location filename="../RuleTest.qml" line="+292"/>
+        <location filename="../RuleTest.qml" line="+297"/>
         <source>Rule</source>
         <translation>Pravilo</translation>
     </message>
     <message>
-        <location line="+54"/>
+        <location line="+44"/>
         <source>💡 Rule Explanation</source>
         <translation>💡 Razlaga pravila</translation>
     </message>
     <message>
-        <location line="+86"/>
+        <location filename="../TheoryBlocksView.qml" line="+121"/>
         <source>Audio clip</source>
         <translation>Zvočni posnetek</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location filename="../RuleTest.qml" line="+35"/>
         <source>Cancel</source>
         <translation>Prekliči</translation>
     </message>
@@ -1179,7 +1227,7 @@
         <translation>💡 Ogled pravila</translation>
     </message>
     <message>
-        <location line="+171"/>
+        <location filename="../ComboQuestionView.qml" line="+97"/>
         <source>Spin the wheel to choose each blank&apos;s word.</source>
         <translation>Zavrtite kolo, da izberete besedo za vsako prazno mesto.</translation>
     </message>
@@ -1189,19 +1237,19 @@
         <translation>Prazno mesto %1</translation>
     </message>
     <message>
-        <location line="-676"/>
-        <location line="+693"/>
+        <location line="+17"/>
         <location line="+75"/>
+        <location filename="../RuleTest.qml" line="-376"/>
         <source>null</source>
         <translation>null</translation>
     </message>
     <message>
-        <location line="+216"/>
+        <location filename="../DragDropQuestionView.qml" line="+195"/>
         <source>Drag a tile onto a blank, or tap a tile then tap a blank to place it.</source>
         <translation>Povlecite ploščico na prazno mesto ali tapnite ploščico in nato prazno mesto, da jo postavite.</translation>
     </message>
     <message>
-        <location line="+114"/>
+        <location filename="../RuleTest.qml" line="+485"/>
         <source>Select the correct answer.</source>
         <translation>Izberite pravilen odgovor.</translation>
     </message>
@@ -1237,7 +1285,7 @@
         <translation>Naprej →</translation>
     </message>
     <message>
-        <location line="-831"/>
+        <location line="-288"/>
         <source>Question number %1</source>
         <translation>Vprašanje številka %1</translation>
     </message>
@@ -1286,7 +1334,7 @@
         <translation>Nova knjižnica</translation>
     </message>
     <message>
-        <location line="+31"/>
+        <location line="+23"/>
         <source>Library name:</source>
         <translation>Ime knjižnice:</translation>
     </message>
@@ -1294,10 +1342,6 @@
         <location line="+4"/>
         <source>e.g. Travel, Work, School…</source>
         <translation>npr. Potovanja, Delo, Šola…</translation>
-    </message>
-    <message>
-        <source>A library or set with this name already exists here.</source>
-        <translation type="vanished">Knjižnica ali nabor s tem imenom že obstaja tukaj.</translation>
     </message>
     <message>
         <location line="+12"/>
@@ -1322,23 +1366,23 @@
     </message>
     <message>
         <location line="+22"/>
-        <location line="+321"/>
+        <location line="+320"/>
         <source>Rename</source>
         <translation>Preimenuj</translation>
     </message>
     <message>
-        <location line="-273"/>
+        <location line="-272"/>
         <source>Your word sets</source>
         <translation>Vaši nabori besed</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location line="+495"/>
+        <location line="+493"/>
         <source>Library</source>
         <translation>Knjižnica</translation>
     </message>
     <message>
-        <location line="-406"/>
+        <location line="-405"/>
         <source>Move out of</source>
         <translation>Premakni ven iz</translation>
     </message>
@@ -1363,7 +1407,7 @@
         <translation>Izbriši knjižnico</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+12"/>
         <location line="+41"/>
         <source>Edit</source>
         <translation>Uredi</translation>
@@ -1409,13 +1453,12 @@ Dotaknite se + Ustvari, da dodate nabor besed ali knjižnico.</translation>
         <translation>+ Ustvari</translation>
     </message>
     <message>
-        <location line="+60"/>
+        <location line="+19"/>
         <source>Interface Language</source>
         <translation>Jezik vmesnika</translation>
     </message>
     <message>
-        <location line="-710"/>
-        <location line="+796"/>
+        <location line="-667"/>
         <source>Cancel</source>
         <translation>Prekliči</translation>
     </message>
@@ -1621,6 +1664,19 @@ Dotaknite se + Ustvari, da dodate nabor besed ali knjižnico.</translation>
         <location line="-267"/>
         <source>Question number %1</source>
         <translation>Vprašanje številka %1</translation>
+    </message>
+</context>
+<context>
+    <name>TheoryTableEditor</name>
+    <message>
+        <location filename="../TheoryTableEditor.qml" line="+92"/>
+        <source>Rows</source>
+        <translation>Vrstice</translation>
+    </message>
+    <message>
+        <location line="+21"/>
+        <source>Columns</source>
+        <translation>Stolpci</translation>
     </message>
 </context>
 </TS>

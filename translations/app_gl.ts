@@ -15,10 +15,6 @@
         <translation>&lt;b&gt;Passepartout&lt;/b&gt;&lt;font color=&apos;#1e88e5&apos;&gt; v%1&lt;/font&gt;</translation>
     </message>
     <message>
-        <source>Vocabulary trainer for memorizing word sets.</source>
-        <translation type="vanished">Adestrador de vocabulario para memorizar conxuntos de palabras.</translation>
-    </message>
-    <message>
         <location line="+12"/>
         <source>Trainer for vocabulary and grammar.</source>
         <translation>Adestrador de vocabulario e gramática.</translation>
@@ -200,7 +196,7 @@
         <translation>Importar conxunto de palabras</translation>
     </message>
     <message>
-        <location line="+69"/>
+        <location line="+8"/>
         <source>Word Language</source>
         <translation>Idioma da palabra</translation>
     </message>
@@ -210,34 +206,34 @@
         <translation>Idioma da pista</translation>
     </message>
     <message>
-        <location line="+124"/>
-        <location line="+339"/>
-        <location line="+835"/>
+        <location filename="../AiGeneratorPopup.qml" line="+236"/>
+        <location filename="../CreatingRecSet.qml" line="+879"/>
+        <location filename="../LanguagePickerPopup.qml" line="+158"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location line="-1081"/>
+        <location filename="../CreatingRecSet.qml" line="-844"/>
         <source>✨ AI Word Set Generator</source>
         <translation>✨ Xerador de conxuntos de palabras con IA</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location filename="../AiGeneratorPopup.qml" line="-118"/>
         <source>Powered by Gemini</source>
         <translation>Con tecnoloxía de Gemini</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location filename="../CreatingRecSet.qml" line="+1"/>
         <source>🎯 Theme</source>
         <translation>🎯 Tema</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+1"/>
         <source>Describe the set you want — e.g. &quot;kitchen items you&apos;d find in a French household&quot; or &quot;business travel phrases for a conference&quot;…</source>
         <translation>Describe o conxunto que queres — p. ex. «utensilios de cociña que atoparías nun fogar francés» ou «frases de viaxe de negocios para unha conferencia»…</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location filename="../AiGeneratorPopup.qml" line="+73"/>
         <source>%1/%2</source>
         <translation>%1/%2</translation>
     </message>
@@ -252,22 +248,22 @@
         <translation>A IA pode equivocarse. Só se xera contido axeitado para todas as idades — usa 🚩 Denunciar para sinalar calquera cousa inapropiada.</translation>
     </message>
     <message>
-        <location line="+54"/>
+        <location filename="../CreatingRecSet.qml" line="+24"/>
         <source>Word language</source>
         <translation>Idioma da palabra</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+10"/>
         <source>Hint language</source>
         <translation>Idioma da pista</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+13"/>
         <source>🔢 Number of words</source>
         <translation>🔢 Número de palabras</translation>
     </message>
     <message>
-        <location line="+74"/>
+        <location filename="../AiGeneratorPopup.qml" line="+73"/>
         <source>Asking Gemini…</source>
         <translation>Preguntando a Gemini…</translation>
     </message>
@@ -277,12 +273,12 @@
         <translation>Cancelar solicitude</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+34"/>
         <source>✨ Generate</source>
         <translation>✨ Xerar</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location filename="../CreatingRecSet.qml" line="+25"/>
         <source>✨ AI</source>
         <translation>✨ IA</translation>
     </message>
@@ -436,7 +432,7 @@
 <context>
     <name>CreatingRuleSet</name>
     <message>
-        <location filename="../CreatingRuleSet.qml" line="+418"/>
+        <location filename="../CreatingRuleSet.qml" line="+420"/>
         <source>soon</source>
         <translation>en breve</translation>
     </message>
@@ -456,12 +452,12 @@
         <translation>en %1m</translation>
     </message>
     <message>
-        <location line="+43"/>
+        <location line="+80"/>
         <source>Select Image</source>
         <translation>Seleccionar imaxe</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+14"/>
         <source>Select Audio</source>
         <translation>Seleccionar audio</translation>
     </message>
@@ -491,37 +487,22 @@
         <translation>Importar conxunto de regras</translation>
     </message>
     <message>
-        <location line="+365"/>
+        <location line="+36"/>
         <source>✨ AI Rule Set Generator</source>
         <translation>✨ Xerador de conxuntos de regras con IA</translation>
     </message>
     <message>
-        <location line="+5"/>
-        <source>Powered by Gemini</source>
-        <translation>Impulsado por Gemini</translation>
-    </message>
-    <message>
-        <location line="+19"/>
-        <source>%1 of %2 generations left this month — resets %3</source>
-        <translation>Quedan %1 de %2 xeracións este mes — reiníciase %3</translation>
-    </message>
-    <message>
-        <location line="+19"/>
+        <location line="+1"/>
         <source>🎯 Rule/topic to explain</source>
         <translation>🎯 Regra/tema a explicar</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+1"/>
         <source>Describe the rule you want — e.g. &quot;present simple vs present continuous&quot; or &quot;third conditional sentences&quot;…</source>
         <translation>Describe a regra que queres — p. ex. &quot;presente simple vs presente continuo&quot; ou &quot;oracións condicionais de terceiro tipo&quot;…</translation>
     </message>
     <message>
-        <location line="+13"/>
-        <source>%1/%2</source>
-        <translation>%1/%2</translation>
-    </message>
-    <message>
-        <location line="+89"/>
+        <location line="+65"/>
         <source>🔢 Questions per type</source>
         <translation>🔢 Preguntas por tipo</translation>
     </message>
@@ -546,34 +527,12 @@
         <translation>🫳 Arrastrar e soltar</translation>
     </message>
     <message>
-        <location line="+23"/>
-        <source>Asking Gemini…</source>
-        <translation>Preguntando a Gemini…</translation>
-    </message>
-    <message>
-        <location line="+14"/>
-        <source>Cancel request</source>
-        <translation>Cancelar solicitude</translation>
-    </message>
-    <message>
-        <location line="-358"/>
-        <location line="+358"/>
-        <location line="+1115"/>
+        <location line="+1198"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location line="-1307"/>
-        <source>AI can make mistakes. Only content suitable for all ages is generated — use 🚩 Report to flag anything inappropriate.</source>
-        <translation>A IA pode equivocarse. Só se xera contido axeitado para todas as idades — usa 🚩 Denunciar para sinalar calquera cousa inapropiada.</translation>
-    </message>
-    <message>
-        <location line="+227"/>
-        <source>✨ Generate</source>
-        <translation>✨ Xerar</translation>
-    </message>
-    <message>
-        <location line="+56"/>
+        <location line="-1149"/>
         <source>Set title…</source>
         <translation>Introduce o título…</translation>
     </message>
@@ -593,27 +552,87 @@
         <translation>Usa ▲▼ para reordenar un bloque. Arrastra a esquina // dunha foto para redimensionala.</translation>
     </message>
     <message>
-        <location line="+66"/>
+        <location line="+7"/>
+        <source>To format text, select it and tap Bold, Italic or • List. The marks this adds (**bold**, *italic*, &quot;- &quot; at a line&apos;s start) also work typed by hand, in table cells too, and show as formatting in the preview and test.</source>
+        <translation>Para dar formato, selecciona o texto e toca Negra, Cursiva ou • Lista. As marcas que se engaden (**negra**, *cursiva*, &quot;- &quot; ao comezo da liña) tamén funcionan escritas á man, mesmo nas celas de táboa, e móstranse con formato na vista previa e na proba.</translation>
+    </message>
+    <message>
+        <location line="+76"/>
+        <source>Bold</source>
+        <translation>Negra</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Italic</source>
+        <translation>Cursiva</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>List</source>
+        <translation>Lista</translation>
+    </message>
+    <message>
+        <location line="+32"/>
         <source>Explain the rule this set practices…</source>
         <translation>Explica a regra que practica este conxunto…</translation>
     </message>
     <message>
-        <location line="+93"/>
+        <location line="+17"/>
+        <source>Heading</source>
+        <translation>Cabeceira</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Title</source>
+        <translation>Título</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Subtitle</source>
+        <translation>Subtítulo</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Section</source>
+        <translation>Sección</translation>
+    </message>
+    <message>
+        <location line="+112"/>
         <source>Audio clip</source>
         <translation>Fragmento de audio</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+32"/>
+        <source>+ Heading</source>
+        <translation>+ Cabeceira</translation>
+    </message>
+    <message>
+        <location line="+5"/>
         <source>+ Text</source>
         <translation>+ Texto</translation>
     </message>
     <message>
         <location line="+5"/>
+        <source>+ Table</source>
+        <translation>+ Táboa</translation>
+    </message>
+    <message>
+        <location line="+9"/>
         <source>+ Photo</source>
         <translation>+ Foto</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+6"/>
+        <source>From phone</source>
+        <translation>Desde o teléfono</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Search online</source>
+        <translation>Buscar en liña</translation>
+    </message>
+    <message>
+        <location line="+7"/>
         <source>+ Audio</source>
         <translation>+ Audio</translation>
     </message>
@@ -800,12 +819,12 @@
         <translation>O título é obrigatorio</translation>
     </message>
     <message>
-        <location line="-1167"/>
+        <location line="-1213"/>
         <source>💡 Explain grammar</source>
         <translation>💡 Explicar a gramática</translation>
     </message>
     <message>
-        <location line="-962"/>
+        <location line="-578"/>
         <source>Could not load a %1 question: %2</source>
         <translation>Non se puido cargar a pregunta %1: %2</translation>
     </message>
@@ -815,22 +834,22 @@
         <translation>Só se xeraron %1 de %2 preguntas solicitadas — proba un tema máis amplo ou reduce os números de arriba.</translation>
     </message>
     <message>
-        <location line="+557"/>
+        <location line="+486"/>
         <source>Explanation Language</source>
         <translation>Idioma da explicación</translation>
     </message>
     <message>
-        <location line="+355"/>
+        <location line="+59"/>
         <source>Explanation language</source>
         <translation>Idioma da explicación</translation>
     </message>
     <message>
-        <location line="-355"/>
+        <location line="-59"/>
         <source>Topic Language</source>
         <translation>Idioma do tema</translation>
     </message>
     <message>
-        <location line="+321"/>
+        <location line="+50"/>
         <source>Topic language</source>
         <translation>Idioma do tema</translation>
     </message>
@@ -935,6 +954,64 @@
     </message>
 </context>
 <context>
+    <name>FreeImagePickerPopup</name>
+    <message>
+        <location filename="../FreeImagePickerPopup.qml" line="+108"/>
+        <source>Public Domain Photos</source>
+        <translation>Fotos de dominio público</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Only public-domain (CC0) photos from Openverse — free to use for anything, no credit needed. English search words find the most.</source>
+        <translation>Só fotos de dominio público (CC0) de Openverse: libres para calquera uso, sen atribución. As palabras en inglés atopan máis resultados.</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>e.g. staircase, open door</source>
+        <translation>p. ex. staircase, open door</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Search</source>
+        <translation>Buscar</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Searching…</source>
+        <translation>Buscando…</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Openverse isn&apos;t answering — check your internet connection, or try again later.</source>
+        <translation>Openverse non responde: comproba a conexión a internet ou téntao máis tarde.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Couldn&apos;t download that photo — try another one.</source>
+        <translation>Non se puido descargar esa foto; proba con outra.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Downloading…</source>
+        <translation>Descargando…</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>No free photos found. Try another word.</source>
+        <translation>Non se atoparon fotos libres. Proba con outra palabra.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Tap a photo to add it.</source>
+        <translation>Toca unha foto para engadila.</translation>
+    </message>
+    <message>
+        <location line="+71"/>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+</context>
+<context>
     <name>LanguageHelper</name>
     <message>
         <location filename="../src/languageHelper.cpp" line="+34"/>
@@ -953,7 +1030,7 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../Main.qml" line="+306"/>
+        <location filename="../Main.qml" line="+312"/>
         <source>Passepartout</source>
         <translation>Passepartout</translation>
     </message>
@@ -971,10 +1048,6 @@
         <location line="+0"/>
         <source>Sign in with Google</source>
         <translation>Iniciar sesión con Google</translation>
-    </message>
-    <message>
-        <source>A library or set with this name already exists here.</source>
-        <translation type="vanished">Xa existe aquí unha biblioteca ou conxunto con este nome.</translation>
     </message>
     <message>
         <location line="+317"/>
@@ -1052,15 +1125,11 @@
         <source>Find another set</source>
         <translation>Atopar outro conxunto</translation>
     </message>
-    <message>
-        <source>Practice Again</source>
-        <translation type="vanished">Practicar de novo</translation>
-    </message>
 </context>
 <context>
     <name>RuleSetPreview</name>
     <message>
-        <location filename="../RuleSetPreview.qml" line="+65"/>
+        <location filename="../RuleSetPreview.qml" line="+55"/>
         <source>Reset Test Progress?</source>
         <translation>Restablecer o progreso da proba?</translation>
     </message>
@@ -1068,22 +1137,6 @@
         <location line="+5"/>
         <source>This clears your progress on this rule set and starts a fresh session.</source>
         <translation>Isto borrará o teu progreso neste conxunto de regras e comezará unha nova sesión.</translation>
-    </message>
-    <message>
-        <source>%1 questions</source>
-        <translation type="vanished">%1 preguntas</translation>
-    </message>
-    <message>
-        <source>Completed: %1 / %2</source>
-        <translation type="vanished">Completado: %1 / %2</translation>
-    </message>
-    <message>
-        <source>In progress: %1 / %2</source>
-        <translation type="vanished">En curso: %1 / %2</translation>
-    </message>
-    <message>
-        <source>← Reset</source>
-        <translation type="vanished">← Restablecer</translation>
     </message>
     <message>
         <location line="+185"/>
@@ -1106,12 +1159,7 @@
         <translation>Non se engadiu ningunha explicación para este conxunto.</translation>
     </message>
     <message>
-        <location line="+65"/>
-        <source>Audio clip</source>
-        <translation>Fragmento de audio</translation>
-    </message>
-    <message>
-        <location line="+28"/>
+        <location line="+33"/>
         <source>✍️ Spelling strictness</source>
         <translation>✍️ Rigor ortográfico</translation>
     </message>
@@ -1136,7 +1184,7 @@
         <translation>Iniciar proba</translation>
     </message>
     <message>
-        <location line="-316"/>
+        <location line="-256"/>
         <source>Test is completed</source>
         <translation>A proba está completada</translation>
     </message>
@@ -1154,22 +1202,22 @@
 <context>
     <name>RuleTest</name>
     <message>
-        <location filename="../RuleTest.qml" line="+292"/>
+        <location filename="../RuleTest.qml" line="+297"/>
         <source>Rule</source>
         <translation>Regra</translation>
     </message>
     <message>
-        <location line="+54"/>
+        <location line="+44"/>
         <source>💡 Rule Explanation</source>
         <translation>💡 Explicación da regra</translation>
     </message>
     <message>
-        <location line="+86"/>
+        <location filename="../TheoryBlocksView.qml" line="+121"/>
         <source>Audio clip</source>
         <translation>Fragmento de audio</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location filename="../RuleTest.qml" line="+35"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
@@ -1179,7 +1227,7 @@
         <translation>💡 Ver a regra</translation>
     </message>
     <message>
-        <location line="+171"/>
+        <location filename="../ComboQuestionView.qml" line="+97"/>
         <source>Spin the wheel to choose each blank&apos;s word.</source>
         <translation>Xira a roda para escoller a palabra de cada oco.</translation>
     </message>
@@ -1189,19 +1237,19 @@
         <translation>Oco %1</translation>
     </message>
     <message>
-        <location line="-676"/>
-        <location line="+693"/>
+        <location line="+17"/>
         <location line="+75"/>
+        <location filename="../RuleTest.qml" line="-376"/>
         <source>null</source>
         <translation>null</translation>
     </message>
     <message>
-        <location line="+216"/>
+        <location filename="../DragDropQuestionView.qml" line="+195"/>
         <source>Drag a tile onto a blank, or tap a tile then tap a blank to place it.</source>
         <translation>Arrastra unha peza a un oco, ou toca unha peza e despois un oco para colocala.</translation>
     </message>
     <message>
-        <location line="+114"/>
+        <location filename="../RuleTest.qml" line="+485"/>
         <source>Select the correct answer.</source>
         <translation>Selecciona a resposta correcta.</translation>
     </message>
@@ -1237,7 +1285,7 @@
         <translation>Seguinte →</translation>
     </message>
     <message>
-        <location line="-831"/>
+        <location line="-288"/>
         <source>Question number %1</source>
         <translation>Pregunta número %1</translation>
     </message>
@@ -1286,7 +1334,7 @@
         <translation>Nova biblioteca</translation>
     </message>
     <message>
-        <location line="+31"/>
+        <location line="+23"/>
         <source>Library name:</source>
         <translation>Nome da biblioteca:</translation>
     </message>
@@ -1294,10 +1342,6 @@
         <location line="+4"/>
         <source>e.g. Travel, Work, School…</source>
         <translation>p. ex. Viaxes, Traballo, Escola…</translation>
-    </message>
-    <message>
-        <source>A library or set with this name already exists here.</source>
-        <translation type="vanished">Xa existe aquí unha biblioteca ou conxunto con este nome.</translation>
     </message>
     <message>
         <location line="+12"/>
@@ -1322,23 +1366,23 @@
     </message>
     <message>
         <location line="+22"/>
-        <location line="+321"/>
+        <location line="+320"/>
         <source>Rename</source>
         <translation>Renomear</translation>
     </message>
     <message>
-        <location line="-273"/>
+        <location line="-272"/>
         <source>Your word sets</source>
         <translation>Os teus conxuntos de palabras</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location line="+495"/>
+        <location line="+493"/>
         <source>Library</source>
         <translation>Biblioteca</translation>
     </message>
     <message>
-        <location line="-406"/>
+        <location line="-405"/>
         <source>Move out of</source>
         <translation>Sacar de</translation>
     </message>
@@ -1363,7 +1407,7 @@
         <translation>Eliminar biblioteca</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+12"/>
         <location line="+41"/>
         <source>Edit</source>
         <translation>Editar</translation>
@@ -1409,13 +1453,12 @@ Toca + Crear para engadir un conxunto de palabras ou biblioteca.</translation>
         <translation>+ Crear</translation>
     </message>
     <message>
-        <location line="+60"/>
+        <location line="+19"/>
         <source>Interface Language</source>
         <translation>Idioma da interface</translation>
     </message>
     <message>
-        <location line="-710"/>
-        <location line="+796"/>
+        <location line="-667"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
@@ -1621,6 +1664,19 @@ Toca + Crear para engadir un conxunto de palabras ou biblioteca.</translation>
         <location line="-267"/>
         <source>Question number %1</source>
         <translation>Pregunta número %1</translation>
+    </message>
+</context>
+<context>
+    <name>TheoryTableEditor</name>
+    <message>
+        <location filename="../TheoryTableEditor.qml" line="+92"/>
+        <source>Rows</source>
+        <translation>Filas</translation>
+    </message>
+    <message>
+        <location line="+21"/>
+        <source>Columns</source>
+        <translation>Columnas</translation>
     </message>
 </context>
 </TS>

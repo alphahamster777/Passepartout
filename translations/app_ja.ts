@@ -15,10 +15,6 @@
         <translation>&lt;b&gt;Passepartout&lt;/b&gt;&lt;font color=&apos;#1e88e5&apos;&gt; v%1&lt;/font&gt;</translation>
     </message>
     <message>
-        <source>Vocabulary trainer for memorizing word sets.</source>
-        <translation type="vanished">単語セットを記憶するための語彙トレーナー。</translation>
-    </message>
-    <message>
         <location line="+12"/>
         <source>Trainer for vocabulary and grammar.</source>
         <translation>語彙と文法のトレーナー。</translation>
@@ -200,7 +196,7 @@
         <translation>単語セットをインポート</translation>
     </message>
     <message>
-        <location line="+69"/>
+        <location line="+8"/>
         <source>Word Language</source>
         <translation>単語の言語</translation>
     </message>
@@ -210,34 +206,34 @@
         <translation>ヒントの言語</translation>
     </message>
     <message>
-        <location line="+124"/>
-        <location line="+339"/>
-        <location line="+835"/>
+        <location filename="../AiGeneratorPopup.qml" line="+236"/>
+        <location filename="../CreatingRecSet.qml" line="+879"/>
+        <location filename="../LanguagePickerPopup.qml" line="+158"/>
         <source>Cancel</source>
         <translation>キャンセル</translation>
     </message>
     <message>
-        <location line="-1081"/>
+        <location filename="../CreatingRecSet.qml" line="-844"/>
         <source>✨ AI Word Set Generator</source>
         <translation>✨ AI 単語セットジェネレーター</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location filename="../AiGeneratorPopup.qml" line="-118"/>
         <source>Powered by Gemini</source>
         <translation>Gemini 搭載</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location filename="../CreatingRecSet.qml" line="+1"/>
         <source>🎯 Theme</source>
         <translation>🎯 テーマ</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+1"/>
         <source>Describe the set you want — e.g. &quot;kitchen items you&apos;d find in a French household&quot; or &quot;business travel phrases for a conference&quot;…</source>
         <translation>作成したいセットを説明してください — 例:「フランスの家庭にありそうな台所用品」や「出張で会議に行くときのフレーズ」など…</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location filename="../AiGeneratorPopup.qml" line="+73"/>
         <source>%1/%2</source>
         <translation>%1/%2</translation>
     </message>
@@ -252,22 +248,22 @@
         <translation>AI は間違えることがあります。すべての年齢に適したコンテンツのみが生成されます。不適切なものがあれば 🚩 報告 から報告してください。</translation>
     </message>
     <message>
-        <location line="+54"/>
+        <location filename="../CreatingRecSet.qml" line="+24"/>
         <source>Word language</source>
         <translation>単語の言語</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+10"/>
         <source>Hint language</source>
         <translation>ヒントの言語</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+13"/>
         <source>🔢 Number of words</source>
         <translation>🔢 単語数</translation>
     </message>
     <message>
-        <location line="+74"/>
+        <location filename="../AiGeneratorPopup.qml" line="+73"/>
         <source>Asking Gemini…</source>
         <translation>Gemini に問い合わせ中…</translation>
     </message>
@@ -277,12 +273,12 @@
         <translation>リクエストをキャンセル</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+34"/>
         <source>✨ Generate</source>
         <translation>✨ 生成</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location filename="../CreatingRecSet.qml" line="+25"/>
         <source>✨ AI</source>
         <translation>✨ AI</translation>
     </message>
@@ -436,7 +432,7 @@
 <context>
     <name>CreatingRuleSet</name>
     <message>
-        <location filename="../CreatingRuleSet.qml" line="+418"/>
+        <location filename="../CreatingRuleSet.qml" line="+420"/>
         <source>soon</source>
         <translation>まもなく</translation>
     </message>
@@ -456,12 +452,12 @@
         <translation>%1分後</translation>
     </message>
     <message>
-        <location line="+43"/>
+        <location line="+80"/>
         <source>Select Image</source>
         <translation>画像を選択</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+14"/>
         <source>Select Audio</source>
         <translation>音声を選択</translation>
     </message>
@@ -491,37 +487,22 @@
         <translation>ルールセットをインポート</translation>
     </message>
     <message>
-        <location line="+365"/>
+        <location line="+36"/>
         <source>✨ AI Rule Set Generator</source>
         <translation>✨ AIルールセットジェネレーター</translation>
     </message>
     <message>
-        <location line="+5"/>
-        <source>Powered by Gemini</source>
-        <translation>Gemini搭載</translation>
-    </message>
-    <message>
-        <location line="+19"/>
-        <source>%1 of %2 generations left this month — resets %3</source>
-        <translation>今月の生成回数は残り%1/%2 — %3にリセット</translation>
-    </message>
-    <message>
-        <location line="+19"/>
+        <location line="+1"/>
         <source>🎯 Rule/topic to explain</source>
         <translation>🎯 説明するルール／トピック</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+1"/>
         <source>Describe the rule you want — e.g. &quot;present simple vs present continuous&quot; or &quot;third conditional sentences&quot;…</source>
         <translation>希望するルールを説明してください — 例:「現在形と現在進行形の違い」や「第3条件文」…</translation>
     </message>
     <message>
-        <location line="+13"/>
-        <source>%1/%2</source>
-        <translation>%1/%2</translation>
-    </message>
-    <message>
-        <location line="+89"/>
+        <location line="+65"/>
         <source>🔢 Questions per type</source>
         <translation>🔢 種類ごとの問題数</translation>
     </message>
@@ -546,34 +527,12 @@
         <translation>🫳 ドラッグ＆ドロップ</translation>
     </message>
     <message>
-        <location line="+23"/>
-        <source>Asking Gemini…</source>
-        <translation>Geminiに問い合わせ中…</translation>
-    </message>
-    <message>
-        <location line="+14"/>
-        <source>Cancel request</source>
-        <translation>リクエストをキャンセル</translation>
-    </message>
-    <message>
-        <location line="-358"/>
-        <location line="+358"/>
-        <location line="+1115"/>
+        <location line="+1198"/>
         <source>Cancel</source>
         <translation>キャンセル</translation>
     </message>
     <message>
-        <location line="-1307"/>
-        <source>AI can make mistakes. Only content suitable for all ages is generated — use 🚩 Report to flag anything inappropriate.</source>
-        <translation>AI は間違えることがあります。すべての年齢に適したコンテンツのみが生成されます。不適切なものがあれば 🚩 報告 から報告してください。</translation>
-    </message>
-    <message>
-        <location line="+227"/>
-        <source>✨ Generate</source>
-        <translation>✨ 生成</translation>
-    </message>
-    <message>
-        <location line="+56"/>
+        <location line="-1149"/>
         <source>Set title…</source>
         <translation>タイトルを入力…</translation>
     </message>
@@ -593,27 +552,87 @@
         <translation>▲▼を使ってブロックの順序を変更します。写真の//の角をドラッグしてサイズを変更します。</translation>
     </message>
     <message>
-        <location line="+66"/>
+        <location line="+7"/>
+        <source>To format text, select it and tap Bold, Italic or • List. The marks this adds (**bold**, *italic*, &quot;- &quot; at a line&apos;s start) also work typed by hand, in table cells too, and show as formatting in the preview and test.</source>
+        <translation>書式を設定するには、テキストを選択して「太字」「斜体」「• リスト」をタップします。追加される記号（**太字**、*斜体*、行頭の &quot;- &quot;）は手入力でも、表のセル内でも使え、プレビューとテストでは書式として表示されます。</translation>
+    </message>
+    <message>
+        <location line="+76"/>
+        <source>Bold</source>
+        <translation>太字</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Italic</source>
+        <translation>斜体</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>List</source>
+        <translation>リスト</translation>
+    </message>
+    <message>
+        <location line="+32"/>
         <source>Explain the rule this set practices…</source>
         <translation>このセットが練習するルールを説明してください…</translation>
     </message>
     <message>
-        <location line="+93"/>
+        <location line="+17"/>
+        <source>Heading</source>
+        <translation>見出し</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Title</source>
+        <translation>タイトル</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Subtitle</source>
+        <translation>サブタイトル</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Section</source>
+        <translation>セクション</translation>
+    </message>
+    <message>
+        <location line="+112"/>
         <source>Audio clip</source>
         <translation>音声クリップ</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+32"/>
+        <source>+ Heading</source>
+        <translation>+ 見出し</translation>
+    </message>
+    <message>
+        <location line="+5"/>
         <source>+ Text</source>
         <translation>+ テキスト</translation>
     </message>
     <message>
         <location line="+5"/>
+        <source>+ Table</source>
+        <translation>+ 表</translation>
+    </message>
+    <message>
+        <location line="+9"/>
         <source>+ Photo</source>
         <translation>+ 写真</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+6"/>
+        <source>From phone</source>
+        <translation>スマホから</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Search online</source>
+        <translation>オンラインで検索</translation>
+    </message>
+    <message>
+        <location line="+7"/>
         <source>+ Audio</source>
         <translation>+ 音声</translation>
     </message>
@@ -800,12 +819,12 @@
         <translation>タイトルは必須です</translation>
     </message>
     <message>
-        <location line="-1167"/>
+        <location line="-1213"/>
         <source>💡 Explain grammar</source>
         <translation>💡 文法を説明</translation>
     </message>
     <message>
-        <location line="-962"/>
+        <location line="-578"/>
         <source>Could not load a %1 question: %2</source>
         <translation>%1 の質問を読み込めませんでした: %2</translation>
     </message>
@@ -815,22 +834,22 @@
         <translation>要求された%2問中%1問しか生成されませんでした — より広いトピックを試すか、上の数を減らしてください。</translation>
     </message>
     <message>
-        <location line="+557"/>
+        <location line="+486"/>
         <source>Explanation Language</source>
         <translation>説明の言語</translation>
     </message>
     <message>
-        <location line="+355"/>
+        <location line="+59"/>
         <source>Explanation language</source>
         <translation>説明の言語</translation>
     </message>
     <message>
-        <location line="-355"/>
+        <location line="-59"/>
         <source>Topic Language</source>
         <translation>トピックの言語</translation>
     </message>
     <message>
-        <location line="+321"/>
+        <location line="+50"/>
         <source>Topic language</source>
         <translation>トピックの言語</translation>
     </message>
@@ -935,6 +954,64 @@
     </message>
 </context>
 <context>
+    <name>FreeImagePickerPopup</name>
+    <message>
+        <location filename="../FreeImagePickerPopup.qml" line="+108"/>
+        <source>Public Domain Photos</source>
+        <translation>パブリックドメイン写真</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Only public-domain (CC0) photos from Openverse — free to use for anything, no credit needed. English search words find the most.</source>
+        <translation>Openverse のパブリックドメイン（CC0）写真のみ — どんな用途にも自由に使え、クレジット表記は不要です。英語で検索すると最も多く見つかります。</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>e.g. staircase, open door</source>
+        <translation>例: staircase, open door</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Search</source>
+        <translation>検索</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Searching…</source>
+        <translation>検索中…</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Openverse isn&apos;t answering — check your internet connection, or try again later.</source>
+        <translation>Openverse が応答しません — インターネット接続を確認するか、しばらくしてからもう一度お試しください。</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Couldn&apos;t download that photo — try another one.</source>
+        <translation>この写真をダウンロードできませんでした — 別の写真をお試しください。</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Downloading…</source>
+        <translation>ダウンロード中…</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>No free photos found. Try another word.</source>
+        <translation>フリー写真が見つかりません。別の単語でお試しください。</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Tap a photo to add it.</source>
+        <translation>写真をタップして追加します。</translation>
+    </message>
+    <message>
+        <location line="+71"/>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+</context>
+<context>
     <name>LanguageHelper</name>
     <message>
         <location filename="../src/languageHelper.cpp" line="+34"/>
@@ -953,7 +1030,7 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../Main.qml" line="+306"/>
+        <location filename="../Main.qml" line="+312"/>
         <source>Passepartout</source>
         <translation>Passepartout</translation>
     </message>
@@ -971,10 +1048,6 @@
         <location line="+0"/>
         <source>Sign in with Google</source>
         <translation>Google でサインイン</translation>
-    </message>
-    <message>
-        <source>A library or set with this name already exists here.</source>
-        <translation type="vanished">この名前のライブラリまたはセットはすでに存在します。</translation>
     </message>
     <message>
         <location line="+317"/>
@@ -1052,15 +1125,11 @@
         <source>Find another set</source>
         <translation>別のセットを探す</translation>
     </message>
-    <message>
-        <source>Practice Again</source>
-        <translation type="vanished">もう一度練習</translation>
-    </message>
 </context>
 <context>
     <name>RuleSetPreview</name>
     <message>
-        <location filename="../RuleSetPreview.qml" line="+65"/>
+        <location filename="../RuleSetPreview.qml" line="+55"/>
         <source>Reset Test Progress?</source>
         <translation>テストの進行状況をリセットしますか？</translation>
     </message>
@@ -1068,22 +1137,6 @@
         <location line="+5"/>
         <source>This clears your progress on this rule set and starts a fresh session.</source>
         <translation>これにより、このルールセットの進行状況が消去され、新しいセッションが開始されます。</translation>
-    </message>
-    <message>
-        <source>%1 questions</source>
-        <translation type="vanished">%1問</translation>
-    </message>
-    <message>
-        <source>Completed: %1 / %2</source>
-        <translation type="vanished">完了: %1 / %2</translation>
-    </message>
-    <message>
-        <source>In progress: %1 / %2</source>
-        <translation type="vanished">進行中: %1 / %2</translation>
-    </message>
-    <message>
-        <source>← Reset</source>
-        <translation type="vanished">← リセット</translation>
     </message>
     <message>
         <location line="+185"/>
@@ -1106,12 +1159,7 @@
         <translation>このセットには説明が追加されていません。</translation>
     </message>
     <message>
-        <location line="+65"/>
-        <source>Audio clip</source>
-        <translation>音声クリップ</translation>
-    </message>
-    <message>
-        <location line="+28"/>
+        <location line="+33"/>
         <source>✍️ Spelling strictness</source>
         <translation>✍️ スペルの厳しさ</translation>
     </message>
@@ -1136,7 +1184,7 @@
         <translation>テスト開始</translation>
     </message>
     <message>
-        <location line="-316"/>
+        <location line="-256"/>
         <source>Test is completed</source>
         <translation>テストは完了しました</translation>
     </message>
@@ -1154,22 +1202,22 @@
 <context>
     <name>RuleTest</name>
     <message>
-        <location filename="../RuleTest.qml" line="+292"/>
+        <location filename="../RuleTest.qml" line="+297"/>
         <source>Rule</source>
         <translation>ルール</translation>
     </message>
     <message>
-        <location line="+54"/>
+        <location line="+44"/>
         <source>💡 Rule Explanation</source>
         <translation>💡 ルールの説明</translation>
     </message>
     <message>
-        <location line="+86"/>
+        <location filename="../TheoryBlocksView.qml" line="+121"/>
         <source>Audio clip</source>
         <translation>音声クリップ</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location filename="../RuleTest.qml" line="+35"/>
         <source>Cancel</source>
         <translation>キャンセル</translation>
     </message>
@@ -1179,7 +1227,7 @@
         <translation>💡 ルールを見る</translation>
     </message>
     <message>
-        <location line="+171"/>
+        <location filename="../ComboQuestionView.qml" line="+97"/>
         <source>Spin the wheel to choose each blank&apos;s word.</source>
         <translation>ホイールを回して各空所の単語を選んでください。</translation>
     </message>
@@ -1189,19 +1237,19 @@
         <translation>空所 %1</translation>
     </message>
     <message>
-        <location line="-676"/>
-        <location line="+693"/>
+        <location line="+17"/>
         <location line="+75"/>
+        <location filename="../RuleTest.qml" line="-376"/>
         <source>null</source>
         <translation>null</translation>
     </message>
     <message>
-        <location line="+216"/>
+        <location filename="../DragDropQuestionView.qml" line="+195"/>
         <source>Drag a tile onto a blank, or tap a tile then tap a blank to place it.</source>
         <translation>空所にタイルをドラッグするか、タイルをタップしてから空所をタップして配置します。</translation>
     </message>
     <message>
-        <location line="+114"/>
+        <location filename="../RuleTest.qml" line="+485"/>
         <source>Select the correct answer.</source>
         <translation>正しい答えを選択してください。</translation>
     </message>
@@ -1237,7 +1285,7 @@
         <translation>次へ →</translation>
     </message>
     <message>
-        <location line="-831"/>
+        <location line="-288"/>
         <source>Question number %1</source>
         <translation>質問番号 %1</translation>
     </message>
@@ -1286,7 +1334,7 @@
         <translation>新しいライブラリ</translation>
     </message>
     <message>
-        <location line="+31"/>
+        <location line="+23"/>
         <source>Library name:</source>
         <translation>ライブラリ名:</translation>
     </message>
@@ -1294,10 +1342,6 @@
         <location line="+4"/>
         <source>e.g. Travel, Work, School…</source>
         <translation>例: 旅行、仕事、学校…</translation>
-    </message>
-    <message>
-        <source>A library or set with this name already exists here.</source>
-        <translation type="vanished">この名前のライブラリまたはセットはすでに存在します。</translation>
     </message>
     <message>
         <location line="+12"/>
@@ -1322,23 +1366,23 @@
     </message>
     <message>
         <location line="+22"/>
-        <location line="+321"/>
+        <location line="+320"/>
         <source>Rename</source>
         <translation>名前を変更</translation>
     </message>
     <message>
-        <location line="-273"/>
+        <location line="-272"/>
         <source>Your word sets</source>
         <translation>あなたの単語セット</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location line="+495"/>
+        <location line="+493"/>
         <source>Library</source>
         <translation>ライブラリ</translation>
     </message>
     <message>
-        <location line="-406"/>
+        <location line="-405"/>
         <source>Move out of</source>
         <translation>外に移動</translation>
     </message>
@@ -1363,7 +1407,7 @@
         <translation>ライブラリを削除</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+12"/>
         <location line="+41"/>
         <source>Edit</source>
         <translation>編集</translation>
@@ -1409,13 +1453,12 @@ Tap + Create to add a word set or library.</source>
         <translation>+ 作成</translation>
     </message>
     <message>
-        <location line="+60"/>
+        <location line="+19"/>
         <source>Interface Language</source>
         <translation>インターフェース言語</translation>
     </message>
     <message>
-        <location line="-710"/>
-        <location line="+796"/>
+        <location line="-667"/>
         <source>Cancel</source>
         <translation>キャンセル</translation>
     </message>
@@ -1621,6 +1664,19 @@ Tap + Create to add a word set or library.</source>
         <location line="-267"/>
         <source>Question number %1</source>
         <translation>質問番号 %1</translation>
+    </message>
+</context>
+<context>
+    <name>TheoryTableEditor</name>
+    <message>
+        <location filename="../TheoryTableEditor.qml" line="+92"/>
+        <source>Rows</source>
+        <translation>行</translation>
+    </message>
+    <message>
+        <location line="+21"/>
+        <source>Columns</source>
+        <translation>列</translation>
     </message>
 </context>
 </TS>

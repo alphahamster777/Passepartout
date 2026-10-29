@@ -15,10 +15,6 @@
         <translation>&lt;b&gt;Passepartout&lt;/b&gt;&lt;font color=&apos;#1e88e5&apos;&gt; v%1&lt;/font&gt;</translation>
     </message>
     <message>
-        <source>Vocabulary trainer for memorizing word sets.</source>
-        <translation type="vanished">Ordförrådstränare för att memorera ordset.</translation>
-    </message>
-    <message>
         <location line="+12"/>
         <source>Trainer for vocabulary and grammar.</source>
         <translation>Tränare för ordförråd och grammatik.</translation>
@@ -200,7 +196,7 @@
         <translation>Importera ordset</translation>
     </message>
     <message>
-        <location line="+69"/>
+        <location line="+8"/>
         <source>Word Language</source>
         <translation>Ordspråk</translation>
     </message>
@@ -210,34 +206,34 @@
         <translation>Ledtrådsspråk</translation>
     </message>
     <message>
-        <location line="+124"/>
-        <location line="+339"/>
-        <location line="+835"/>
+        <location filename="../AiGeneratorPopup.qml" line="+236"/>
+        <location filename="../CreatingRecSet.qml" line="+879"/>
+        <location filename="../LanguagePickerPopup.qml" line="+158"/>
         <source>Cancel</source>
         <translation>Avbryt</translation>
     </message>
     <message>
-        <location line="-1081"/>
+        <location filename="../CreatingRecSet.qml" line="-844"/>
         <source>✨ AI Word Set Generator</source>
         <translation>✨ AI-ordsetgenerator</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location filename="../AiGeneratorPopup.qml" line="-118"/>
         <source>Powered by Gemini</source>
         <translation>Drivs av Gemini</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location filename="../CreatingRecSet.qml" line="+1"/>
         <source>🎯 Theme</source>
         <translation>🎯 Tema</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+1"/>
         <source>Describe the set you want — e.g. &quot;kitchen items you&apos;d find in a French household&quot; or &quot;business travel phrases for a conference&quot;…</source>
         <translation>Beskriv setet du vill ha — t.ex. &quot;köksredskap du skulle hitta i ett franskt hushåll&quot; eller &quot;affärsresefraser för en konferens&quot;…</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location filename="../AiGeneratorPopup.qml" line="+73"/>
         <source>%1/%2</source>
         <translation>%1/%2</translation>
     </message>
@@ -252,22 +248,22 @@
         <translation>AI kan göra fel. Bara innehåll som passar alla åldrar genereras — använd 🚩 Rapportera för att flagga något olämpligt.</translation>
     </message>
     <message>
-        <location line="+54"/>
+        <location filename="../CreatingRecSet.qml" line="+24"/>
         <source>Word language</source>
         <translation>Ordspråk</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+10"/>
         <source>Hint language</source>
         <translation>Ledtrådsspråk</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+13"/>
         <source>🔢 Number of words</source>
         <translation>🔢 Antal ord</translation>
     </message>
     <message>
-        <location line="+74"/>
+        <location filename="../AiGeneratorPopup.qml" line="+73"/>
         <source>Asking Gemini…</source>
         <translation>Frågar Gemini…</translation>
     </message>
@@ -277,12 +273,12 @@
         <translation>Avbryt begäran</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+34"/>
         <source>✨ Generate</source>
         <translation>✨ Generera</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location filename="../CreatingRecSet.qml" line="+25"/>
         <source>✨ AI</source>
         <translation>✨ AI</translation>
     </message>
@@ -436,7 +432,7 @@
 <context>
     <name>CreatingRuleSet</name>
     <message>
-        <location filename="../CreatingRuleSet.qml" line="+418"/>
+        <location filename="../CreatingRuleSet.qml" line="+420"/>
         <source>soon</source>
         <translation>snart</translation>
     </message>
@@ -456,12 +452,12 @@
         <translation>om %1m</translation>
     </message>
     <message>
-        <location line="+43"/>
+        <location line="+80"/>
         <source>Select Image</source>
         <translation>Välj bild</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+14"/>
         <source>Select Audio</source>
         <translation>Välj ljud</translation>
     </message>
@@ -491,37 +487,22 @@
         <translation>Importera regelset</translation>
     </message>
     <message>
-        <location line="+365"/>
+        <location line="+36"/>
         <source>✨ AI Rule Set Generator</source>
         <translation>✨ AI-regelsetgenerator</translation>
     </message>
     <message>
-        <location line="+5"/>
-        <source>Powered by Gemini</source>
-        <translation>Drivs av Gemini</translation>
-    </message>
-    <message>
-        <location line="+19"/>
-        <source>%1 of %2 generations left this month — resets %3</source>
-        <translation>%1 av %2 genereringar kvar denna månad — återställs %3</translation>
-    </message>
-    <message>
-        <location line="+19"/>
+        <location line="+1"/>
         <source>🎯 Rule/topic to explain</source>
         <translation>🎯 Regel/ämne att förklara</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+1"/>
         <source>Describe the rule you want — e.g. &quot;present simple vs present continuous&quot; or &quot;third conditional sentences&quot;…</source>
         <translation>Beskriv regeln du vill ha — t.ex. &quot;presens enkel vs. presens pågående&quot; eller &quot;tredje villkorssatsen&quot;…</translation>
     </message>
     <message>
-        <location line="+13"/>
-        <source>%1/%2</source>
-        <translation>%1/%2</translation>
-    </message>
-    <message>
-        <location line="+89"/>
+        <location line="+65"/>
         <source>🔢 Questions per type</source>
         <translation>🔢 Frågor per typ</translation>
     </message>
@@ -546,34 +527,12 @@
         <translation>🫳 Dra och släpp</translation>
     </message>
     <message>
-        <location line="+23"/>
-        <source>Asking Gemini…</source>
-        <translation>Frågar Gemini…</translation>
-    </message>
-    <message>
-        <location line="+14"/>
-        <source>Cancel request</source>
-        <translation>Avbryt begäran</translation>
-    </message>
-    <message>
-        <location line="-358"/>
-        <location line="+358"/>
-        <location line="+1115"/>
+        <location line="+1198"/>
         <source>Cancel</source>
         <translation>Avbryt</translation>
     </message>
     <message>
-        <location line="-1307"/>
-        <source>AI can make mistakes. Only content suitable for all ages is generated — use 🚩 Report to flag anything inappropriate.</source>
-        <translation>AI kan göra fel. Bara innehåll som passar alla åldrar genereras — använd 🚩 Rapportera för att flagga något olämpligt.</translation>
-    </message>
-    <message>
-        <location line="+227"/>
-        <source>✨ Generate</source>
-        <translation>✨ Generera</translation>
-    </message>
-    <message>
-        <location line="+56"/>
+        <location line="-1149"/>
         <source>Set title…</source>
         <translation>Ange titel…</translation>
     </message>
@@ -593,27 +552,87 @@
         <translation>Använd ▲▼ för att ändra ordning på ett block. Dra fotots //-hörn för att ändra storlek.</translation>
     </message>
     <message>
-        <location line="+66"/>
+        <location line="+7"/>
+        <source>To format text, select it and tap Bold, Italic or • List. The marks this adds (**bold**, *italic*, &quot;- &quot; at a line&apos;s start) also work typed by hand, in table cells too, and show as formatting in the preview and test.</source>
+        <translation>Markera text och tryck på Fet, Kursiv eller • Lista för att formatera. Tecknen som läggs till (**fet**, *kursiv*, &quot;- &quot; i början av en rad) fungerar också när du skriver dem själv, även i tabellceller, och visas som formatering i förhandsvisningen och testet.</translation>
+    </message>
+    <message>
+        <location line="+76"/>
+        <source>Bold</source>
+        <translation>Fet</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Italic</source>
+        <translation>Kursiv</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>List</source>
+        <translation>Lista</translation>
+    </message>
+    <message>
+        <location line="+32"/>
         <source>Explain the rule this set practices…</source>
         <translation>Förklara regeln som detta set övar på…</translation>
     </message>
     <message>
-        <location line="+93"/>
+        <location line="+17"/>
+        <source>Heading</source>
+        <translation>Rubrik</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Title</source>
+        <translation>Titel</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Subtitle</source>
+        <translation>Underrubrik</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Section</source>
+        <translation>Avsnitt</translation>
+    </message>
+    <message>
+        <location line="+112"/>
         <source>Audio clip</source>
         <translation>Ljudklipp</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+32"/>
+        <source>+ Heading</source>
+        <translation>+ Rubrik</translation>
+    </message>
+    <message>
+        <location line="+5"/>
         <source>+ Text</source>
         <translation>+ Text</translation>
     </message>
     <message>
         <location line="+5"/>
+        <source>+ Table</source>
+        <translation>+ Tabell</translation>
+    </message>
+    <message>
+        <location line="+9"/>
         <source>+ Photo</source>
         <translation>+ Foto</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+6"/>
+        <source>From phone</source>
+        <translation>Från telefonen</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Search online</source>
+        <translation>Sök på nätet</translation>
+    </message>
+    <message>
+        <location line="+7"/>
         <source>+ Audio</source>
         <translation>+ Ljud</translation>
     </message>
@@ -800,12 +819,12 @@
         <translation>Titel krävs</translation>
     </message>
     <message>
-        <location line="-1167"/>
+        <location line="-1213"/>
         <source>💡 Explain grammar</source>
         <translation>💡 Förklara grammatik</translation>
     </message>
     <message>
-        <location line="-962"/>
+        <location line="-578"/>
         <source>Could not load a %1 question: %2</source>
         <translation>Kunde inte läsa in fråga %1: %2</translation>
     </message>
@@ -815,22 +834,22 @@
         <translation>Endast %1 av %2 begärda frågor genererades — prova ett bredare ämne, eller minska siffrorna ovan.</translation>
     </message>
     <message>
-        <location line="+557"/>
+        <location line="+486"/>
         <source>Explanation Language</source>
         <translation>Förklaringsspråk</translation>
     </message>
     <message>
-        <location line="+355"/>
+        <location line="+59"/>
         <source>Explanation language</source>
         <translation>Förklaringsspråk</translation>
     </message>
     <message>
-        <location line="-355"/>
+        <location line="-59"/>
         <source>Topic Language</source>
         <translation>Ämnesspråk</translation>
     </message>
     <message>
-        <location line="+321"/>
+        <location line="+50"/>
         <source>Topic language</source>
         <translation>Ämnesspråk</translation>
     </message>
@@ -935,6 +954,64 @@
     </message>
 </context>
 <context>
+    <name>FreeImagePickerPopup</name>
+    <message>
+        <location filename="../FreeImagePickerPopup.qml" line="+108"/>
+        <source>Public Domain Photos</source>
+        <translation>Foton i allmän egendom</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Only public-domain (CC0) photos from Openverse — free to use for anything, no credit needed. English search words find the most.</source>
+        <translation>Endast foton i allmän egendom (CC0) från Openverse — fria att använda till allt, ingen källhänvisning behövs. Engelska sökord ger flest träffar.</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>e.g. staircase, open door</source>
+        <translation>t.ex. staircase, open door</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Search</source>
+        <translation>Sök</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Searching…</source>
+        <translation>Söker…</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Openverse isn&apos;t answering — check your internet connection, or try again later.</source>
+        <translation>Openverse svarar inte — kontrollera internetanslutningen eller försök igen senare.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Couldn&apos;t download that photo — try another one.</source>
+        <translation>Kunde inte ladda ner fotot — prova ett annat.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Downloading…</source>
+        <translation>Laddar ner…</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>No free photos found. Try another word.</source>
+        <translation>Inga fria foton hittades. Prova ett annat ord.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Tap a photo to add it.</source>
+        <translation>Tryck på ett foto för att lägga till det.</translation>
+    </message>
+    <message>
+        <location line="+71"/>
+        <source>Cancel</source>
+        <translation>Avbryt</translation>
+    </message>
+</context>
+<context>
     <name>LanguageHelper</name>
     <message>
         <location filename="../src/languageHelper.cpp" line="+34"/>
@@ -953,7 +1030,7 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../Main.qml" line="+306"/>
+        <location filename="../Main.qml" line="+312"/>
         <source>Passepartout</source>
         <translation>Passepartout</translation>
     </message>
@@ -971,10 +1048,6 @@
         <location line="+0"/>
         <source>Sign in with Google</source>
         <translation>Logga in med Google</translation>
-    </message>
-    <message>
-        <source>A library or set with this name already exists here.</source>
-        <translation type="vanished">Ett bibliotek eller set med detta namn finns redan här.</translation>
     </message>
     <message>
         <location line="+317"/>
@@ -1052,15 +1125,11 @@
         <source>Find another set</source>
         <translation>Hitta ett annat set</translation>
     </message>
-    <message>
-        <source>Practice Again</source>
-        <translation type="vanished">Öva igen</translation>
-    </message>
 </context>
 <context>
     <name>RuleSetPreview</name>
     <message>
-        <location filename="../RuleSetPreview.qml" line="+65"/>
+        <location filename="../RuleSetPreview.qml" line="+55"/>
         <source>Reset Test Progress?</source>
         <translation>Återställa testförlopp?</translation>
     </message>
@@ -1068,22 +1137,6 @@
         <location line="+5"/>
         <source>This clears your progress on this rule set and starts a fresh session.</source>
         <translation>Detta rensar din progression i detta regelset och startar en ny session.</translation>
-    </message>
-    <message>
-        <source>%1 questions</source>
-        <translation type="vanished">%1 frågor</translation>
-    </message>
-    <message>
-        <source>Completed: %1 / %2</source>
-        <translation type="vanished">Klart: %1 / %2</translation>
-    </message>
-    <message>
-        <source>In progress: %1 / %2</source>
-        <translation type="vanished">Pågår: %1 / %2</translation>
-    </message>
-    <message>
-        <source>← Reset</source>
-        <translation type="vanished">← Återställ</translation>
     </message>
     <message>
         <location line="+185"/>
@@ -1106,12 +1159,7 @@
         <translation>Ingen förklaring har lagts till för detta set.</translation>
     </message>
     <message>
-        <location line="+65"/>
-        <source>Audio clip</source>
-        <translation>Ljudklipp</translation>
-    </message>
-    <message>
-        <location line="+28"/>
+        <location line="+33"/>
         <source>✍️ Spelling strictness</source>
         <translation>✍️ Stavningsstränghet</translation>
     </message>
@@ -1136,7 +1184,7 @@
         <translation>Starta test</translation>
     </message>
     <message>
-        <location line="-316"/>
+        <location line="-256"/>
         <source>Test is completed</source>
         <translation>Testet är slutfört</translation>
     </message>
@@ -1154,22 +1202,22 @@
 <context>
     <name>RuleTest</name>
     <message>
-        <location filename="../RuleTest.qml" line="+292"/>
+        <location filename="../RuleTest.qml" line="+297"/>
         <source>Rule</source>
         <translation>Regel</translation>
     </message>
     <message>
-        <location line="+54"/>
+        <location line="+44"/>
         <source>💡 Rule Explanation</source>
         <translation>💡 Regelförklaring</translation>
     </message>
     <message>
-        <location line="+86"/>
+        <location filename="../TheoryBlocksView.qml" line="+121"/>
         <source>Audio clip</source>
         <translation>Ljudklipp</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location filename="../RuleTest.qml" line="+35"/>
         <source>Cancel</source>
         <translation>Avbryt</translation>
     </message>
@@ -1179,7 +1227,7 @@
         <translation>💡 Visa regel</translation>
     </message>
     <message>
-        <location line="+171"/>
+        <location filename="../ComboQuestionView.qml" line="+97"/>
         <source>Spin the wheel to choose each blank&apos;s word.</source>
         <translation>Snurra hjulet för att välja ordet för varje lucka.</translation>
     </message>
@@ -1189,19 +1237,19 @@
         <translation>Lucka %1</translation>
     </message>
     <message>
-        <location line="-676"/>
-        <location line="+693"/>
+        <location line="+17"/>
         <location line="+75"/>
+        <location filename="../RuleTest.qml" line="-376"/>
         <source>null</source>
         <translation>null</translation>
     </message>
     <message>
-        <location line="+216"/>
+        <location filename="../DragDropQuestionView.qml" line="+195"/>
         <source>Drag a tile onto a blank, or tap a tile then tap a blank to place it.</source>
         <translation>Dra en bricka till en lucka, eller tryck på en bricka och sedan en lucka för att placera den.</translation>
     </message>
     <message>
-        <location line="+114"/>
+        <location filename="../RuleTest.qml" line="+485"/>
         <source>Select the correct answer.</source>
         <translation>Välj det korrekta svaret.</translation>
     </message>
@@ -1237,7 +1285,7 @@
         <translation>Nästa →</translation>
     </message>
     <message>
-        <location line="-831"/>
+        <location line="-288"/>
         <source>Question number %1</source>
         <translation>Fråga nummer %1</translation>
     </message>
@@ -1286,7 +1334,7 @@
         <translation>Nytt bibliotek</translation>
     </message>
     <message>
-        <location line="+31"/>
+        <location line="+23"/>
         <source>Library name:</source>
         <translation>Biblioteksnamn:</translation>
     </message>
@@ -1294,10 +1342,6 @@
         <location line="+4"/>
         <source>e.g. Travel, Work, School…</source>
         <translation>t.ex. Resor, Arbete, Skola…</translation>
-    </message>
-    <message>
-        <source>A library or set with this name already exists here.</source>
-        <translation type="vanished">Ett bibliotek eller set med detta namn finns redan här.</translation>
     </message>
     <message>
         <location line="+12"/>
@@ -1322,23 +1366,23 @@
     </message>
     <message>
         <location line="+22"/>
-        <location line="+321"/>
+        <location line="+320"/>
         <source>Rename</source>
         <translation>Byt namn</translation>
     </message>
     <message>
-        <location line="-273"/>
+        <location line="-272"/>
         <source>Your word sets</source>
         <translation>Dina ordset</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location line="+495"/>
+        <location line="+493"/>
         <source>Library</source>
         <translation>Bibliotek</translation>
     </message>
     <message>
-        <location line="-406"/>
+        <location line="-405"/>
         <source>Move out of</source>
         <translation>Flytta ut ur</translation>
     </message>
@@ -1363,7 +1407,7 @@
         <translation>Ta bort bibliotek</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+12"/>
         <location line="+41"/>
         <source>Edit</source>
         <translation>Redigera</translation>
@@ -1409,13 +1453,12 @@ Tryck på + Skapa för att lägga till ett ordset eller bibliotek.</translation>
         <translation>+ Skapa</translation>
     </message>
     <message>
-        <location line="+60"/>
+        <location line="+19"/>
         <source>Interface Language</source>
         <translation>Gränssnittsspråk</translation>
     </message>
     <message>
-        <location line="-710"/>
-        <location line="+796"/>
+        <location line="-667"/>
         <source>Cancel</source>
         <translation>Avbryt</translation>
     </message>
@@ -1621,6 +1664,19 @@ Tryck på + Skapa för att lägga till ett ordset eller bibliotek.</translation>
         <location line="-267"/>
         <source>Question number %1</source>
         <translation>Fråga nummer %1</translation>
+    </message>
+</context>
+<context>
+    <name>TheoryTableEditor</name>
+    <message>
+        <location filename="../TheoryTableEditor.qml" line="+92"/>
+        <source>Rows</source>
+        <translation>Rader</translation>
+    </message>
+    <message>
+        <location line="+21"/>
+        <source>Columns</source>
+        <translation>Kolumner</translation>
     </message>
 </context>
 </TS>
