@@ -1,0 +1,13 @@
+rules_version = '2';
+
+// Cloud backups (backups/{uid}/...) are read and written only by the
+// set_backup Cloud Function (functions/backup.py) through the Admin SDK,
+// which bypasses these rules — it's also where the per-user size limit is
+// enforced, which rules alone couldn't do. No client access at all.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

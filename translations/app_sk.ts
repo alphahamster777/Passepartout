@@ -159,6 +159,156 @@
     </message>
 </context>
 <context>
+    <name>CloudBackup</name>
+    <message>
+        <location filename="../src/cloudBackup.cpp" line="+235"/>
+        <location line="+45"/>
+        <source>Your sets don&apos;t fit in the cloud backup: they need %1 MB, and the limit is %2 MB. Delete some photos, recordings or sets to keep backing up.</source>
+        <translation>Vaše sady sa nezmestia do zálohy v cloude: potrebujú %1 MB a limit je %2 MB. Odstráňte niektoré fotky, nahrávky alebo sady, aby zálohovanie mohlo pokračovať.</translation>
+    </message>
+    <message>
+        <location line="-42"/>
+        <source>Your cloud backup is full (limit %1 MB). Delete some photos, recordings or sets to keep backing up.</source>
+        <translation>Vaša záloha v cloude je plná (limit %1 MB). Odstráňte niektoré fotky, nahrávky alebo sady, aby zálohovanie mohlo pokračovať.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>A photo or recording is too large to back up (max 25 MB).</source>
+        <translation>Fotka alebo nahrávka je na zálohovanie príliš veľká (max. 25 MB).</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>There&apos;s no backup for this account yet.</source>
+        <translation>Pre tento účet zatiaľ neexistuje žiadna záloha.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Your session expired — please sign in again.</source>
+        <translation>Vaša relácia vypršala — prihláste sa znova.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Couldn&apos;t reach the server. Check your internet connection and try again.</source>
+        <translation>Nepodarilo sa spojiť so serverom. Skontrolujte pripojenie na internet a skúste to znova.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+295"/>
+        <source>Something went wrong. Please try again.</source>
+        <translation>Niečo sa pokazilo. Skúste to znova.</translation>
+    </message>
+    <message>
+        <location line="-1"/>
+        <source>This backup was made by a newer version of Passepartout. Update the app to restore it.</source>
+        <translation>Táto záloha bola vytvorená novšou verziou aplikácie Passepartout. Aktualizujte aplikáciu, aby ste ju mohli obnoviť.</translation>
+    </message>
+    <message>
+        <location line="+44"/>
+        <location line="+29"/>
+        <source>Couldn&apos;t save the restored files. Check that your device has free space.</source>
+        <translation>Obnovené súbory sa nepodarilo uložiť. Skontrolujte, či je v zariadení voľné miesto.</translation>
+    </message>
+    <message>
+        <location line="-5"/>
+        <source> (backup)</source>
+        <extracomment>Added to the name of a set restored from the cloud backup when this device already has a different set with the same name, e.g. &quot;Kitchen (backup)&quot;. Keep the leading space if your language uses one.</extracomment>
+        <translation> (záloha)</translation>
+    </message>
+</context>
+<context>
+    <name>CloudBackupPopup</name>
+    <message>
+        <location filename="../CloudBackupPopup.qml" line="+12"/>
+        <source>Cloud backup</source>
+        <translation>Záloha v cloude</translation>
+    </message>
+    <message>
+        <location line="+46"/>
+        <source>Your sets, photos and recordings are saved to the cloud under your Google account. After reinstalling the app or on a new phone, they&apos;re added back automatically when you sign in.</source>
+        <translation>Vaše sady, fotky a nahrávky sa ukladajú do cloudu pod vaším účtom Google. Po preinštalovaní aplikácie alebo na novom telefóne sa po prihlásení automaticky pridajú späť.</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Automatic backup</source>
+        <translation>Automatické zálohovanie</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Restoring your sets… %1 of %2 files</source>
+        <translation>Obnovujú sa sady… %1 z %2 súborov</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Restoring your sets…</source>
+        <translation>Obnovujú sa sady…</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Backing up…</source>
+        <translation>Zálohuje sa…</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Checking…</source>
+        <translation>Kontroluje sa…</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Automatic backup is off.</source>
+        <translation>Automatické zálohovanie je vypnuté.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Last backup: %1</source>
+        <translation>Posledná záloha: %1</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Backed up.</source>
+        <translation>Zálohované.</translation>
+    </message>
+    <message>
+        <location line="+36"/>
+        <source>%1 MB of %2 MB used</source>
+        <translation>Využité %1 MB z %2 MB</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Retry</source>
+        <translation>Skúsiť znova</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Delete cloud backup</source>
+        <translation>Odstrániť zálohu v cloude</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Close</source>
+        <translation>Zavrieť</translation>
+    </message>
+    <message>
+        <location line="+36"/>
+        <source>Cancel</source>
+        <translation>Zrušiť</translation>
+    </message>
+    <message>
+        <location line="+32"/>
+        <source>Delete cloud backup?</source>
+        <translation>Odstrániť zálohu v cloude?</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Your backup will be deleted from the cloud. The sets on this device stay as they are. Automatic backup is turned off.</source>
+        <translation>Vaša záloha bude odstránená z cloudu. Sady v tomto zariadení zostanú tak, ako sú. Automatické zálohovanie sa vypne.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Delete</source>
+        <translation>Odstrániť</translation>
+    </message>
+</context>
+<context>
     <name>CreatingRecSet</name>
     <message>
         <location filename="../CreatingRecSet.qml" line="+58"/>
@@ -879,30 +1029,30 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+89"/>
+        <location line="+100"/>
         <location line="+128"/>
         <source>Enter a theme first.</source>
         <translation>Najprv zadajte tému.</translation>
     </message>
     <message>
-        <location line="-215"/>
+        <location line="-226"/>
         <source>The theme is too long (max %1 characters).</source>
         <translation>Téma je príliš dlhá (max. %1 znakov).</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+217"/>
+        <location line="+228"/>
         <source>Set at least one question type above zero.</source>
         <translation>Nastavte aspoň jeden typ otázok na hodnotu väčšiu ako nula.</translation>
     </message>
     <message>
-        <location line="-215"/>
-        <location line="+47"/>
+        <location line="-226"/>
+        <location line="+58"/>
         <source>Your session expired — please sign in again.</source>
         <translation>Vaša relácia vypršala — prihláste sa znova.</translation>
     </message>
     <message>
-        <location line="-43"/>
+        <location line="-54"/>
         <source>The AI took too long to answer. Please try again.</source>
         <translation>Odpoveď AI trvala príliš dlho. Skúste to znova.</translation>
     </message>
@@ -913,7 +1063,7 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+44"/>
+        <location line="+55"/>
         <location line="+94"/>
         <location line="+148"/>
         <source>Something went wrong. Please try again.</source>
@@ -1017,6 +1167,36 @@
     </message>
 </context>
 <context>
+    <name>GoogleSignInHelper</name>
+    <message>
+        <location filename="../src/googleSignInHelper.cpp" line="+144"/>
+        <source>Sign-in response failed a security check — please try again.</source>
+        <translation>Odpoveď pri prihlásení neprešla bezpečnostnou kontrolou — skúste to znova.</translation>
+    </message>
+    <message>
+        <location line="+31"/>
+        <location line="+1"/>
+        <source>Google sign-in failed: %1</source>
+        <translation>Prihlásenie cez Google zlyhalo: %1</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Google sign-in response had no ID token.</source>
+        <translation>Odpoveď Googlu pri prihlásení neobsahovala ID token.</translation>
+    </message>
+    <message>
+        <location line="+35"/>
+        <location line="+1"/>
+        <source>Couldn&apos;t complete sign-in: %1</source>
+        <translation>Prihlásenie sa nepodarilo dokončiť: %1</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Sign-in response was incomplete.</source>
+        <translation>Odpoveď pri prihlásení bola neúplná.</translation>
+    </message>
+</context>
+<context>
     <name>LanguageHelper</name>
     <message>
         <location filename="../src/languageHelper.cpp" line="+34"/>
@@ -1035,7 +1215,7 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../Main.qml" line="+312"/>
+        <location filename="../Main.qml" line="+316"/>
         <source>Passepartout</source>
         <translation>Passepartout</translation>
     </message>
@@ -1065,6 +1245,30 @@
         <location line="+7"/>
         <source>A rule set with this name already exists here.</source>
         <translation>Sada pravidiel s týmto názvom už tu existuje.</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+261"/>
+        <source>Added %n set(s) from your cloud backup.</source>
+        <translation>
+            <numerusform>Zo zálohy v cloude bola pridaná %n sada.</numerusform>
+            <numerusform>Zo zálohy v cloude boli pridané %n sady.</numerusform>
+            <numerusform>Zo zálohy v cloude bolo pridaných %n sád.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Cloud backup stopped: your sets need %1 MB, the limit is %2 MB.</source>
+        <translation>Zálohovanie do cloudu zastavené: vaše sady potrebujú %1 MB, limit je %2 MB.</translation>
+    </message>
+    <message>
+        <location line="+29"/>
+        <source>Restoring your sets from the cloud backup… %1 of %2 files</source>
+        <translation>Obnovujú sa sady zo zálohy v cloude… %1 z %2 súborov</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Restoring your sets from the cloud backup…</source>
+        <translation>Obnovujú sa sady zo zálohy v cloude…</translation>
     </message>
 </context>
 <context>
@@ -1298,7 +1502,7 @@
 <context>
     <name>SetDirMenu</name>
     <message>
-        <location filename="../SetDirMenu.qml" line="+115"/>
+        <location filename="../SetDirMenu.qml" line="+116"/>
         <location line="+67"/>
         <source>Overwrite word set?</source>
         <translation>Prepísať sadu slov?</translation>
@@ -1371,18 +1575,18 @@
     </message>
     <message>
         <location line="+22"/>
-        <location line="+320"/>
+        <location line="+336"/>
         <source>Rename</source>
         <translation>Premenovať</translation>
     </message>
     <message>
-        <location line="-272"/>
+        <location line="-288"/>
         <source>Your word sets</source>
         <translation>Vaše sady slov</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location line="+493"/>
+        <location line="+509"/>
         <source>Library</source>
         <translation>Knižnica</translation>
     </message>
@@ -1458,12 +1662,12 @@ Klepnite na + Vytvoriť pre pridanie sady slov alebo knižnice.</translation>
         <translation>+ Vytvoriť</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+23"/>
         <source>Interface Language</source>
         <translation>Jazyk rozhrania</translation>
     </message>
     <message>
-        <location line="-667"/>
+        <location line="-687"/>
         <source>Cancel</source>
         <translation>Zrušiť</translation>
     </message>
@@ -1615,6 +1819,19 @@ Klepnite na + Vytvoriť pre pridanie sady slov alebo knižnice.</translation>
         <location line="+0"/>
         <source>No words yet</source>
         <translation>Zatiaľ žiadne slová</translation>
+    </message>
+</context>
+<context>
+    <name>ShareHelper</name>
+    <message>
+        <location filename="../src/shareHelper.cpp" line="+100"/>
+        <source>Couldn&apos;t read the shared file.</source>
+        <translation>Zdieľaný súbor sa nepodarilo prečítať.</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>Timed out reading the shared file.</source>
+        <translation>Pri čítaní zdieľaného súboru vypršal časový limit.</translation>
     </message>
 </context>
 <context>

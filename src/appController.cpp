@@ -2,6 +2,8 @@
 #include "languageHelper.h"
 
 #include <QFile>
+#include <QJsonDocument>
+#include <QSaveFile>
 #include <QSettings>
 #include <QTranslator>
 #include <QLocale>
@@ -18,8 +20,8 @@ constexpr auto kInterfaceLanguageKey = "interfaceLanguage";
 // interfaceLanguage" — see defaultMeaningLanguage()/setDefaultMeaningLanguage().
 constexpr auto kMeaningLanguageOverrideKey = "meaningLanguageOverride";
 
-// "Remember last used" keys — see the Q_PROPERTY declarations' own comment
-// in appController.h for why these have no NOTIFY. lastWordLanguage's own
+// "Remember last used" keys — see the Q_PROPERTY declarations in
+// appController.h. lastWordLanguage's own
 // key name predates it being shared with manual (non-AI) word entry too.
 constexpr auto kLastWordLanguageKey   = "WordSet/lastLanguage";
 constexpr auto kAiWordSetWordCountKey = "AiWordSet/wordCount";
@@ -63,6 +65,24 @@ QString AppController::ruleDataFilePath() const {
 void AppController::saveData() {
     m_recSetManager.saveAllToJson(dataFilePath());
     m_ruleSetManager.saveAllToJson(ruleDataFilePath());
+    emit dataSaved();
+}
+
+bool AppController::replaceAllData(const QJsonObject& words, const QJsonObject& rules) {
+    // Both written to temp files first, so a failure on the second can't
+    // leave the words of the backup next to the rules of the old data.
+    QSaveFile wordsFile(dataFilePath());
+    QSaveFile rulesFile(ruleDataFilePath());
+    if (!wordsFile.open(QIODevice::WriteOnly) || !rulesFile.open(QIODevice::WriteOnly))
+        return false;
+    wordsFile.write(QJsonDocument(words).toJson());
+    rulesFile.write(QJsonDocument(rules).toJson());
+    if (!wordsFile.commit())
+        return false;
+    rulesFile.commit();
+    loadData();
+    emit recSetNameListChanged();
+    return true;
 }
 
 bool AppController::loadData() {
@@ -172,7 +192,10 @@ int AppController::lastWordLanguage() const {
 }
 
 void AppController::setLastWordLanguage(int languageId) {
+    if (languageId == lastWordLanguage())
+        return;
     QSettings().setValue(QLatin1String(kLastWordLanguageKey), languageId);
+    emit lastWordLanguageChanged();
 }
 
 int AppController::aiWordSetWordCount() const {
@@ -180,7 +203,10 @@ int AppController::aiWordSetWordCount() const {
 }
 
 void AppController::setAiWordSetWordCount(int count) {
+    if (count == aiWordSetWordCount())
+        return;
     QSettings().setValue(QLatin1String(kAiWordSetWordCountKey), count);
+    emit aiWordSetWordCountChanged();
 }
 
 int AppController::aiRuleSetTopicLanguage() const {
@@ -189,7 +215,10 @@ int AppController::aiRuleSetTopicLanguage() const {
 }
 
 void AppController::setAiRuleSetTopicLanguage(int languageId) {
+    if (languageId == aiRuleSetTopicLanguage())
+        return;
     QSettings().setValue(QLatin1String(kAiRuleSetTopicLanguageKey), languageId);
+    emit aiRuleSetTopicLanguageChanged();
 }
 
 bool AppController::aiRuleSetIncludeTheory() const {
@@ -197,7 +226,10 @@ bool AppController::aiRuleSetIncludeTheory() const {
 }
 
 void AppController::setAiRuleSetIncludeTheory(bool value) {
+    if (value == aiRuleSetIncludeTheory())
+        return;
     QSettings().setValue(QLatin1String(kAiRuleSetIncludeTheoryKey), value);
+    emit aiRuleSetIncludeTheoryChanged();
 }
 
 int AppController::aiRuleSetGapCount() const {
@@ -205,7 +237,10 @@ int AppController::aiRuleSetGapCount() const {
 }
 
 void AppController::setAiRuleSetGapCount(int count) {
+    if (count == aiRuleSetGapCount())
+        return;
     QSettings().setValue(QLatin1String(kAiRuleSetGapCountKey), count);
+    emit aiRuleSetGapCountChanged();
 }
 
 int AppController::aiRuleSetMcCount() const {
@@ -213,7 +248,10 @@ int AppController::aiRuleSetMcCount() const {
 }
 
 void AppController::setAiRuleSetMcCount(int count) {
+    if (count == aiRuleSetMcCount())
+        return;
     QSettings().setValue(QLatin1String(kAiRuleSetMcCountKey), count);
+    emit aiRuleSetMcCountChanged();
 }
 
 int AppController::aiRuleSetComboCount() const {
@@ -221,7 +259,10 @@ int AppController::aiRuleSetComboCount() const {
 }
 
 void AppController::setAiRuleSetComboCount(int count) {
+    if (count == aiRuleSetComboCount())
+        return;
     QSettings().setValue(QLatin1String(kAiRuleSetComboCountKey), count);
+    emit aiRuleSetComboCountChanged();
 }
 
 int AppController::aiRuleSetDragdropCount() const {
@@ -229,5 +270,8 @@ int AppController::aiRuleSetDragdropCount() const {
 }
 
 void AppController::setAiRuleSetDragdropCount(int count) {
+    if (count == aiRuleSetDragdropCount())
+        return;
     QSettings().setValue(QLatin1String(kAiRuleSetDragdropCountKey), count);
+    emit aiRuleSetDragdropCountChanged();
 }

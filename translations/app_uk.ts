@@ -159,6 +159,156 @@
     </message>
 </context>
 <context>
+    <name>CloudBackup</name>
+    <message>
+        <location filename="../src/cloudBackup.cpp" line="+235"/>
+        <location line="+45"/>
+        <source>Your sets don&apos;t fit in the cloud backup: they need %1 MB, and the limit is %2 MB. Delete some photos, recordings or sets to keep backing up.</source>
+        <translation>Ваші набори не вміщаються в хмарну резервну копію: їм потрібно %1 МБ, а ліміт — %2 МБ. Видаліть частину фото, записів або наборів, щоб резервне копіювання тривало.</translation>
+    </message>
+    <message>
+        <location line="-42"/>
+        <source>Your cloud backup is full (limit %1 MB). Delete some photos, recordings or sets to keep backing up.</source>
+        <translation>Хмарна резервна копія заповнена (ліміт %1 МБ). Видаліть частину фото, записів або наборів, щоб резервне копіювання тривало.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>A photo or recording is too large to back up (max 25 MB).</source>
+        <translation>Фото або запис завеликі для резервного копіювання (макс. 25 МБ).</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>There&apos;s no backup for this account yet.</source>
+        <translation>Для цього облікового запису ще немає резервної копії.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Your session expired — please sign in again.</source>
+        <translation>Термін дії вашого сеансу минув — увійдіть знову.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Couldn&apos;t reach the server. Check your internet connection and try again.</source>
+        <translation>Не вдалося з&apos;єднатися із сервером. Перевірте підключення до інтернету й спробуйте ще раз.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+295"/>
+        <source>Something went wrong. Please try again.</source>
+        <translation>Щось пішло не так. Спробуйте ще раз.</translation>
+    </message>
+    <message>
+        <location line="-1"/>
+        <source>This backup was made by a newer version of Passepartout. Update the app to restore it.</source>
+        <translation>Цю резервну копію створено новішою версією Passepartout. Оновіть застосунок, щоб відновити її.</translation>
+    </message>
+    <message>
+        <location line="+44"/>
+        <location line="+29"/>
+        <source>Couldn&apos;t save the restored files. Check that your device has free space.</source>
+        <translation>Не вдалося зберегти відновлені файли. Перевірте, чи є на пристрої вільне місце.</translation>
+    </message>
+    <message>
+        <location line="-5"/>
+        <source> (backup)</source>
+        <extracomment>Added to the name of a set restored from the cloud backup when this device already has a different set with the same name, e.g. &quot;Kitchen (backup)&quot;. Keep the leading space if your language uses one.</extracomment>
+        <translation> (копія)</translation>
+    </message>
+</context>
+<context>
+    <name>CloudBackupPopup</name>
+    <message>
+        <location filename="../CloudBackupPopup.qml" line="+12"/>
+        <source>Cloud backup</source>
+        <translation>Хмарна резервна копія</translation>
+    </message>
+    <message>
+        <location line="+46"/>
+        <source>Your sets, photos and recordings are saved to the cloud under your Google account. After reinstalling the app or on a new phone, they&apos;re added back automatically when you sign in.</source>
+        <translation>Ваші набори, фото й записи зберігаються в хмарі у вашому обліковому записі Google. Після перевстановлення застосунку або на новому телефоні вони автоматично повернуться, коли ви ввійдете.</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Automatic backup</source>
+        <translation>Автоматичне резервне копіювання</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Restoring your sets… %1 of %2 files</source>
+        <translation>Відновлення наборів… %1 з %2 файлів</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Restoring your sets…</source>
+        <translation>Відновлення наборів…</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Backing up…</source>
+        <translation>Резервне копіювання…</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Checking…</source>
+        <translation>Перевірка…</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Automatic backup is off.</source>
+        <translation>Автоматичне резервне копіювання вимкнено.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Last backup: %1</source>
+        <translation>Остання копія: %1</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Backed up.</source>
+        <translation>Копію збережено.</translation>
+    </message>
+    <message>
+        <location line="+36"/>
+        <source>%1 MB of %2 MB used</source>
+        <translation>Зайнято %1 МБ з %2 МБ</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Retry</source>
+        <translation>Повторити</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Delete cloud backup</source>
+        <translation>Видалити хмарну копію</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Close</source>
+        <translation>Закрити</translation>
+    </message>
+    <message>
+        <location line="+36"/>
+        <source>Cancel</source>
+        <translation>Скасувати</translation>
+    </message>
+    <message>
+        <location line="+32"/>
+        <source>Delete cloud backup?</source>
+        <translation>Видалити хмарну копію?</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Your backup will be deleted from the cloud. The sets on this device stay as they are. Automatic backup is turned off.</source>
+        <translation>Резервну копію буде видалено з хмари. Набори на цьому пристрої залишаться без змін. Автоматичне резервне копіювання буде вимкнено.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Delete</source>
+        <translation>Видалити</translation>
+    </message>
+</context>
+<context>
     <name>CreatingRecSet</name>
     <message>
         <location filename="../CreatingRecSet.qml" line="+58"/>
@@ -879,30 +1029,30 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+89"/>
+        <location line="+100"/>
         <location line="+128"/>
         <source>Enter a theme first.</source>
         <translation>Спочатку введіть тему.</translation>
     </message>
     <message>
-        <location line="-215"/>
+        <location line="-226"/>
         <source>The theme is too long (max %1 characters).</source>
         <translation>Тема задовга (макс. %1 символів).</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+217"/>
+        <location line="+228"/>
         <source>Set at least one question type above zero.</source>
         <translation>Задайте хоча б для одного типу запитань значення більше нуля.</translation>
     </message>
     <message>
-        <location line="-215"/>
-        <location line="+47"/>
+        <location line="-226"/>
+        <location line="+58"/>
         <source>Your session expired — please sign in again.</source>
         <translation>Термін дії вашого сеансу минув — увійдіть знову.</translation>
     </message>
     <message>
-        <location line="-43"/>
+        <location line="-54"/>
         <source>The AI took too long to answer. Please try again.</source>
         <translation>ШІ надто довго не відповідав. Спробуйте ще раз.</translation>
     </message>
@@ -913,7 +1063,7 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+44"/>
+        <location line="+55"/>
         <location line="+94"/>
         <location line="+148"/>
         <source>Something went wrong. Please try again.</source>
@@ -1017,6 +1167,36 @@
     </message>
 </context>
 <context>
+    <name>GoogleSignInHelper</name>
+    <message>
+        <location filename="../src/googleSignInHelper.cpp" line="+144"/>
+        <source>Sign-in response failed a security check — please try again.</source>
+        <translation>Відповідь під час входу не пройшла перевірку безпеки — спробуйте ще раз.</translation>
+    </message>
+    <message>
+        <location line="+31"/>
+        <location line="+1"/>
+        <source>Google sign-in failed: %1</source>
+        <translation>Не вдалося ввійти через Google: %1</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Google sign-in response had no ID token.</source>
+        <translation>У відповіді Google під час входу немає ID-токена.</translation>
+    </message>
+    <message>
+        <location line="+35"/>
+        <location line="+1"/>
+        <source>Couldn&apos;t complete sign-in: %1</source>
+        <translation>Не вдалося завершити вхід: %1</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Sign-in response was incomplete.</source>
+        <translation>Відповідь під час входу неповна.</translation>
+    </message>
+</context>
+<context>
     <name>LanguageHelper</name>
     <message>
         <location filename="../src/languageHelper.cpp" line="+34"/>
@@ -1035,7 +1215,7 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../Main.qml" line="+312"/>
+        <location filename="../Main.qml" line="+316"/>
         <source>Passepartout</source>
         <translation>Passepartout</translation>
     </message>
@@ -1065,6 +1245,30 @@
         <location line="+7"/>
         <source>A rule set with this name already exists here.</source>
         <translation>Набір правил із такою назвою вже існує тут.</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+261"/>
+        <source>Added %n set(s) from your cloud backup.</source>
+        <translation>
+            <numerusform>З хмарної копії додано %n набір.</numerusform>
+            <numerusform>З хмарної копії додано %n набори.</numerusform>
+            <numerusform>З хмарної копії додано %n наборів.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Cloud backup stopped: your sets need %1 MB, the limit is %2 MB.</source>
+        <translation>Хмарне копіювання зупинено: наборам потрібно %1 МБ, а ліміт — %2 МБ.</translation>
+    </message>
+    <message>
+        <location line="+29"/>
+        <source>Restoring your sets from the cloud backup… %1 of %2 files</source>
+        <translation>Відновлення наборів із хмарної копії… %1 з %2 файлів</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Restoring your sets from the cloud backup…</source>
+        <translation>Відновлення наборів із хмарної копії…</translation>
     </message>
 </context>
 <context>
@@ -1298,7 +1502,7 @@
 <context>
     <name>SetDirMenu</name>
     <message>
-        <location filename="../SetDirMenu.qml" line="+115"/>
+        <location filename="../SetDirMenu.qml" line="+116"/>
         <location line="+67"/>
         <source>Overwrite word set?</source>
         <translation>Перезаписати набір слів?</translation>
@@ -1371,18 +1575,18 @@
     </message>
     <message>
         <location line="+22"/>
-        <location line="+320"/>
+        <location line="+336"/>
         <source>Rename</source>
         <translation>Перейменувати</translation>
     </message>
     <message>
-        <location line="-272"/>
+        <location line="-288"/>
         <source>Your word sets</source>
         <translation>Ваші набори слів</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location line="+493"/>
+        <location line="+509"/>
         <source>Library</source>
         <translation>Бібліотека</translation>
     </message>
@@ -1458,12 +1662,12 @@ Tap + Create to add a word set or library.</source>
         <translation>+ Створити</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+23"/>
         <source>Interface Language</source>
         <translation>Мова інтерфейсу</translation>
     </message>
     <message>
-        <location line="-667"/>
+        <location line="-687"/>
         <source>Cancel</source>
         <translation>Скасувати</translation>
     </message>
@@ -1615,6 +1819,19 @@ Tap + Create to add a word set or library.</source>
         <location line="+0"/>
         <source>No words yet</source>
         <translation>Поки немає слів</translation>
+    </message>
+</context>
+<context>
+    <name>ShareHelper</name>
+    <message>
+        <location filename="../src/shareHelper.cpp" line="+100"/>
+        <source>Couldn&apos;t read the shared file.</source>
+        <translation>Не вдалося прочитати отриманий файл.</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>Timed out reading the shared file.</source>
+        <translation>Минув час очікування під час читання отриманого файлу.</translation>
     </message>
 </context>
 <context>

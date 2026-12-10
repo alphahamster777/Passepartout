@@ -23,6 +23,8 @@ else()
     target_include_directories(tst_setstorage PRIVATE ${Qt6Core_PRIVATE_INCLUDE_DIRS})
 endif()
 
+passepartout_add_test(tst_backupindex BackupIndex)
+
 # functions/main.py re-implements the prompts, schemas, limits and content
 # filter normalization in Python. backend_parity_dump prints the C++ side of
 # each; test_backend_parity.py imports main.py (with the Firebase SDKs
@@ -35,6 +37,10 @@ if(Python3_Interpreter_FOUND)
     add_test(NAME backend_parity
              COMMAND Python3::Interpreter ${CMAKE_CURRENT_SOURCE_DIR}/test_backend_parity.py
                      $<TARGET_FILE:backend_parity_dump>)
+    # functions/backup.py's sync/restore protocol and 100 MB quota, against
+    # in-memory Firestore/Storage fakes.
+    add_test(NAME backup_function
+             COMMAND Python3::Interpreter ${CMAKE_CURRENT_SOURCE_DIR}/test_backup.py)
 endif()
 
 # Needs a real window and Qt Quick Controls, so it runs on the offscreen

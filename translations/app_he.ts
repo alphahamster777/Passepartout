@@ -159,6 +159,156 @@
     </message>
 </context>
 <context>
+    <name>CloudBackup</name>
+    <message>
+        <location filename="../src/cloudBackup.cpp" line="+235"/>
+        <location line="+45"/>
+        <source>Your sets don&apos;t fit in the cloud backup: they need %1 MB, and the limit is %2 MB. Delete some photos, recordings or sets to keep backing up.</source>
+        <translation>הערכות שלך לא נכנסות לגיבוי בענן: הן צריכות %1 MB, והמגבלה היא %2 MB. מחקו כמה תמונות, הקלטות או ערכות כדי שהגיבוי יימשך.</translation>
+    </message>
+    <message>
+        <location line="-42"/>
+        <source>Your cloud backup is full (limit %1 MB). Delete some photos, recordings or sets to keep backing up.</source>
+        <translation>הגיבוי שלך בענן מלא (מגבלה %1 MB). מחקו כמה תמונות, הקלטות או ערכות כדי שהגיבוי יימשך.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>A photo or recording is too large to back up (max 25 MB).</source>
+        <translation>תמונה או הקלטה גדולות מדי לגיבוי (עד 25 MB).</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>There&apos;s no backup for this account yet.</source>
+        <translation>עדיין אין גיבוי לחשבון הזה.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Your session expired — please sign in again.</source>
+        <translation>תוקף ההפעלה פג — התחברו שוב.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Couldn&apos;t reach the server. Check your internet connection and try again.</source>
+        <translation>לא ניתן להתחבר לשרת. בדקו את החיבור לאינטרנט ונסו שוב.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+295"/>
+        <source>Something went wrong. Please try again.</source>
+        <translation>משהו השתבש. נסו שוב.</translation>
+    </message>
+    <message>
+        <location line="-1"/>
+        <source>This backup was made by a newer version of Passepartout. Update the app to restore it.</source>
+        <translation>הגיבוי הזה נוצר בגרסה חדשה יותר של Passepartout. עדכנו את האפליקציה כדי לשחזר אותו.</translation>
+    </message>
+    <message>
+        <location line="+44"/>
+        <location line="+29"/>
+        <source>Couldn&apos;t save the restored files. Check that your device has free space.</source>
+        <translation>לא ניתן לשמור את הקבצים המשוחזרים. בדקו שיש מקום פנוי במכשיר.</translation>
+    </message>
+    <message>
+        <location line="-5"/>
+        <source> (backup)</source>
+        <extracomment>Added to the name of a set restored from the cloud backup when this device already has a different set with the same name, e.g. &quot;Kitchen (backup)&quot;. Keep the leading space if your language uses one.</extracomment>
+        <translation> (גיבוי)</translation>
+    </message>
+</context>
+<context>
+    <name>CloudBackupPopup</name>
+    <message>
+        <location filename="../CloudBackupPopup.qml" line="+12"/>
+        <source>Cloud backup</source>
+        <translation>גיבוי בענן</translation>
+    </message>
+    <message>
+        <location line="+46"/>
+        <source>Your sets, photos and recordings are saved to the cloud under your Google account. After reinstalling the app or on a new phone, they&apos;re added back automatically when you sign in.</source>
+        <translation>הערכות, התמונות וההקלטות שלך נשמרות בענן בחשבון Google שלך. לאחר התקנה מחדש של האפליקציה או בטלפון חדש, הן מתווספות בחזרה אוטומטית כשנכנסים לחשבון.</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Automatic backup</source>
+        <translation>גיבוי אוטומטי</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Restoring your sets… %1 of %2 files</source>
+        <translation>משחזר את הערכות שלך… %1 מתוך %2 קבצים</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Restoring your sets…</source>
+        <translation>משחזר את הערכות שלך…</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Backing up…</source>
+        <translation>מגבה…</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Checking…</source>
+        <translation>בודק…</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Automatic backup is off.</source>
+        <translation>הגיבוי האוטומטי כבוי.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Last backup: %1</source>
+        <translation>גיבוי אחרון: %1</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Backed up.</source>
+        <translation>גובה.</translation>
+    </message>
+    <message>
+        <location line="+36"/>
+        <source>%1 MB of %2 MB used</source>
+        <translation>בשימוש %1 MB מתוך %2 MB</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Retry</source>
+        <translation>ניסיון נוסף</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Delete cloud backup</source>
+        <translation>מחיקת הגיבוי בענן</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Close</source>
+        <translation>סגירה</translation>
+    </message>
+    <message>
+        <location line="+36"/>
+        <source>Cancel</source>
+        <translation>ביטול</translation>
+    </message>
+    <message>
+        <location line="+32"/>
+        <source>Delete cloud backup?</source>
+        <translation>למחוק את הגיבוי בענן?</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Your backup will be deleted from the cloud. The sets on this device stay as they are. Automatic backup is turned off.</source>
+        <translation>הגיבוי שלך יימחק מהענן. הערכות במכשיר הזה יישארו כמו שהן. הגיבוי האוטומטי יכובה.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Delete</source>
+        <translation>מחק</translation>
+    </message>
+</context>
+<context>
     <name>CreatingRecSet</name>
     <message>
         <location filename="../CreatingRecSet.qml" line="+58"/>
@@ -879,30 +1029,30 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+89"/>
+        <location line="+100"/>
         <location line="+128"/>
         <source>Enter a theme first.</source>
         <translation>הזינו נושא תחילה.</translation>
     </message>
     <message>
-        <location line="-215"/>
+        <location line="-226"/>
         <source>The theme is too long (max %1 characters).</source>
         <translation>הנושא ארוך מדי (עד %1 תווים).</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+217"/>
+        <location line="+228"/>
         <source>Set at least one question type above zero.</source>
         <translation>הגדירו לפחות סוג שאלה אחד מעל אפס.</translation>
     </message>
     <message>
-        <location line="-215"/>
-        <location line="+47"/>
+        <location line="-226"/>
+        <location line="+58"/>
         <source>Your session expired — please sign in again.</source>
         <translation>תוקף ההפעלה פג — התחברו שוב.</translation>
     </message>
     <message>
-        <location line="-43"/>
+        <location line="-54"/>
         <source>The AI took too long to answer. Please try again.</source>
         <translation>לבינה המלאכותית לקח יותר מדי זמן לענות. נסו שוב.</translation>
     </message>
@@ -913,7 +1063,7 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+44"/>
+        <location line="+55"/>
         <location line="+94"/>
         <location line="+148"/>
         <source>Something went wrong. Please try again.</source>
@@ -1017,6 +1167,36 @@
     </message>
 </context>
 <context>
+    <name>GoogleSignInHelper</name>
+    <message>
+        <location filename="../src/googleSignInHelper.cpp" line="+144"/>
+        <source>Sign-in response failed a security check — please try again.</source>
+        <translation>תגובת הכניסה נכשלה בבדיקת אבטחה — נסו שוב.</translation>
+    </message>
+    <message>
+        <location line="+31"/>
+        <location line="+1"/>
+        <source>Google sign-in failed: %1</source>
+        <translation>הכניסה עם Google נכשלה: %1</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Google sign-in response had no ID token.</source>
+        <translation>בתגובת הכניסה של Google לא היה אסימון מזהה.</translation>
+    </message>
+    <message>
+        <location line="+35"/>
+        <location line="+1"/>
+        <source>Couldn&apos;t complete sign-in: %1</source>
+        <translation>לא ניתן להשלים את הכניסה: %1</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Sign-in response was incomplete.</source>
+        <translation>תגובת הכניסה הייתה חלקית.</translation>
+    </message>
+</context>
+<context>
     <name>LanguageHelper</name>
     <message>
         <location filename="../src/languageHelper.cpp" line="+34"/>
@@ -1035,7 +1215,7 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../Main.qml" line="+312"/>
+        <location filename="../Main.qml" line="+316"/>
         <source>Passepartout</source>
         <translation>Passepartout</translation>
     </message>
@@ -1065,6 +1245,29 @@
         <location line="+7"/>
         <source>A rule set with this name already exists here.</source>
         <translation>ערכת כללים בשם זה כבר קיימת כאן.</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+261"/>
+        <source>Added %n set(s) from your cloud backup.</source>
+        <translation>
+            <numerusform>נוספה %n ערכה מהגיבוי שלך בענן.</numerusform>
+            <numerusform>נוספו %n ערכות מהגיבוי שלך בענן.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Cloud backup stopped: your sets need %1 MB, the limit is %2 MB.</source>
+        <translation>הגיבוי בענן הופסק: הערכות שלך צריכות %1 MB, והמגבלה היא %2 MB.</translation>
+    </message>
+    <message>
+        <location line="+29"/>
+        <source>Restoring your sets from the cloud backup… %1 of %2 files</source>
+        <translation>משחזר את הערכות שלך מהגיבוי בענן… %1 מתוך %2 קבצים</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Restoring your sets from the cloud backup…</source>
+        <translation>משחזר את הערכות שלך מהגיבוי בענן…</translation>
     </message>
 </context>
 <context>
@@ -1298,7 +1501,7 @@
 <context>
     <name>SetDirMenu</name>
     <message>
-        <location filename="../SetDirMenu.qml" line="+115"/>
+        <location filename="../SetDirMenu.qml" line="+116"/>
         <location line="+67"/>
         <source>Overwrite word set?</source>
         <translation>האם לשכתב את ערכת המילים?</translation>
@@ -1371,18 +1574,18 @@
     </message>
     <message>
         <location line="+22"/>
-        <location line="+320"/>
+        <location line="+336"/>
         <source>Rename</source>
         <translation>שנה שם</translation>
     </message>
     <message>
-        <location line="-272"/>
+        <location line="-288"/>
         <source>Your word sets</source>
         <translation>ערכות המילים שלך</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location line="+493"/>
+        <location line="+509"/>
         <source>Library</source>
         <translation>ספרייה</translation>
     </message>
@@ -1458,12 +1661,12 @@ Tap + Create to add a word set or library.</source>
         <translation>+ צור</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+23"/>
         <source>Interface Language</source>
         <translation>שפת הממשק</translation>
     </message>
     <message>
-        <location line="-667"/>
+        <location line="-687"/>
         <source>Cancel</source>
         <translation>ביטול</translation>
     </message>
@@ -1615,6 +1818,19 @@ Tap + Create to add a word set or library.</source>
         <location line="+0"/>
         <source>No words yet</source>
         <translation>אין עדיין מילים</translation>
+    </message>
+</context>
+<context>
+    <name>ShareHelper</name>
+    <message>
+        <location filename="../src/shareHelper.cpp" line="+100"/>
+        <source>Couldn&apos;t read the shared file.</source>
+        <translation>לא ניתן לקרוא את הקובץ ששותף.</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>Timed out reading the shared file.</source>
+        <translation>תם הזמן בזמן קריאת הקובץ ששותף.</translation>
     </message>
 </context>
 <context>

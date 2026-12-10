@@ -159,6 +159,156 @@
     </message>
 </context>
 <context>
+    <name>CloudBackup</name>
+    <message>
+        <location filename="../src/cloudBackup.cpp" line="+235"/>
+        <location line="+45"/>
+        <source>Your sets don&apos;t fit in the cloud backup: they need %1 MB, and the limit is %2 MB. Delete some photos, recordings or sets to keep backing up.</source>
+        <translation>세트가 클라우드 백업에 들어가지 않습니다. %1MB가 필요하지만 한도는 %2MB입니다. 백업을 계속하려면 사진, 녹음 또는 세트를 일부 삭제하세요.</translation>
+    </message>
+    <message>
+        <location line="-42"/>
+        <source>Your cloud backup is full (limit %1 MB). Delete some photos, recordings or sets to keep backing up.</source>
+        <translation>클라우드 백업이 가득 찼습니다(한도 %1MB). 백업을 계속하려면 사진, 녹음 또는 세트를 일부 삭제하세요.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>A photo or recording is too large to back up (max 25 MB).</source>
+        <translation>사진 또는 녹음이 너무 커서 백업할 수 없습니다(최대 25MB).</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>There&apos;s no backup for this account yet.</source>
+        <translation>이 계정에는 아직 백업이 없습니다.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Your session expired — please sign in again.</source>
+        <translation>세션이 만료되었습니다. 다시 로그인하세요.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Couldn&apos;t reach the server. Check your internet connection and try again.</source>
+        <translation>서버에 연결할 수 없습니다. 인터넷 연결을 확인하고 다시 시도하세요.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+295"/>
+        <source>Something went wrong. Please try again.</source>
+        <translation>문제가 발생했습니다. 다시 시도하세요.</translation>
+    </message>
+    <message>
+        <location line="-1"/>
+        <source>This backup was made by a newer version of Passepartout. Update the app to restore it.</source>
+        <translation>이 백업은 최신 버전의 Passepartout로 만들어졌습니다. 복원하려면 앱을 업데이트하세요.</translation>
+    </message>
+    <message>
+        <location line="+44"/>
+        <location line="+29"/>
+        <source>Couldn&apos;t save the restored files. Check that your device has free space.</source>
+        <translation>복원한 파일을 저장할 수 없습니다. 기기에 여유 공간이 있는지 확인하세요.</translation>
+    </message>
+    <message>
+        <location line="-5"/>
+        <source> (backup)</source>
+        <extracomment>Added to the name of a set restored from the cloud backup when this device already has a different set with the same name, e.g. &quot;Kitchen (backup)&quot;. Keep the leading space if your language uses one.</extracomment>
+        <translation> (백업)</translation>
+    </message>
+</context>
+<context>
+    <name>CloudBackupPopup</name>
+    <message>
+        <location filename="../CloudBackupPopup.qml" line="+12"/>
+        <source>Cloud backup</source>
+        <translation>클라우드 백업</translation>
+    </message>
+    <message>
+        <location line="+46"/>
+        <source>Your sets, photos and recordings are saved to the cloud under your Google account. After reinstalling the app or on a new phone, they&apos;re added back automatically when you sign in.</source>
+        <translation>세트, 사진, 녹음은 Google 계정으로 클라우드에 저장됩니다. 앱을 다시 설치하거나 새 휴대전화에서 로그인하면 자동으로 다시 추가됩니다.</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Automatic backup</source>
+        <translation>자동 백업</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Restoring your sets… %1 of %2 files</source>
+        <translation>세트를 복원하는 중… 파일 %1/%2개</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Restoring your sets…</source>
+        <translation>세트를 복원하는 중…</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Backing up…</source>
+        <translation>백업하는 중…</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Checking…</source>
+        <translation>확인하는 중…</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Automatic backup is off.</source>
+        <translation>자동 백업이 꺼져 있습니다.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Last backup: %1</source>
+        <translation>마지막 백업: %1</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Backed up.</source>
+        <translation>백업되었습니다.</translation>
+    </message>
+    <message>
+        <location line="+36"/>
+        <source>%1 MB of %2 MB used</source>
+        <translation>%1MB / %2MB 사용 중</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Retry</source>
+        <translation>다시 시도</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Delete cloud backup</source>
+        <translation>클라우드 백업 삭제</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Close</source>
+        <translation>닫기</translation>
+    </message>
+    <message>
+        <location line="+36"/>
+        <source>Cancel</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <location line="+32"/>
+        <source>Delete cloud backup?</source>
+        <translation>클라우드 백업을 삭제할까요?</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Your backup will be deleted from the cloud. The sets on this device stay as they are. Automatic backup is turned off.</source>
+        <translation>백업이 클라우드에서 삭제됩니다. 이 기기의 세트는 그대로 유지됩니다. 자동 백업이 꺼집니다.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Delete</source>
+        <translation>삭제</translation>
+    </message>
+</context>
+<context>
     <name>CreatingRecSet</name>
     <message>
         <location filename="../CreatingRecSet.qml" line="+58"/>
@@ -879,30 +1029,30 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+89"/>
+        <location line="+100"/>
         <location line="+128"/>
         <source>Enter a theme first.</source>
         <translation>먼저 주제를 입력하세요.</translation>
     </message>
     <message>
-        <location line="-215"/>
+        <location line="-226"/>
         <source>The theme is too long (max %1 characters).</source>
         <translation>주제가 너무 깁니다(최대 %1자).</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+217"/>
+        <location line="+228"/>
         <source>Set at least one question type above zero.</source>
         <translation>질문 유형을 하나 이상 0보다 크게 설정하세요.</translation>
     </message>
     <message>
-        <location line="-215"/>
-        <location line="+47"/>
+        <location line="-226"/>
+        <location line="+58"/>
         <source>Your session expired — please sign in again.</source>
         <translation>세션이 만료되었습니다. 다시 로그인하세요.</translation>
     </message>
     <message>
-        <location line="-43"/>
+        <location line="-54"/>
         <source>The AI took too long to answer. Please try again.</source>
         <translation>AI 응답이 너무 오래 걸렸습니다. 다시 시도해 주세요.</translation>
     </message>
@@ -913,7 +1063,7 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+44"/>
+        <location line="+55"/>
         <location line="+94"/>
         <location line="+148"/>
         <source>Something went wrong. Please try again.</source>
@@ -1017,6 +1167,36 @@
     </message>
 </context>
 <context>
+    <name>GoogleSignInHelper</name>
+    <message>
+        <location filename="../src/googleSignInHelper.cpp" line="+144"/>
+        <source>Sign-in response failed a security check — please try again.</source>
+        <translation>로그인 응답이 보안 검사를 통과하지 못했습니다. 다시 시도하세요.</translation>
+    </message>
+    <message>
+        <location line="+31"/>
+        <location line="+1"/>
+        <source>Google sign-in failed: %1</source>
+        <translation>Google 로그인 실패: %1</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Google sign-in response had no ID token.</source>
+        <translation>Google 로그인 응답에 ID 토큰이 없습니다.</translation>
+    </message>
+    <message>
+        <location line="+35"/>
+        <location line="+1"/>
+        <source>Couldn&apos;t complete sign-in: %1</source>
+        <translation>로그인을 완료할 수 없습니다: %1</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Sign-in response was incomplete.</source>
+        <translation>로그인 응답이 불완전합니다.</translation>
+    </message>
+</context>
+<context>
     <name>LanguageHelper</name>
     <message>
         <location filename="../src/languageHelper.cpp" line="+34"/>
@@ -1035,7 +1215,7 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../Main.qml" line="+312"/>
+        <location filename="../Main.qml" line="+316"/>
         <source>Passepartout</source>
         <translation>Passepartout</translation>
     </message>
@@ -1065,6 +1245,28 @@
         <location line="+7"/>
         <source>A rule set with this name already exists here.</source>
         <translation>이 이름의 규칙 세트가 이미 존재합니다.</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+261"/>
+        <source>Added %n set(s) from your cloud backup.</source>
+        <translation>
+            <numerusform>클라우드 백업에서 세트 %n개를 추가했습니다.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Cloud backup stopped: your sets need %1 MB, the limit is %2 MB.</source>
+        <translation>클라우드 백업이 중지됨: 세트에 %1MB가 필요하지만 한도는 %2MB입니다.</translation>
+    </message>
+    <message>
+        <location line="+29"/>
+        <source>Restoring your sets from the cloud backup… %1 of %2 files</source>
+        <translation>클라우드 백업에서 세트를 복원하는 중… 파일 %1/%2개</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Restoring your sets from the cloud backup…</source>
+        <translation>클라우드 백업에서 세트를 복원하는 중…</translation>
     </message>
 </context>
 <context>
@@ -1298,7 +1500,7 @@
 <context>
     <name>SetDirMenu</name>
     <message>
-        <location filename="../SetDirMenu.qml" line="+115"/>
+        <location filename="../SetDirMenu.qml" line="+116"/>
         <location line="+67"/>
         <source>Overwrite word set?</source>
         <translation>단어 세트를 덮어쓸까요?</translation>
@@ -1371,18 +1573,18 @@
     </message>
     <message>
         <location line="+22"/>
-        <location line="+320"/>
+        <location line="+336"/>
         <source>Rename</source>
         <translation>이름 변경</translation>
     </message>
     <message>
-        <location line="-272"/>
+        <location line="-288"/>
         <source>Your word sets</source>
         <translation>내 단어 세트</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location line="+493"/>
+        <location line="+509"/>
         <source>Library</source>
         <translation>라이브러리</translation>
     </message>
@@ -1458,12 +1660,12 @@ Tap + Create to add a word set or library.</source>
         <translation>+ 만들기</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+23"/>
         <source>Interface Language</source>
         <translation>인터페이스 언어</translation>
     </message>
     <message>
-        <location line="-667"/>
+        <location line="-687"/>
         <source>Cancel</source>
         <translation>취소</translation>
     </message>
@@ -1615,6 +1817,19 @@ Tap + Create to add a word set or library.</source>
         <location line="+0"/>
         <source>No words yet</source>
         <translation>아직 단어가 없습니다</translation>
+    </message>
+</context>
+<context>
+    <name>ShareHelper</name>
+    <message>
+        <location filename="../src/shareHelper.cpp" line="+100"/>
+        <source>Couldn&apos;t read the shared file.</source>
+        <translation>공유된 파일을 읽을 수 없습니다.</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>Timed out reading the shared file.</source>
+        <translation>공유된 파일을 읽는 중 시간이 초과되었습니다.</translation>
     </message>
 </context>
 <context>

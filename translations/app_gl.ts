@@ -159,6 +159,156 @@
     </message>
 </context>
 <context>
+    <name>CloudBackup</name>
+    <message>
+        <location filename="../src/cloudBackup.cpp" line="+235"/>
+        <location line="+45"/>
+        <source>Your sets don&apos;t fit in the cloud backup: they need %1 MB, and the limit is %2 MB. Delete some photos, recordings or sets to keep backing up.</source>
+        <translation>Os teus conxuntos non caben na copia de seguranza na nube: necesitan %1 MB e o límite é de %2 MB. Elimina algunhas fotos, gravacións ou conxuntos para seguir facendo copias.</translation>
+    </message>
+    <message>
+        <location line="-42"/>
+        <source>Your cloud backup is full (limit %1 MB). Delete some photos, recordings or sets to keep backing up.</source>
+        <translation>A túa copia de seguranza na nube está chea (límite de %1 MB). Elimina algunhas fotos, gravacións ou conxuntos para seguir facendo copias.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>A photo or recording is too large to back up (max 25 MB).</source>
+        <translation>Unha foto ou gravación é demasiado grande para a copia de seguranza (máx. 25 MB).</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>There&apos;s no backup for this account yet.</source>
+        <translation>Aínda non hai ningunha copia de seguranza para esta conta.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Your session expired — please sign in again.</source>
+        <translation>A túa sesión caducou — volve iniciar sesión.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Couldn&apos;t reach the server. Check your internet connection and try again.</source>
+        <translation>Non se puido conectar co servidor. Comproba a túa conexión a internet e téntao de novo.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+295"/>
+        <source>Something went wrong. Please try again.</source>
+        <translation>Algo saíu mal. Téntao de novo.</translation>
+    </message>
+    <message>
+        <location line="-1"/>
+        <source>This backup was made by a newer version of Passepartout. Update the app to restore it.</source>
+        <translation>Esta copia de seguranza fíxose cunha versión máis recente de Passepartout. Actualiza a aplicación para restaurala.</translation>
+    </message>
+    <message>
+        <location line="+44"/>
+        <location line="+29"/>
+        <source>Couldn&apos;t save the restored files. Check that your device has free space.</source>
+        <translation>Non se puideron gardar os ficheiros restaurados. Comproba que o dispositivo teña espazo libre.</translation>
+    </message>
+    <message>
+        <location line="-5"/>
+        <source> (backup)</source>
+        <extracomment>Added to the name of a set restored from the cloud backup when this device already has a different set with the same name, e.g. &quot;Kitchen (backup)&quot;. Keep the leading space if your language uses one.</extracomment>
+        <translation> (copia)</translation>
+    </message>
+</context>
+<context>
+    <name>CloudBackupPopup</name>
+    <message>
+        <location filename="../CloudBackupPopup.qml" line="+12"/>
+        <source>Cloud backup</source>
+        <translation>Copia de seguranza na nube</translation>
+    </message>
+    <message>
+        <location line="+46"/>
+        <source>Your sets, photos and recordings are saved to the cloud under your Google account. After reinstalling the app or on a new phone, they&apos;re added back automatically when you sign in.</source>
+        <translation>Os teus conxuntos, fotos e gravacións gárdanse na nube coa túa conta de Google. Se reinstalas a aplicación ou cambias de teléfono, engádense de novo automaticamente ao iniciar sesión.</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Automatic backup</source>
+        <translation>Copia de seguranza automática</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Restoring your sets… %1 of %2 files</source>
+        <translation>Restaurando os teus conxuntos… %1 de %2 ficheiros</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Restoring your sets…</source>
+        <translation>Restaurando os teus conxuntos…</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Backing up…</source>
+        <translation>Facendo a copia de seguranza…</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Checking…</source>
+        <translation>Comprobando…</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Automatic backup is off.</source>
+        <translation>A copia de seguranza automática está desactivada.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Last backup: %1</source>
+        <translation>Última copia: %1</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Backed up.</source>
+        <translation>Copia feita.</translation>
+    </message>
+    <message>
+        <location line="+36"/>
+        <source>%1 MB of %2 MB used</source>
+        <translation>%1 MB de %2 MB usados</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Retry</source>
+        <translation>Tentar de novo</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Delete cloud backup</source>
+        <translation>Eliminar a copia de seguranza na nube</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Close</source>
+        <translation>Pechar</translation>
+    </message>
+    <message>
+        <location line="+36"/>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <location line="+32"/>
+        <source>Delete cloud backup?</source>
+        <translation>Queres eliminar a copia de seguranza na nube?</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Your backup will be deleted from the cloud. The sets on this device stay as they are. Automatic backup is turned off.</source>
+        <translation>A túa copia de seguranza eliminarase da nube. Os conxuntos deste dispositivo quedan como están. A copia de seguranza automática desactívase.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Delete</source>
+        <translation>Eliminar</translation>
+    </message>
+</context>
+<context>
     <name>CreatingRecSet</name>
     <message>
         <location filename="../CreatingRecSet.qml" line="+58"/>
@@ -879,30 +1029,30 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+89"/>
+        <location line="+100"/>
         <location line="+128"/>
         <source>Enter a theme first.</source>
         <translation>Primeiro introduce un tema.</translation>
     </message>
     <message>
-        <location line="-215"/>
+        <location line="-226"/>
         <source>The theme is too long (max %1 characters).</source>
         <translation>O tema é demasiado longo (máx. %1 caracteres).</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+217"/>
+        <location line="+228"/>
         <source>Set at least one question type above zero.</source>
         <translation>Pon polo menos un tipo de pregunta por riba de cero.</translation>
     </message>
     <message>
-        <location line="-215"/>
-        <location line="+47"/>
+        <location line="-226"/>
+        <location line="+58"/>
         <source>Your session expired — please sign in again.</source>
         <translation>A túa sesión caducou — volve iniciar sesión.</translation>
     </message>
     <message>
-        <location line="-43"/>
+        <location line="-54"/>
         <source>The AI took too long to answer. Please try again.</source>
         <translation>A IA tardou demasiado en responder. Téntao de novo.</translation>
     </message>
@@ -913,7 +1063,7 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+44"/>
+        <location line="+55"/>
         <location line="+94"/>
         <location line="+148"/>
         <source>Something went wrong. Please try again.</source>
@@ -1017,6 +1167,36 @@
     </message>
 </context>
 <context>
+    <name>GoogleSignInHelper</name>
+    <message>
+        <location filename="../src/googleSignInHelper.cpp" line="+144"/>
+        <source>Sign-in response failed a security check — please try again.</source>
+        <translation>A resposta de inicio de sesión non superou unha comprobación de seguranza. Téntao de novo.</translation>
+    </message>
+    <message>
+        <location line="+31"/>
+        <location line="+1"/>
+        <source>Google sign-in failed: %1</source>
+        <translation>Non se puido iniciar sesión con Google: %1</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Google sign-in response had no ID token.</source>
+        <translation>A resposta de inicio de sesión de Google non incluía ningún token de ID.</translation>
+    </message>
+    <message>
+        <location line="+35"/>
+        <location line="+1"/>
+        <source>Couldn&apos;t complete sign-in: %1</source>
+        <translation>Non se puido completar o inicio de sesión: %1</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Sign-in response was incomplete.</source>
+        <translation>A resposta de inicio de sesión estaba incompleta.</translation>
+    </message>
+</context>
+<context>
     <name>LanguageHelper</name>
     <message>
         <location filename="../src/languageHelper.cpp" line="+34"/>
@@ -1035,7 +1215,7 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../Main.qml" line="+312"/>
+        <location filename="../Main.qml" line="+316"/>
         <source>Passepartout</source>
         <translation>Passepartout</translation>
     </message>
@@ -1065,6 +1245,29 @@
         <location line="+7"/>
         <source>A rule set with this name already exists here.</source>
         <translation>Xa existe aquí un conxunto de regras con este nome.</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+261"/>
+        <source>Added %n set(s) from your cloud backup.</source>
+        <translation>
+            <numerusform>Engadiuse %n conxunto desde a túa copia na nube.</numerusform>
+            <numerusform>Engadíronse %n conxuntos desde a túa copia na nube.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Cloud backup stopped: your sets need %1 MB, the limit is %2 MB.</source>
+        <translation>Copia de seguranza na nube detida: os teus conxuntos necesitan %1 MB e o límite é de %2 MB.</translation>
+    </message>
+    <message>
+        <location line="+29"/>
+        <source>Restoring your sets from the cloud backup… %1 of %2 files</source>
+        <translation>Restaurando os teus conxuntos desde a copia na nube… %1 de %2 ficheiros</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Restoring your sets from the cloud backup…</source>
+        <translation>Restaurando os teus conxuntos desde a copia na nube…</translation>
     </message>
 </context>
 <context>
@@ -1298,7 +1501,7 @@
 <context>
     <name>SetDirMenu</name>
     <message>
-        <location filename="../SetDirMenu.qml" line="+115"/>
+        <location filename="../SetDirMenu.qml" line="+116"/>
         <location line="+67"/>
         <source>Overwrite word set?</source>
         <translation>Sobrescribir o conxunto de palabras?</translation>
@@ -1371,18 +1574,18 @@
     </message>
     <message>
         <location line="+22"/>
-        <location line="+320"/>
+        <location line="+336"/>
         <source>Rename</source>
         <translation>Renomear</translation>
     </message>
     <message>
-        <location line="-272"/>
+        <location line="-288"/>
         <source>Your word sets</source>
         <translation>Os teus conxuntos de palabras</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location line="+493"/>
+        <location line="+509"/>
         <source>Library</source>
         <translation>Biblioteca</translation>
     </message>
@@ -1458,12 +1661,12 @@ Toca + Crear para engadir un conxunto de palabras ou biblioteca.</translation>
         <translation>+ Crear</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+23"/>
         <source>Interface Language</source>
         <translation>Idioma da interface</translation>
     </message>
     <message>
-        <location line="-667"/>
+        <location line="-687"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
@@ -1615,6 +1818,19 @@ Toca + Crear para engadir un conxunto de palabras ou biblioteca.</translation>
         <location line="+0"/>
         <source>No words yet</source>
         <translation>Aínda sen palabras</translation>
+    </message>
+</context>
+<context>
+    <name>ShareHelper</name>
+    <message>
+        <location filename="../src/shareHelper.cpp" line="+100"/>
+        <source>Couldn&apos;t read the shared file.</source>
+        <translation>Non se puido ler o ficheiro compartido.</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>Timed out reading the shared file.</source>
+        <translation>Esgotouse o tempo ao ler o ficheiro compartido.</translation>
     </message>
 </context>
 <context>

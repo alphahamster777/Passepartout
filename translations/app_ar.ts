@@ -159,6 +159,156 @@
     </message>
 </context>
 <context>
+    <name>CloudBackup</name>
+    <message>
+        <location filename="../src/cloudBackup.cpp" line="+235"/>
+        <location line="+45"/>
+        <source>Your sets don&apos;t fit in the cloud backup: they need %1 MB, and the limit is %2 MB. Delete some photos, recordings or sets to keep backing up.</source>
+        <translation>مجموعاتك لا تتسع في النسخة الاحتياطية السحابية: تحتاج إلى %1 ميغابايت، والحد هو %2 ميغابايت. احذف بعض الصور أو التسجيلات أو المجموعات لمواصلة النسخ الاحتياطي.</translation>
+    </message>
+    <message>
+        <location line="-42"/>
+        <source>Your cloud backup is full (limit %1 MB). Delete some photos, recordings or sets to keep backing up.</source>
+        <translation>نسختك الاحتياطية السحابية ممتلئة (الحد %1 ميغابايت). احذف بعض الصور أو التسجيلات أو المجموعات لمواصلة النسخ الاحتياطي.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>A photo or recording is too large to back up (max 25 MB).</source>
+        <translation>إحدى الصور أو التسجيلات كبيرة جدًا للنسخ الاحتياطي (الحد الأقصى 25 ميغابايت).</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>There&apos;s no backup for this account yet.</source>
+        <translation>لا توجد نسخة احتياطية لهذا الحساب بعد.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Your session expired — please sign in again.</source>
+        <translation>انتهت صلاحية جلستك — يُرجى تسجيل الدخول مرة أخرى.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Couldn&apos;t reach the server. Check your internet connection and try again.</source>
+        <translation>تعذّر الوصول إلى الخادم. تحقّق من اتصالك بالإنترنت وحاول مرة أخرى.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+295"/>
+        <source>Something went wrong. Please try again.</source>
+        <translation>حدث خطأ ما. يُرجى المحاولة مرة أخرى.</translation>
+    </message>
+    <message>
+        <location line="-1"/>
+        <source>This backup was made by a newer version of Passepartout. Update the app to restore it.</source>
+        <translation>أُنشئت هذه النسخة الاحتياطية بإصدار أحدث من Passepartout. حدّث التطبيق لاستعادتها.</translation>
+    </message>
+    <message>
+        <location line="+44"/>
+        <location line="+29"/>
+        <source>Couldn&apos;t save the restored files. Check that your device has free space.</source>
+        <translation>تعذّر حفظ الملفات المستعادة. تحقّق من وجود مساحة فارغة على جهازك.</translation>
+    </message>
+    <message>
+        <location line="-5"/>
+        <source> (backup)</source>
+        <extracomment>Added to the name of a set restored from the cloud backup when this device already has a different set with the same name, e.g. &quot;Kitchen (backup)&quot;. Keep the leading space if your language uses one.</extracomment>
+        <translation> (نسخة احتياطية)</translation>
+    </message>
+</context>
+<context>
+    <name>CloudBackupPopup</name>
+    <message>
+        <location filename="../CloudBackupPopup.qml" line="+12"/>
+        <source>Cloud backup</source>
+        <translation>النسخ الاحتياطي السحابي</translation>
+    </message>
+    <message>
+        <location line="+46"/>
+        <source>Your sets, photos and recordings are saved to the cloud under your Google account. After reinstalling the app or on a new phone, they&apos;re added back automatically when you sign in.</source>
+        <translation>تُحفظ مجموعاتك وصورك وتسجيلاتك في السحابة ضمن حسابك على Google. بعد إعادة تثبيت التطبيق أو على هاتف جديد، تُضاف مرة أخرى تلقائيًا عند تسجيل الدخول.</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Automatic backup</source>
+        <translation>النسخ الاحتياطي التلقائي</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Restoring your sets… %1 of %2 files</source>
+        <translation>جارٍ استعادة مجموعاتك… %1 من %2 ملفات</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Restoring your sets…</source>
+        <translation>جارٍ استعادة مجموعاتك…</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Backing up…</source>
+        <translation>جارٍ النسخ الاحتياطي…</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Checking…</source>
+        <translation>جارٍ التحقق…</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Automatic backup is off.</source>
+        <translation>النسخ الاحتياطي التلقائي متوقف.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Last backup: %1</source>
+        <translation>آخر نسخة احتياطية: %1</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Backed up.</source>
+        <translation>تم النسخ الاحتياطي.</translation>
+    </message>
+    <message>
+        <location line="+36"/>
+        <source>%1 MB of %2 MB used</source>
+        <translation>المستخدم %1 ميغابايت من %2 ميغابايت</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Retry</source>
+        <translation>إعادة المحاولة</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Delete cloud backup</source>
+        <translation>حذف النسخة الاحتياطية السحابية</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Close</source>
+        <translation>إغلاق</translation>
+    </message>
+    <message>
+        <location line="+36"/>
+        <source>Cancel</source>
+        <translation>إلغاء</translation>
+    </message>
+    <message>
+        <location line="+32"/>
+        <source>Delete cloud backup?</source>
+        <translation>حذف النسخة الاحتياطية السحابية؟</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Your backup will be deleted from the cloud. The sets on this device stay as they are. Automatic backup is turned off.</source>
+        <translation>ستُحذف نسختك الاحتياطية من السحابة. تبقى المجموعات على هذا الجهاز كما هي. يتم إيقاف النسخ الاحتياطي التلقائي.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Delete</source>
+        <translation>حذف</translation>
+    </message>
+</context>
+<context>
     <name>CreatingRecSet</name>
     <message>
         <location filename="../CreatingRecSet.qml" line="+58"/>
@@ -879,30 +1029,30 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+89"/>
+        <location line="+100"/>
         <location line="+128"/>
         <source>Enter a theme first.</source>
         <translation>أدخل موضوعًا أولًا.</translation>
     </message>
     <message>
-        <location line="-215"/>
+        <location line="-226"/>
         <source>The theme is too long (max %1 characters).</source>
         <translation>الموضوع طويل جدًا (الحد الأقصى %1 حرفًا).</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+217"/>
+        <location line="+228"/>
         <source>Set at least one question type above zero.</source>
         <translation>اجعل نوع سؤال واحد على الأقل أكبر من صفر.</translation>
     </message>
     <message>
-        <location line="-215"/>
-        <location line="+47"/>
+        <location line="-226"/>
+        <location line="+58"/>
         <source>Your session expired — please sign in again.</source>
         <translation>انتهت صلاحية جلستك — يُرجى تسجيل الدخول مرة أخرى.</translation>
     </message>
     <message>
-        <location line="-43"/>
+        <location line="-54"/>
         <source>The AI took too long to answer. Please try again.</source>
         <translation>استغرق الذكاء الاصطناعي وقتًا طويلًا للرد. يُرجى المحاولة مرة أخرى.</translation>
     </message>
@@ -913,7 +1063,7 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+44"/>
+        <location line="+55"/>
         <location line="+94"/>
         <location line="+148"/>
         <source>Something went wrong. Please try again.</source>
@@ -1017,6 +1167,36 @@
     </message>
 </context>
 <context>
+    <name>GoogleSignInHelper</name>
+    <message>
+        <location filename="../src/googleSignInHelper.cpp" line="+144"/>
+        <source>Sign-in response failed a security check — please try again.</source>
+        <translation>فشل ردّ تسجيل الدخول في فحص الأمان — يُرجى المحاولة مرة أخرى.</translation>
+    </message>
+    <message>
+        <location line="+31"/>
+        <location line="+1"/>
+        <source>Google sign-in failed: %1</source>
+        <translation>فشل تسجيل الدخول باستخدام Google: %1</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Google sign-in response had no ID token.</source>
+        <translation>لم يتضمّن ردّ تسجيل الدخول من Google رمز تعريف.</translation>
+    </message>
+    <message>
+        <location line="+35"/>
+        <location line="+1"/>
+        <source>Couldn&apos;t complete sign-in: %1</source>
+        <translation>تعذّر إكمال تسجيل الدخول: %1</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Sign-in response was incomplete.</source>
+        <translation>كان ردّ تسجيل الدخول غير مكتمل.</translation>
+    </message>
+</context>
+<context>
     <name>LanguageHelper</name>
     <message>
         <location filename="../src/languageHelper.cpp" line="+34"/>
@@ -1035,7 +1215,7 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../Main.qml" line="+312"/>
+        <location filename="../Main.qml" line="+316"/>
         <source>Passepartout</source>
         <translation>Passepartout</translation>
     </message>
@@ -1065,6 +1245,33 @@
         <location line="+7"/>
         <source>A rule set with this name already exists here.</source>
         <translation>توجد مجموعة قواعد بهذا الاسم هنا بالفعل.</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+261"/>
+        <source>Added %n set(s) from your cloud backup.</source>
+        <translation>
+            <numerusform>عدد المجموعات المضافة من نسختك الاحتياطية السحابية: %n</numerusform>
+            <numerusform>عدد المجموعات المضافة من نسختك الاحتياطية السحابية: %n</numerusform>
+            <numerusform>عدد المجموعات المضافة من نسختك الاحتياطية السحابية: %n</numerusform>
+            <numerusform>عدد المجموعات المضافة من نسختك الاحتياطية السحابية: %n</numerusform>
+            <numerusform>عدد المجموعات المضافة من نسختك الاحتياطية السحابية: %n</numerusform>
+            <numerusform>عدد المجموعات المضافة من نسختك الاحتياطية السحابية: %n</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Cloud backup stopped: your sets need %1 MB, the limit is %2 MB.</source>
+        <translation>توقّف النسخ الاحتياطي السحابي: تحتاج مجموعاتك إلى %1 ميغابايت، والحد هو %2 ميغابايت.</translation>
+    </message>
+    <message>
+        <location line="+29"/>
+        <source>Restoring your sets from the cloud backup… %1 of %2 files</source>
+        <translation>جارٍ استعادة مجموعاتك من النسخة الاحتياطية السحابية… %1 من %2 ملفات</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Restoring your sets from the cloud backup…</source>
+        <translation>جارٍ استعادة مجموعاتك من النسخة الاحتياطية السحابية…</translation>
     </message>
 </context>
 <context>
@@ -1298,7 +1505,7 @@
 <context>
     <name>SetDirMenu</name>
     <message>
-        <location filename="../SetDirMenu.qml" line="+115"/>
+        <location filename="../SetDirMenu.qml" line="+116"/>
         <location line="+67"/>
         <source>Overwrite word set?</source>
         <translation>استبدال مجموعة الكلمات؟</translation>
@@ -1371,18 +1578,18 @@
     </message>
     <message>
         <location line="+22"/>
-        <location line="+320"/>
+        <location line="+336"/>
         <source>Rename</source>
         <translation>إعادة تسمية</translation>
     </message>
     <message>
-        <location line="-272"/>
+        <location line="-288"/>
         <source>Your word sets</source>
         <translation>مجموعات كلماتك</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location line="+493"/>
+        <location line="+509"/>
         <source>Library</source>
         <translation>المكتبة</translation>
     </message>
@@ -1458,12 +1665,12 @@ Tap + Create to add a word set or library.</source>
         <translation>+ إنشاء</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+23"/>
         <source>Interface Language</source>
         <translation>لغة الواجهة</translation>
     </message>
     <message>
-        <location line="-667"/>
+        <location line="-687"/>
         <source>Cancel</source>
         <translation>إلغاء</translation>
     </message>
@@ -1615,6 +1822,19 @@ Tap + Create to add a word set or library.</source>
         <location line="+0"/>
         <source>No words yet</source>
         <translation>لا توجد كلمات بعد</translation>
+    </message>
+</context>
+<context>
+    <name>ShareHelper</name>
+    <message>
+        <location filename="../src/shareHelper.cpp" line="+100"/>
+        <source>Couldn&apos;t read the shared file.</source>
+        <translation>تعذّرت قراءة الملف المُشارَك.</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>Timed out reading the shared file.</source>
+        <translation>انتهت المهلة أثناء قراءة الملف المُشارَك.</translation>
     </message>
 </context>
 <context>

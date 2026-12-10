@@ -179,6 +179,17 @@ QString FirebaseAiHelper::userMessageFor(QNetworkReply* reply, int status, const
     return tr("Something went wrong. Please try again.");
 }
 
+QString FirebaseAiHelper::uid() const {
+    const QList<QByteArray> parts = m_idToken.toLatin1().split('.');
+    if (parts.size() < 2)
+        return {};
+    const QByteArray json = QByteArray::fromBase64(parts.at(1),
+        QByteArray::Base64UrlEncoding | QByteArray::OmitTrailingEquals);
+    const QJsonObject claims = QJsonDocument::fromJson(json).object();
+    const QString userId = claims[QStringLiteral("user_id")].toString();
+    return userId.isEmpty() ? claims[QStringLiteral("sub")].toString() : userId;
+}
+
 void FirebaseAiHelper::ensureSignedIn(std::function<void(bool, const QString&)> onReady) {
     const qint64 now = QDateTime::currentMSecsSinceEpoch();
     if (!m_idToken.isEmpty() && now < m_idTokenExpiryEpochMs - kExpiryMarginMs) {

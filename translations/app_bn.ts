@@ -159,6 +159,156 @@
     </message>
 </context>
 <context>
+    <name>CloudBackup</name>
+    <message>
+        <location filename="../src/cloudBackup.cpp" line="+235"/>
+        <location line="+45"/>
+        <source>Your sets don&apos;t fit in the cloud backup: they need %1 MB, and the limit is %2 MB. Delete some photos, recordings or sets to keep backing up.</source>
+        <translation>আপনার সেটগুলো ক্লাউড ব্যাকআপে আঁটছে না: সেগুলোর %1 MB লাগবে, আর সীমা %2 MB। ব্যাকআপ চালিয়ে যেতে কিছু ছবি, রেকর্ডিং বা সেট মুছে ফেলুন।</translation>
+    </message>
+    <message>
+        <location line="-42"/>
+        <source>Your cloud backup is full (limit %1 MB). Delete some photos, recordings or sets to keep backing up.</source>
+        <translation>আপনার ক্লাউড ব্যাকআপ পূর্ণ (সীমা %1 MB)। ব্যাকআপ চালিয়ে যেতে কিছু ছবি, রেকর্ডিং বা সেট মুছে ফেলুন।</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>A photo or recording is too large to back up (max 25 MB).</source>
+        <translation>একটি ছবি বা রেকর্ডিং ব্যাকআপের জন্য খুব বড় (সর্বোচ্চ 25 MB)।</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>There&apos;s no backup for this account yet.</source>
+        <translation>এই অ্যাকাউন্টের এখনও কোনো ব্যাকআপ নেই।</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Your session expired — please sign in again.</source>
+        <translation>আপনার সেশনের মেয়াদ শেষ হয়েছে — অনুগ্রহ করে আবার সাইন ইন করুন।</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Couldn&apos;t reach the server. Check your internet connection and try again.</source>
+        <translation>সার্ভারে পৌঁছানো যায়নি। আপনার ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+295"/>
+        <source>Something went wrong. Please try again.</source>
+        <translation>কিছু ভুল হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।</translation>
+    </message>
+    <message>
+        <location line="-1"/>
+        <source>This backup was made by a newer version of Passepartout. Update the app to restore it.</source>
+        <translation>এই ব্যাকআপটি Passepartout-এর একটি নতুন সংস্করণ দিয়ে তৈরি। এটি পুনরুদ্ধার করতে অ্যাপটি আপডেট করুন।</translation>
+    </message>
+    <message>
+        <location line="+44"/>
+        <location line="+29"/>
+        <source>Couldn&apos;t save the restored files. Check that your device has free space.</source>
+        <translation>পুনরুদ্ধার করা ফাইলগুলো সংরক্ষণ করা যায়নি। আপনার ডিভাইসে খালি জায়গা আছে কিনা দেখুন।</translation>
+    </message>
+    <message>
+        <location line="-5"/>
+        <source> (backup)</source>
+        <extracomment>Added to the name of a set restored from the cloud backup when this device already has a different set with the same name, e.g. &quot;Kitchen (backup)&quot;. Keep the leading space if your language uses one.</extracomment>
+        <translation> (ব্যাকআপ)</translation>
+    </message>
+</context>
+<context>
+    <name>CloudBackupPopup</name>
+    <message>
+        <location filename="../CloudBackupPopup.qml" line="+12"/>
+        <source>Cloud backup</source>
+        <translation>ক্লাউড ব্যাকআপ</translation>
+    </message>
+    <message>
+        <location line="+46"/>
+        <source>Your sets, photos and recordings are saved to the cloud under your Google account. After reinstalling the app or on a new phone, they&apos;re added back automatically when you sign in.</source>
+        <translation>আপনার সেট, ছবি ও রেকর্ডিং আপনার Google অ্যাকাউন্টের অধীনে ক্লাউডে সংরক্ষিত হয়। অ্যাপ আবার ইনস্টল করার পরে বা নতুন ফোনে, সাইন ইন করলেই সেগুলো স্বয়ংক্রিয়ভাবে ফিরে আসে।</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Automatic backup</source>
+        <translation>স্বয়ংক্রিয় ব্যাকআপ</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Restoring your sets… %1 of %2 files</source>
+        <translation>আপনার সেট পুনরুদ্ধার করা হচ্ছে… %2টির মধ্যে %1টি ফাইল</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Restoring your sets…</source>
+        <translation>আপনার সেট পুনরুদ্ধার করা হচ্ছে…</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Backing up…</source>
+        <translation>ব্যাকআপ হচ্ছে…</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Checking…</source>
+        <translation>যাচাই করা হচ্ছে…</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Automatic backup is off.</source>
+        <translation>স্বয়ংক্রিয় ব্যাকআপ বন্ধ আছে।</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Last backup: %1</source>
+        <translation>শেষ ব্যাকআপ: %1</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Backed up.</source>
+        <translation>ব্যাকআপ হয়েছে।</translation>
+    </message>
+    <message>
+        <location line="+36"/>
+        <source>%1 MB of %2 MB used</source>
+        <translation>%2 MB-এর মধ্যে %1 MB ব্যবহৃত</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Retry</source>
+        <translation>আবার চেষ্টা করুন</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Delete cloud backup</source>
+        <translation>ক্লাউড ব্যাকআপ মুছুন</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Close</source>
+        <translation>বন্ধ করুন</translation>
+    </message>
+    <message>
+        <location line="+36"/>
+        <source>Cancel</source>
+        <translation>বাতিল করুন</translation>
+    </message>
+    <message>
+        <location line="+32"/>
+        <source>Delete cloud backup?</source>
+        <translation>ক্লাউড ব্যাকআপ মুছবেন?</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Your backup will be deleted from the cloud. The sets on this device stay as they are. Automatic backup is turned off.</source>
+        <translation>আপনার ব্যাকআপ ক্লাউড থেকে মুছে ফেলা হবে। এই ডিভাইসের সেটগুলো যেমন আছে তেমনই থাকবে। স্বয়ংক্রিয় ব্যাকআপ বন্ধ হয়ে যায়।</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Delete</source>
+        <translation>মুছুন</translation>
+    </message>
+</context>
+<context>
     <name>CreatingRecSet</name>
     <message>
         <location filename="../CreatingRecSet.qml" line="+58"/>
@@ -879,30 +1029,30 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+89"/>
+        <location line="+100"/>
         <location line="+128"/>
         <source>Enter a theme first.</source>
         <translation>প্রথমে একটি বিষয় লিখুন।</translation>
     </message>
     <message>
-        <location line="-215"/>
+        <location line="-226"/>
         <source>The theme is too long (max %1 characters).</source>
         <translation>বিষয়টি খুব দীর্ঘ (সর্বোচ্চ %1 অক্ষর)।</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+217"/>
+        <location line="+228"/>
         <source>Set at least one question type above zero.</source>
         <translation>অন্তত একটি প্রশ্নের ধরন শূন্যের বেশি সেট করুন।</translation>
     </message>
     <message>
-        <location line="-215"/>
-        <location line="+47"/>
+        <location line="-226"/>
+        <location line="+58"/>
         <source>Your session expired — please sign in again.</source>
         <translation>আপনার সেশনের মেয়াদ শেষ হয়েছে — অনুগ্রহ করে আবার সাইন ইন করুন।</translation>
     </message>
     <message>
-        <location line="-43"/>
+        <location line="-54"/>
         <source>The AI took too long to answer. Please try again.</source>
         <translation>AI উত্তর দিতে অনেক বেশি সময় নিয়েছে। আবার চেষ্টা করুন।</translation>
     </message>
@@ -913,7 +1063,7 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+44"/>
+        <location line="+55"/>
         <location line="+94"/>
         <location line="+148"/>
         <source>Something went wrong. Please try again.</source>
@@ -1017,6 +1167,36 @@
     </message>
 </context>
 <context>
+    <name>GoogleSignInHelper</name>
+    <message>
+        <location filename="../src/googleSignInHelper.cpp" line="+144"/>
+        <source>Sign-in response failed a security check — please try again.</source>
+        <translation>সাইন-ইন প্রতিক্রিয়া একটি নিরাপত্তা যাচাইয়ে ব্যর্থ হয়েছে — আবার চেষ্টা করুন।</translation>
+    </message>
+    <message>
+        <location line="+31"/>
+        <location line="+1"/>
+        <source>Google sign-in failed: %1</source>
+        <translation>Google সাইন-ইন ব্যর্থ হয়েছে: %1</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Google sign-in response had no ID token.</source>
+        <translation>Google সাইন-ইন প্রতিক্রিয়ায় কোনো ID টোকেন ছিল না।</translation>
+    </message>
+    <message>
+        <location line="+35"/>
+        <location line="+1"/>
+        <source>Couldn&apos;t complete sign-in: %1</source>
+        <translation>সাইন-ইন সম্পূর্ণ করা যায়নি: %1</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Sign-in response was incomplete.</source>
+        <translation>সাইন-ইন প্রতিক্রিয়া অসম্পূর্ণ ছিল।</translation>
+    </message>
+</context>
+<context>
     <name>LanguageHelper</name>
     <message>
         <location filename="../src/languageHelper.cpp" line="+34"/>
@@ -1035,7 +1215,7 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../Main.qml" line="+312"/>
+        <location filename="../Main.qml" line="+316"/>
         <source>Passepartout</source>
         <translation>Passepartout</translation>
     </message>
@@ -1065,6 +1245,29 @@
         <location line="+7"/>
         <source>A rule set with this name already exists here.</source>
         <translation>এই নামের একটি নিয়ম সেট এখানে ইতিমধ্যে বিদ্যমান।</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+261"/>
+        <source>Added %n set(s) from your cloud backup.</source>
+        <translation>
+            <numerusform>আপনার ক্লাউড ব্যাকআপ থেকে %nটি সেট যোগ করা হয়েছে।</numerusform>
+            <numerusform>আপনার ক্লাউড ব্যাকআপ থেকে %nটি সেট যোগ করা হয়েছে।</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Cloud backup stopped: your sets need %1 MB, the limit is %2 MB.</source>
+        <translation>ক্লাউড ব্যাকআপ থেমে গেছে: আপনার সেটগুলোর %1 MB লাগবে, সীমা %2 MB।</translation>
+    </message>
+    <message>
+        <location line="+29"/>
+        <source>Restoring your sets from the cloud backup… %1 of %2 files</source>
+        <translation>ক্লাউড ব্যাকআপ থেকে আপনার সেট পুনরুদ্ধার করা হচ্ছে… %2টির মধ্যে %1টি ফাইল</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Restoring your sets from the cloud backup…</source>
+        <translation>ক্লাউড ব্যাকআপ থেকে আপনার সেট পুনরুদ্ধার করা হচ্ছে…</translation>
     </message>
 </context>
 <context>
@@ -1298,7 +1501,7 @@
 <context>
     <name>SetDirMenu</name>
     <message>
-        <location filename="../SetDirMenu.qml" line="+115"/>
+        <location filename="../SetDirMenu.qml" line="+116"/>
         <location line="+67"/>
         <source>Overwrite word set?</source>
         <translation>শব্দ সেট ওভাররাইট করবেন?</translation>
@@ -1371,18 +1574,18 @@
     </message>
     <message>
         <location line="+22"/>
-        <location line="+320"/>
+        <location line="+336"/>
         <source>Rename</source>
         <translation>নাম পরিবর্তন করুন</translation>
     </message>
     <message>
-        <location line="-272"/>
+        <location line="-288"/>
         <source>Your word sets</source>
         <translation>আপনার শব্দ সেট</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location line="+493"/>
+        <location line="+509"/>
         <source>Library</source>
         <translation>লাইব্রেরি</translation>
     </message>
@@ -1458,12 +1661,12 @@ Tap + Create to add a word set or library.</source>
         <translation>+ তৈরি করুন</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+23"/>
         <source>Interface Language</source>
         <translation>ইন্টারফেস ভাষা</translation>
     </message>
     <message>
-        <location line="-667"/>
+        <location line="-687"/>
         <source>Cancel</source>
         <translation>বাতিল করুন</translation>
     </message>
@@ -1615,6 +1818,19 @@ Tap + Create to add a word set or library.</source>
         <location line="+0"/>
         <source>No words yet</source>
         <translation>এখনও কোনো শব্দ নেই</translation>
+    </message>
+</context>
+<context>
+    <name>ShareHelper</name>
+    <message>
+        <location filename="../src/shareHelper.cpp" line="+100"/>
+        <source>Couldn&apos;t read the shared file.</source>
+        <translation>শেয়ার করা ফাইলটি পড়া যায়নি।</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>Timed out reading the shared file.</source>
+        <translation>শেয়ার করা ফাইলটি পড়ার সময় শেষ হয়ে গেছে।</translation>
     </message>
 </context>
 <context>

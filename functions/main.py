@@ -6,6 +6,8 @@ Five deployed functions — one pair per feature, plus content reporting:
 - report_ai_content (_handle_report) — in-app flagging of generated content,
   required by Google Play's AI-Generated Content policy. See the "Content
   safety" section below for how generation itself is kept policy-compliant.
+- set_backup (backup.handle_backup) — cloud backup/restore of the user's
+  sets, capped at backup.BACKUP_LIMIT_BYTES per user. See backup.py.
 Each pair differs only in monthly quota. There's no client-supplied "I'm pro"
 flag to fake: which limit applies is decided by which URL the calling app
 was built with (see FirebaseAiHelper's PASSEPARTOUT_TIER build option), and
@@ -40,6 +42,8 @@ from datetime import datetime, timezone
 import requests
 from firebase_admin import auth, firestore, initialize_app
 from firebase_functions import https_fn, options
+
+import backup
 
 initialize_app()
 
@@ -1095,3 +1099,11 @@ def generate_rule_set_pro(req: https_fn.Request) -> https_fn.Response:
 @https_fn.on_request(memory=options.MemoryOption.MB_256, region="europe-west1")
 def report_ai_content(req: https_fn.Request) -> https_fn.Response:
     return _handle_report(req)
+
+
+# Shared by both tiers (the 100 MB cap is the same). Bodies run up to
+# backup.MAX_MEDIA_BYTES, hence the extra memory, and a slow mobile upload
+# needs more than the default 60 s.
+@https_fn.on_request(memory=options.MemoryOption.MB_512, region="europe-west1", timeout_sec=300)
+def set_backup(req: https_fn.Request) -> https_fn.Response:
+    return backup.handle_backup(req)

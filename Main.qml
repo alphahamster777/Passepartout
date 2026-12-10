@@ -14,6 +14,7 @@ import ShareHelper
 import GoogleSignInHelper
 import FirebaseAiHelper
 import AppLifecycleBridge
+import CloudBackup
 import "TheoryFormat.js" as TheoryFormat
 
 ApplicationWindow {
@@ -37,6 +38,9 @@ ApplicationWindow {
 
         property string signInError: ""
         property string shareErrorMessage: ""
+        // Result of a cloud-backup merge, shown briefly in backupBanner.
+        property string backupMessage: ""
+        property bool backupMessageOk: true
 
         // Pops the current test page and returns to the Choose Test Type popup
         // on Review Expressions (reopening it also refreshes its "remaining"
@@ -906,7 +910,13 @@ ApplicationWindow {
         // eventually killed and relaunched fresh). checkIncomingFile()
         // itself is async — see incomingFileReady/incomingFileFailed below
         // — since reading a shared file can block on the sending app.
-        Component.onCompleted: ShareHelper.checkIncomingFile()
+        Component.onCompleted: {
+            ShareHelper.checkIncomingFile()
+            // Also creates the CloudBackup singleton, which from then on
+            // follows sign-ins and saves by itself (see cloudBackup.h) — so
+            // call it even when signed out; it's a no-op then.
+            CloudBackup.refreshStatus()
+        }
 
         // Belt-and-suspenders on top of the belt-and-suspenders below: two
         // different event-driven ways of noticing "a new intent might be
@@ -988,6 +998,62 @@ ApplicationWindow {
                     GoogleSignInHelper.checkForPendingRedirect()
                     ShareHelper.checkIncomingFile()
                 }
+            }
+        }
+
+        // ── Cloud backup ──────────────────────────────────────────────────
+        // After a reinstall (or on a new phone) CloudBackup merges the
+        // account's backup into this device's sets by itself — see
+        // cloudBackup.h. backupBanner says so while it runs and when it's
+        // done; failures just retry, and show in CloudBackupPopup — except
+        // running out of space, which retrying can't fix, so it's announced.
+        Connections {
+            target: CloudBackup
+            function onRestoreFinished(added) {
+                if (added <= 0)
+                    return
+                rootScope.backupMessageOk = true
+                rootScope.backupMessage = qsTr("Added %n set(s) from your cloud backup.", "", added)
+                backupMessageClearTimer.restart()
+            }
+            function onBackupFull() {
+                rootScope.backupMessageOk = false
+                rootScope.backupMessage = qsTr("Cloud backup stopped: your sets need %1 MB, the limit is %2 MB.")
+                        .arg((CloudBackup.neededBytes / (1024 * 1024)).toFixed(1))
+                        .arg(Math.round(CloudBackup.limitBytes / (1024 * 1024)))
+                backupMessageClearTimer.restart()
+            }
+        }
+
+        Timer {
+            id: backupMessageClearTimer
+            interval: rootScope.backupMessageOk ? 5000 : 10000
+            onTriggered: rootScope.backupMessage = ""
+        }
+
+        Rectangle {
+            id: backupBanner
+            anchors { top: parent.top; left: parent.left; right: parent.right; topMargin: SafeArea.margins.top }
+            height: CloudBackup.restoring || rootScope.backupMessage !== "" ? backupBannerLabel.implicitHeight + 20 : 0
+            visible: height > 0
+            clip: true
+            color: CloudBackup.restoring ? "#3498db" : rootScope.backupMessageOk ? "#27ae60" : "#e74c3c"
+            z: 200
+
+            Behavior on height { NumberAnimation { duration: 150 } }
+
+            Label {
+                id: backupBannerLabel
+                anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; margins: 16 }
+                text: CloudBackup.restoring
+                      ? (CloudBackup.progressTotal > 0
+                         ? qsTr("Restoring your sets from the cloud backup… %1 of %2 files")
+                               .arg(CloudBackup.progressDone).arg(CloudBackup.progressTotal)
+                         : qsTr("Restoring your sets from the cloud backup…"))
+                      : (rootScope.backupMessageOk ? "✓ " : "⚠ ") + rootScope.backupMessage
+                color: "white"
+                font.pixelSize: 13
+                wrapMode: Text.WordWrap
             }
         }
 

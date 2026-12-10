@@ -7,6 +7,7 @@ import AppController
 import LanguageHelper
 import ShareHelper
 import RecSetManager
+import CloudBackup
 
 Page {
     id: page
@@ -435,6 +436,22 @@ Page {
             RowLayout {
                 anchors { right: parent.right; verticalCenter: parent.verticalCenter; rightMargin: 4 }
                 spacing: 0
+
+                // Cloud backup (CloudBackupPopup.qml). Red while the last
+                // backup attempt failed, faded while one is running.
+                ToolButton {
+                    visible: page.folderPath === ""
+                    contentItem: Label {
+                        text: "☁"
+                        font.pixelSize: 22
+                        color: CloudBackup.errorMessage !== "" && !CloudBackup.busy ? "#e74c3c" : "white"
+                        opacity: CloudBackup.busy ? 0.55 : 1
+                        horizontalAlignment: Text.AlignHCenter
+                        verticalAlignment: Text.AlignVCenter
+                    }
+                    background: Item {}
+                    onClicked: cloudBackupPopup.open()
+                }
 
                 ToolButton {
                     id: interfaceFlagButton
@@ -954,6 +971,10 @@ Page {
     // without needing a whole Settings page in between. Uses native-script
     // names (LanguageHelper.displayName) since someone picking their
     // interface language is exactly the person who may not read English yet.
+    CloudBackupPopup {
+        id: cloudBackupPopup
+    }
+
     LanguagePickerPopup {
         id: interfaceLanguagePopup
         title: qsTr("Interface Language")

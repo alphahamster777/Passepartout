@@ -159,6 +159,156 @@
     </message>
 </context>
 <context>
+    <name>CloudBackup</name>
+    <message>
+        <location filename="../src/cloudBackup.cpp" line="+235"/>
+        <location line="+45"/>
+        <source>Your sets don&apos;t fit in the cloud backup: they need %1 MB, and the limit is %2 MB. Delete some photos, recordings or sets to keep backing up.</source>
+        <translation>ชุดของคุณไม่พอดีกับข้อมูลสำรองบนคลาวด์: ต้องใช้ %1 MB แต่ขีดจำกัดคือ %2 MB ลบรูปภาพ เสียงบันทึก หรือชุดบางส่วนเพื่อให้สำรองข้อมูลต่อได้</translation>
+    </message>
+    <message>
+        <location line="-42"/>
+        <source>Your cloud backup is full (limit %1 MB). Delete some photos, recordings or sets to keep backing up.</source>
+        <translation>ข้อมูลสำรองบนคลาวด์ของคุณเต็มแล้ว (ขีดจำกัด %1 MB) ลบรูปภาพ เสียงบันทึก หรือชุดบางส่วนเพื่อให้สำรองข้อมูลต่อได้</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>A photo or recording is too large to back up (max 25 MB).</source>
+        <translation>รูปภาพหรือเสียงบันทึกมีขนาดใหญ่เกินกว่าจะสำรองได้ (สูงสุด 25 MB)</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>There&apos;s no backup for this account yet.</source>
+        <translation>บัญชีนี้ยังไม่มีข้อมูลสำรอง</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Your session expired — please sign in again.</source>
+        <translation>เซสชันของคุณหมดอายุแล้ว — โปรดลงชื่อเข้าใช้อีกครั้ง</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Couldn&apos;t reach the server. Check your internet connection and try again.</source>
+        <translation>ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ โปรดตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+295"/>
+        <source>Something went wrong. Please try again.</source>
+        <translation>เกิดข้อผิดพลาด โปรดลองอีกครั้ง</translation>
+    </message>
+    <message>
+        <location line="-1"/>
+        <source>This backup was made by a newer version of Passepartout. Update the app to restore it.</source>
+        <translation>ข้อมูลสำรองนี้สร้างด้วย Passepartout เวอร์ชันที่ใหม่กว่า โปรดอัปเดตแอปเพื่อกู้คืน</translation>
+    </message>
+    <message>
+        <location line="+44"/>
+        <location line="+29"/>
+        <source>Couldn&apos;t save the restored files. Check that your device has free space.</source>
+        <translation>ไม่สามารถบันทึกไฟล์ที่กู้คืนได้ โปรดตรวจสอบว่าอุปกรณ์มีพื้นที่ว่าง</translation>
+    </message>
+    <message>
+        <location line="-5"/>
+        <source> (backup)</source>
+        <extracomment>Added to the name of a set restored from the cloud backup when this device already has a different set with the same name, e.g. &quot;Kitchen (backup)&quot;. Keep the leading space if your language uses one.</extracomment>
+        <translation> (สำรอง)</translation>
+    </message>
+</context>
+<context>
+    <name>CloudBackupPopup</name>
+    <message>
+        <location filename="../CloudBackupPopup.qml" line="+12"/>
+        <source>Cloud backup</source>
+        <translation>สำรองข้อมูลบนคลาวด์</translation>
+    </message>
+    <message>
+        <location line="+46"/>
+        <source>Your sets, photos and recordings are saved to the cloud under your Google account. After reinstalling the app or on a new phone, they&apos;re added back automatically when you sign in.</source>
+        <translation>ชุด รูปภาพ และเสียงบันทึกของคุณจะถูกบันทึกไว้บนคลาวด์ในบัญชี Google ของคุณ หลังติดตั้งแอปใหม่หรือบนโทรศัพท์เครื่องใหม่ ข้อมูลจะถูกเพิ่มกลับมาโดยอัตโนมัติเมื่อคุณลงชื่อเข้าใช้</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Automatic backup</source>
+        <translation>สำรองข้อมูลอัตโนมัติ</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Restoring your sets… %1 of %2 files</source>
+        <translation>กำลังกู้คืนชุดของคุณ… %1 จาก %2 ไฟล์</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Restoring your sets…</source>
+        <translation>กำลังกู้คืนชุดของคุณ…</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Backing up…</source>
+        <translation>กำลังสำรองข้อมูล…</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Checking…</source>
+        <translation>กำลังตรวจสอบ…</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Automatic backup is off.</source>
+        <translation>การสำรองข้อมูลอัตโนมัติปิดอยู่</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Last backup: %1</source>
+        <translation>สำรองล่าสุด: %1</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Backed up.</source>
+        <translation>สำรองแล้ว</translation>
+    </message>
+    <message>
+        <location line="+36"/>
+        <source>%1 MB of %2 MB used</source>
+        <translation>ใช้ไป %1 MB จาก %2 MB</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Retry</source>
+        <translation>ลองอีกครั้ง</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Delete cloud backup</source>
+        <translation>ลบข้อมูลสำรองบนคลาวด์</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Close</source>
+        <translation>ปิด</translation>
+    </message>
+    <message>
+        <location line="+36"/>
+        <source>Cancel</source>
+        <translation>ยกเลิก</translation>
+    </message>
+    <message>
+        <location line="+32"/>
+        <source>Delete cloud backup?</source>
+        <translation>ลบข้อมูลสำรองบนคลาวด์ไหม</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Your backup will be deleted from the cloud. The sets on this device stay as they are. Automatic backup is turned off.</source>
+        <translation>ข้อมูลสำรองของคุณจะถูกลบออกจากคลาวด์ ชุดบนอุปกรณ์นี้จะยังคงเหมือนเดิม การสำรองข้อมูลอัตโนมัติจะถูกปิด</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Delete</source>
+        <translation>ลบ</translation>
+    </message>
+</context>
+<context>
     <name>CreatingRecSet</name>
     <message>
         <location filename="../CreatingRecSet.qml" line="+58"/>
@@ -879,30 +1029,30 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+89"/>
+        <location line="+100"/>
         <location line="+128"/>
         <source>Enter a theme first.</source>
         <translation>โปรดป้อนหัวข้อก่อน</translation>
     </message>
     <message>
-        <location line="-215"/>
+        <location line="-226"/>
         <source>The theme is too long (max %1 characters).</source>
         <translation>หัวข้อยาวเกินไป (สูงสุด %1 ตัวอักษร)</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+217"/>
+        <location line="+228"/>
         <source>Set at least one question type above zero.</source>
         <translation>ตั้งค่าคำถามอย่างน้อยหนึ่งประเภทให้มากกว่าศูนย์</translation>
     </message>
     <message>
-        <location line="-215"/>
-        <location line="+47"/>
+        <location line="-226"/>
+        <location line="+58"/>
         <source>Your session expired — please sign in again.</source>
         <translation>เซสชันของคุณหมดอายุแล้ว — โปรดลงชื่อเข้าใช้อีกครั้ง</translation>
     </message>
     <message>
-        <location line="-43"/>
+        <location line="-54"/>
         <source>The AI took too long to answer. Please try again.</source>
         <translation>AI ใช้เวลาตอบนานเกินไป โปรดลองอีกครั้ง</translation>
     </message>
@@ -913,7 +1063,7 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+44"/>
+        <location line="+55"/>
         <location line="+94"/>
         <location line="+148"/>
         <source>Something went wrong. Please try again.</source>
@@ -1017,6 +1167,36 @@
     </message>
 </context>
 <context>
+    <name>GoogleSignInHelper</name>
+    <message>
+        <location filename="../src/googleSignInHelper.cpp" line="+144"/>
+        <source>Sign-in response failed a security check — please try again.</source>
+        <translation>การตอบกลับการลงชื่อเข้าใช้ไม่ผ่านการตรวจสอบความปลอดภัย โปรดลองอีกครั้ง</translation>
+    </message>
+    <message>
+        <location line="+31"/>
+        <location line="+1"/>
+        <source>Google sign-in failed: %1</source>
+        <translation>ลงชื่อเข้าใช้ด้วย Google ไม่สำเร็จ: %1</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Google sign-in response had no ID token.</source>
+        <translation>การตอบกลับการลงชื่อเข้าใช้จาก Google ไม่มีโทเค็น ID</translation>
+    </message>
+    <message>
+        <location line="+35"/>
+        <location line="+1"/>
+        <source>Couldn&apos;t complete sign-in: %1</source>
+        <translation>ไม่สามารถลงชื่อเข้าใช้ให้เสร็จสิ้นได้: %1</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Sign-in response was incomplete.</source>
+        <translation>การตอบกลับการลงชื่อเข้าใช้ไม่สมบูรณ์</translation>
+    </message>
+</context>
+<context>
     <name>LanguageHelper</name>
     <message>
         <location filename="../src/languageHelper.cpp" line="+34"/>
@@ -1035,7 +1215,7 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../Main.qml" line="+312"/>
+        <location filename="../Main.qml" line="+316"/>
         <source>Passepartout</source>
         <translation>Passepartout</translation>
     </message>
@@ -1065,6 +1245,28 @@
         <location line="+7"/>
         <source>A rule set with this name already exists here.</source>
         <translation>มีชุดกฎชื่อนี้อยู่แล้วที่นี่</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+261"/>
+        <source>Added %n set(s) from your cloud backup.</source>
+        <translation>
+            <numerusform>เพิ่ม %n ชุดจากข้อมูลสำรองบนคลาวด์ของคุณแล้ว</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Cloud backup stopped: your sets need %1 MB, the limit is %2 MB.</source>
+        <translation>หยุดสำรองข้อมูลบนคลาวด์แล้ว: ชุดของคุณต้องใช้ %1 MB แต่ขีดจำกัดคือ %2 MB</translation>
+    </message>
+    <message>
+        <location line="+29"/>
+        <source>Restoring your sets from the cloud backup… %1 of %2 files</source>
+        <translation>กำลังกู้คืนชุดของคุณจากข้อมูลสำรองบนคลาวด์… %1 จาก %2 ไฟล์</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Restoring your sets from the cloud backup…</source>
+        <translation>กำลังกู้คืนชุดของคุณจากข้อมูลสำรองบนคลาวด์…</translation>
     </message>
 </context>
 <context>
@@ -1298,7 +1500,7 @@
 <context>
     <name>SetDirMenu</name>
     <message>
-        <location filename="../SetDirMenu.qml" line="+115"/>
+        <location filename="../SetDirMenu.qml" line="+116"/>
         <location line="+67"/>
         <source>Overwrite word set?</source>
         <translation>เขียนทับชุดคำศัพท์หรือไม่</translation>
@@ -1371,18 +1573,18 @@
     </message>
     <message>
         <location line="+22"/>
-        <location line="+320"/>
+        <location line="+336"/>
         <source>Rename</source>
         <translation>เปลี่ยนชื่อ</translation>
     </message>
     <message>
-        <location line="-272"/>
+        <location line="-288"/>
         <source>Your word sets</source>
         <translation>ชุดคำศัพท์ของคุณ</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location line="+493"/>
+        <location line="+509"/>
         <source>Library</source>
         <translation>ไลบรารี</translation>
     </message>
@@ -1458,12 +1660,12 @@ Tap + Create to add a word set or library.</source>
         <translation>+ สร้าง</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+23"/>
         <source>Interface Language</source>
         <translation>ภาษาส่วนติดต่อผู้ใช้</translation>
     </message>
     <message>
-        <location line="-667"/>
+        <location line="-687"/>
         <source>Cancel</source>
         <translation>ยกเลิก</translation>
     </message>
@@ -1615,6 +1817,19 @@ Tap + Create to add a word set or library.</source>
         <location line="+0"/>
         <source>No words yet</source>
         <translation>ยังไม่มีคำศัพท์</translation>
+    </message>
+</context>
+<context>
+    <name>ShareHelper</name>
+    <message>
+        <location filename="../src/shareHelper.cpp" line="+100"/>
+        <source>Couldn&apos;t read the shared file.</source>
+        <translation>ไม่สามารถอ่านไฟล์ที่แชร์ได้</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>Timed out reading the shared file.</source>
+        <translation>หมดเวลาขณะอ่านไฟล์ที่แชร์</translation>
     </message>
 </context>
 <context>

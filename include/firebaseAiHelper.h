@@ -138,6 +138,18 @@ public:
     // being used); good enough for "switch accounts" on this device.
     Q_INVOKABLE void signOut();
 
+    // Reuses a still-valid ID token, or refreshes an expired one — calls
+    // `onReady` with (true, idToken), or (false, "not signed in"/an error)
+    // if there's no session at all or the refresh fails. Public so other
+    // Cloud Function clients (CloudBackup) share this one session.
+    void ensureSignedIn(std::function<void(bool ok, const QString& idTokenOrError)> onReady);
+
+    // The signed-in account's Firebase uid, read from the cached ID token's
+    // claims ("" when signed out). Only used to tell accounts apart on this
+    // device — the server takes the uid from the verified token, never
+    // from the client.
+    QString uid() const;
+
     // Must be named "create" — that's the only name Qt's QML_SINGLETON
     // machinery recognizes as a custom factory; anything else is silently
     // ignored in favor of default-constructing the singleton instead.
@@ -164,10 +176,6 @@ private:
     void setGenerating(bool value);
     void setRuleGenerating(bool value);
 
-    // Reuses a still-valid ID token, or refreshes an expired one — calls
-    // `onReady` with (true, idToken), or (false, "not signed in"/an error)
-    // if there's no session at all or the refresh fails.
-    void ensureSignedIn(std::function<void(bool ok, const QString& idTokenOrError)> onReady);
     void refreshIdToken(std::function<void(bool ok, const QString& idTokenOrError)> onReady);
     void storeAuthResponse(const QJsonObject& obj, bool isRefreshResponse);
     void applyQuota(const QJsonObject& payload);

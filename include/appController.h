@@ -4,6 +4,7 @@
 #include <QString>
 #include <QObject>
 #include <QDir>
+#include <QJsonObject>
 #include <QStandardPaths>
 #include <QtQml/qqml.h>
 
@@ -47,22 +48,21 @@ class AppController: public QObject
     // "follows interfaceLanguage" behavior the way defaultMeaningLanguage
     // (used for the hint language default, below and in the AI dialog
     // alike) has — it's a plain remembered value, defaulting to English on
-    // a clean launch. No NOTIFY here or on aiWordSetWordCount — each is
-    // only ever read once, at its control's own creation, and written back
-    // when that control changes; nothing else needs to react live to them.
-    Q_PROPERTY(int lastWordLanguage READ lastWordLanguage WRITE setLastWordLanguage)
-    Q_PROPERTY(int aiWordSetWordCount READ aiWordSetWordCount WRITE setAiWordSetWordCount)
+    // a clean launch. The NOTIFY signals exist because the screens bind to
+    // these; without them QML warns "depends on non-bindable properties".
+    Q_PROPERTY(int lastWordLanguage READ lastWordLanguage WRITE setLastWordLanguage NOTIFY lastWordLanguageChanged)
+    Q_PROPERTY(int aiWordSetWordCount READ aiWordSetWordCount WRITE setAiWordSetWordCount NOTIFY aiWordSetWordCountChanged)
 
     // Same idea, for the AI Rule Set Generator (CreatingRuleSet.qml). Its
     // Explanation Language already reuses defaultMeaningLanguage above (same
     // "hint/meaning language" concept); Topic Language gets its own plain
     // remembered value here, same shape as lastWordLanguage.
-    Q_PROPERTY(int aiRuleSetTopicLanguage READ aiRuleSetTopicLanguage WRITE setAiRuleSetTopicLanguage)
-    Q_PROPERTY(bool aiRuleSetIncludeTheory READ aiRuleSetIncludeTheory WRITE setAiRuleSetIncludeTheory)
-    Q_PROPERTY(int aiRuleSetGapCount READ aiRuleSetGapCount WRITE setAiRuleSetGapCount)
-    Q_PROPERTY(int aiRuleSetMcCount READ aiRuleSetMcCount WRITE setAiRuleSetMcCount)
-    Q_PROPERTY(int aiRuleSetComboCount READ aiRuleSetComboCount WRITE setAiRuleSetComboCount)
-    Q_PROPERTY(int aiRuleSetDragdropCount READ aiRuleSetDragdropCount WRITE setAiRuleSetDragdropCount)
+    Q_PROPERTY(int aiRuleSetTopicLanguage READ aiRuleSetTopicLanguage WRITE setAiRuleSetTopicLanguage NOTIFY aiRuleSetTopicLanguageChanged)
+    Q_PROPERTY(bool aiRuleSetIncludeTheory READ aiRuleSetIncludeTheory WRITE setAiRuleSetIncludeTheory NOTIFY aiRuleSetIncludeTheoryChanged)
+    Q_PROPERTY(int aiRuleSetGapCount READ aiRuleSetGapCount WRITE setAiRuleSetGapCount NOTIFY aiRuleSetGapCountChanged)
+    Q_PROPERTY(int aiRuleSetMcCount READ aiRuleSetMcCount WRITE setAiRuleSetMcCount NOTIFY aiRuleSetMcCountChanged)
+    Q_PROPERTY(int aiRuleSetComboCount READ aiRuleSetComboCount WRITE setAiRuleSetComboCount NOTIFY aiRuleSetComboCountChanged)
+    Q_PROPERTY(int aiRuleSetDragdropCount READ aiRuleSetDragdropCount WRITE setAiRuleSetDragdropCount NOTIFY aiRuleSetDragdropCountChanged)
 
 public:
     // No default argument, deliberately: Qt's QML_SINGLETON registration
@@ -85,6 +85,17 @@ public:
 
     Q_INVOKABLE void saveData();
     Q_INVOKABLE bool loadData();
+
+    // wordsets.json / rulesets.json — read by CloudBackup to build a
+    // snapshot right after saveData() wrote them.
+    QString dataFilePath() const;
+    QString ruleDataFilePath() const;
+
+    // Replaces every word set, rule set and library with a restored backup
+    // (CloudBackup's restore): writes both roots over the data files and
+    // reloads them. Returns false, changing nothing, if either can't be
+    // written.
+    bool replaceAllData(const QJsonObject& words, const QJsonObject& rules);
 
     int spellingStrictness() const;
     void setSpellingStrictness(int value);
@@ -138,6 +149,16 @@ public:
 
 signals:
     void recSetNameListChanged();
+    // After every saveData() — CloudBackup schedules a sync on it.
+    void dataSaved();
+    void lastWordLanguageChanged();
+    void aiWordSetWordCountChanged();
+    void aiRuleSetTopicLanguageChanged();
+    void aiRuleSetIncludeTheoryChanged();
+    void aiRuleSetGapCountChanged();
+    void aiRuleSetMcCountChanged();
+    void aiRuleSetComboCountChanged();
+    void aiRuleSetDragdropCountChanged();
     void spellingStrictnessChanged();
     void interfaceLanguageChanged();
     void defaultMeaningLanguageChanged();
@@ -146,6 +167,4 @@ private:
     RecSetManager m_recSetManager;
     RuleSetManager m_ruleSetManager;
     QQmlEngine* m_engine = nullptr;
-    QString dataFilePath() const;
-    QString ruleDataFilePath() const;
 };

@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.28)
 
-project(Passepartout VERSION 2.6.0 LANGUAGES CXX)
+project(Passepartout VERSION 2.7.0 LANGUAGES CXX)
 set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
 
 # FREE vs PRO are separate Play Store listings built from this same source
@@ -339,6 +339,16 @@ target_include_directories(FirebaseAiHelper
 target_link_libraries(FirebaseAiHelper PRIVATE Qt6::Core Qt6::Network AiWordSetShared AiRuleSetShared)
 target_compile_definitions(FirebaseAiHelper PRIVATE PASSEPARTOUT_TIER_${PASSEPARTOUT_TIER}=1)
 
+# The cloud-backup snapshot format (wordsets/rulesets JSON with media paths
+# turned into content hashes) — split out from CloudBackup so it's
+# unit-testable without networking. See backupIndex.h.
+add_library(BackupIndex STATIC
+    ${CMAKE_SOURCE_DIR}/include/backupIndex.h
+    ${CMAKE_SOURCE_DIR}/src/backupIndex.cpp
+)
+target_include_directories(BackupIndex PUBLIC ${CMAKE_SOURCE_DIR}/include)
+target_link_libraries(BackupIndex PRIVATE Qt6::Core)
+
 qt_add_qml_module(GoogleSignInHelper
     URI GoogleSignInHelper
     VERSION 1.0
@@ -369,6 +379,27 @@ qt_add_qml_module(AppController
 
 target_link_libraries(AppController PRIVATE Qt6::Core Qt6::Qml RecSetManager)
 
+# Backs sets up to the set_backup Cloud Function (functions/backup.py). Uses
+# FirebaseAiHelper's session and AppController's data, both looked up as
+# QML singletons in CloudBackup::create().
+qt_add_qml_module(CloudBackup
+    URI CloudBackup
+    VERSION 1.0
+    RESOURCE_PREFIX /
+    SOURCES
+    ${CMAKE_SOURCE_DIR}/include/cloudBackup.h
+    ${CMAKE_SOURCE_DIR}/src/cloudBackup.cpp
+    OUTPUT_DIRECTORY
+      "${CMAKE_BINARY_DIR}/CloudBackup"
+)
+
+target_include_directories(CloudBackup
+    PUBLIC ${CMAKE_SOURCE_DIR}/include
+)
+
+target_link_libraries(CloudBackup PRIVATE Qt6::Core Qt6::Qml Qt6::Network
+                      BackupIndex AppController FirebaseAiHelper RecSetManager)
+
 # Markup <-> rich-text conversion for the theory text editor (see
 # theoryTextFormat.h); its QML front end, TheoryTextFormatter, is part of
 # appPassepartout's own module below.
@@ -397,6 +428,7 @@ qt_add_qml_module(appPassepartout
         LanguagePickerPopup.qml AiCountSpin.qml AiLanguageField.qml AiGeneratorPopup.qml
         TheoryBlocksView.qml TheoryTableView.qml TheoryTableEditor.qml TheoryFormatBar.qml WordLetterPicker.qml WordSelectHandler.qml TheoryFormat.js
         ComboQuestionView.qml DragDropQuestionView.qml FreeImagePickerPopup.qml
+        CloudBackupPopup.qml
     SOURCES include/theoryTextFormatter.h src/theoryTextFormatter.cpp
     IMPORTS LeitnerTestController SpellingTestController FlashCardController RuleTestController LanguageHelper
 )
@@ -581,7 +613,7 @@ elseif(ANDROID)
         QT_ANDROID_APP_NAME "Passepartout"
         # Google Play use the number to decide whether one build is newer than another.
         # Every public release must use a higher value than the previous one.
-        QT_ANDROID_VERSION_CODE "28"
+        QT_ANDROID_VERSION_CODE "29"
         # Human-readable app version
         QT_ANDROID_VERSION_NAME "${PROJECT_VERSION}"
 
