@@ -63,6 +63,69 @@
     </message>
 </context>
 <context>
+    <name>AccountPopup</name>
+    <message>
+        <location filename="../AccountPopup.qml" line="+12"/>
+        <source>Account</source>
+        <translation>Akaunti</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Signed in as</source>
+        <translation>Umeingia kama</translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>Deleting your account…</source>
+        <translation>Inafuta akaunti yako…</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <location line="+35"/>
+        <source>Log out</source>
+        <translation>Ondoka</translation>
+    </message>
+    <message>
+        <location line="-29"/>
+        <source>Delete account</source>
+        <translation>Futa akaunti</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Close</source>
+        <translation>Funga</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Log out?</source>
+        <translation>Uondoke?</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>You&apos;ll need to sign in again to use the app. The sets on this device stay here.</source>
+        <translation>Utahitaji kuingia tena ili kutumia programu. Seti zilizo kwenye kifaa hiki zinabaki hapa.</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Delete account?</source>
+        <translation>Ufute akaunti?</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Your account, your cloud backup and the reports you sent are deleted from our servers for good. This can&apos;t be undone.
+
+The sets on this device stay here.</source>
+        <translation>Akaunti yako, nakala yako ya wingu na ripoti ulizotuma zitafutwa kabisa kwenye seva zetu. Hatua hii haiwezi kutenduliwa.
+
+Seti zilizo kwenye kifaa hiki zinabaki hapa.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Delete</source>
+        <translation>Futa</translation>
+    </message>
+</context>
+<context>
     <name>AiContentNotice</name>
     <message>
         <location filename="../AiContentNotice.qml" line="+33"/>
@@ -223,7 +286,7 @@
         <translation>Nakala rudufu ya wingu</translation>
     </message>
     <message>
-        <location line="+46"/>
+        <location line="+22"/>
         <source>Your sets, photos and recordings are saved to the cloud under your Google account. After reinstalling the app or on a new phone, they&apos;re added back automatically when you sign in.</source>
         <translation>Seti, picha na rekodi zako huhifadhiwa kwenye wingu chini ya akaunti yako ya Google. Baada ya kusakinisha upya programu au kwenye simu mpya, huongezwa tena kiotomatiki unapoingia.</translation>
     </message>
@@ -288,12 +351,7 @@
         <translation>Funga</translation>
     </message>
     <message>
-        <location line="+36"/>
-        <source>Cancel</source>
-        <translation>Ghairi</translation>
-    </message>
-    <message>
-        <location line="+32"/>
+        <location line="+12"/>
         <source>Delete cloud backup?</source>
         <translation>Ungependa kufuta nakala rudufu ya wingu?</translation>
     </message>
@@ -306,6 +364,14 @@
         <location line="+2"/>
         <source>Delete</source>
         <translation>Futa</translation>
+    </message>
+</context>
+<context>
+    <name>ConfirmDialog</name>
+    <message>
+        <location filename="../ConfirmDialog.qml" line="+31"/>
+        <source>Cancel</source>
+        <translation>Ghairi</translation>
     </message>
 </context>
 <context>
@@ -1007,7 +1073,7 @@
 <context>
     <name>FirebaseAiHelper</name>
     <message>
-        <location filename="../src/firebaseAiHelper.cpp" line="+155"/>
+        <location filename="../src/firebaseAiHelper.cpp" line="+158"/>
         <source>This topic can&apos;t be generated. The AI only creates content suitable for all ages — sexual, profane or offensive topics aren&apos;t supported. Please try a different topic.</source>
         <translation>Mada hii haiwezi kuundwa. AI huunda maudhui yanayofaa rika zote pekee — mada za ngono, matusi au za kuudhi hazitumiki. Tafadhali jaribu mada nyingine.</translation>
     </message>
@@ -1029,30 +1095,30 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+100"/>
+        <location line="+108"/>
         <location line="+128"/>
         <source>Enter a theme first.</source>
         <translation>Weka mada kwanza.</translation>
     </message>
     <message>
-        <location line="-226"/>
+        <location line="-234"/>
         <source>The theme is too long (max %1 characters).</source>
         <translation>Mada ni ndefu mno (kiwango cha juu ni herufi %1).</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+228"/>
+        <location line="+236"/>
         <source>Set at least one question type above zero.</source>
         <translation>Weka angalau aina moja ya swali juu ya sifuri.</translation>
     </message>
     <message>
-        <location line="-226"/>
-        <location line="+58"/>
+        <location line="-234"/>
+        <location line="+66"/>
         <source>Your session expired — please sign in again.</source>
         <translation>Muda wa kipindi chako umeisha — tafadhali ingia tena.</translation>
     </message>
     <message>
-        <location line="-54"/>
+        <location line="-62"/>
         <source>The AI took too long to answer. Please try again.</source>
         <translation>AI ilichukua muda mrefu mno kujibu. Tafadhali jaribu tena.</translation>
     </message>
@@ -1063,14 +1129,15 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+55"/>
+        <location line="+63"/>
         <location line="+94"/>
         <location line="+148"/>
+        <location line="+90"/>
         <source>Something went wrong. Please try again.</source>
         <translation>Hitilafu imetokea. Tafadhali jaribu tena.</translation>
     </message>
     <message>
-        <location line="-273"/>
+        <location line="-363"/>
         <source>Not signed in.</source>
         <translation>Hujaingia.</translation>
     </message>
@@ -1169,7 +1236,7 @@
 <context>
     <name>GoogleSignInHelper</name>
     <message>
-        <location filename="../src/googleSignInHelper.cpp" line="+144"/>
+        <location filename="../src/googleSignInHelper.cpp" line="+148"/>
         <source>Sign-in response failed a security check — please try again.</source>
         <translation>Jibu la kuingia limeshindwa ukaguzi wa usalama — tafadhali jaribu tena.</translation>
     </message>
@@ -1260,7 +1327,12 @@
         <translation>Nakala rudufu ya wingu imesimamishwa: seti zako zinahitaji MB %1, kikomo ni MB %2.</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+13"/>
+        <source>Your account and its data were deleted.</source>
+        <translation>Akaunti yako na data yake zimefutwa.</translation>
+    </message>
+    <message>
+        <location line="+30"/>
         <source>Restoring your sets from the cloud backup… %1 of %2 files</source>
         <translation>Inarejesha seti zako kutoka kwenye nakala rudufu ya wingu… faili %1 kati ya %2</translation>
     </message>
@@ -1501,7 +1573,7 @@
 <context>
     <name>SetDirMenu</name>
     <message>
-        <location filename="../SetDirMenu.qml" line="+116"/>
+        <location filename="../SetDirMenu.qml" line="+117"/>
         <location line="+67"/>
         <source>Overwrite word set?</source>
         <translation>Andika upya seti ya maneno?</translation>
@@ -1574,18 +1646,18 @@
     </message>
     <message>
         <location line="+22"/>
-        <location line="+336"/>
+        <location line="+362"/>
         <source>Rename</source>
         <translation>Badilisha Jina</translation>
     </message>
     <message>
-        <location line="-288"/>
+        <location line="-314"/>
         <source>Your word sets</source>
         <translation>Seti zako za maneno</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location line="+509"/>
+        <location line="+535"/>
         <source>Library</source>
         <translation>Maktaba</translation>
     </message>
@@ -1661,12 +1733,12 @@ Gusa + Unda ili kuongeza seti ya maneno au maktaba.</translation>
         <translation>+ Unda</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+27"/>
         <source>Interface Language</source>
         <translation>Lugha ya Kiolesura</translation>
     </message>
     <message>
-        <location line="-687"/>
+        <location line="-717"/>
         <source>Cancel</source>
         <translation>Ghairi</translation>
     </message>

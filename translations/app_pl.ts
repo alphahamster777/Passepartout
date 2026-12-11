@@ -63,6 +63,69 @@
     </message>
 </context>
 <context>
+    <name>AccountPopup</name>
+    <message>
+        <location filename="../AccountPopup.qml" line="+12"/>
+        <source>Account</source>
+        <translation>Konto</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Signed in as</source>
+        <translation>Zalogowano jako</translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>Deleting your account…</source>
+        <translation>Usuwanie konta…</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <location line="+35"/>
+        <source>Log out</source>
+        <translation>Wyloguj się</translation>
+    </message>
+    <message>
+        <location line="-29"/>
+        <source>Delete account</source>
+        <translation>Usuń konto</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Close</source>
+        <translation>Zamknij</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Log out?</source>
+        <translation>Wylogować się?</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>You&apos;ll need to sign in again to use the app. The sets on this device stay here.</source>
+        <translation>Aby korzystać z aplikacji, trzeba będzie zalogować się ponownie. Zestawy na tym urządzeniu zostaną.</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Delete account?</source>
+        <translation>Usunąć konto?</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Your account, your cloud backup and the reports you sent are deleted from our servers for good. This can&apos;t be undone.
+
+The sets on this device stay here.</source>
+        <translation>Twoje konto, kopia zapasowa w chmurze i wysłane przez Ciebie zgłoszenia zostaną trwale usunięte z naszych serwerów. Tej operacji nie można cofnąć.
+
+Zestawy na tym urządzeniu zostaną.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Delete</source>
+        <translation>Usuń</translation>
+    </message>
+</context>
+<context>
     <name>AiContentNotice</name>
     <message>
         <location filename="../AiContentNotice.qml" line="+33"/>
@@ -223,7 +286,7 @@
         <translation>Kopia zapasowa w chmurze</translation>
     </message>
     <message>
-        <location line="+46"/>
+        <location line="+22"/>
         <source>Your sets, photos and recordings are saved to the cloud under your Google account. After reinstalling the app or on a new phone, they&apos;re added back automatically when you sign in.</source>
         <translation>Twoje zestawy, zdjęcia i nagrania są zapisywane w chmurze na Twoim koncie Google. Po ponownej instalacji aplikacji lub na nowym telefonie zostaną automatycznie przywrócone, gdy się zalogujesz.</translation>
     </message>
@@ -288,12 +351,7 @@
         <translation>Zamknij</translation>
     </message>
     <message>
-        <location line="+36"/>
-        <source>Cancel</source>
-        <translation>Anuluj</translation>
-    </message>
-    <message>
-        <location line="+32"/>
+        <location line="+12"/>
         <source>Delete cloud backup?</source>
         <translation>Usunąć kopię zapasową w chmurze?</translation>
     </message>
@@ -306,6 +364,14 @@
         <location line="+2"/>
         <source>Delete</source>
         <translation>Usuń</translation>
+    </message>
+</context>
+<context>
+    <name>ConfirmDialog</name>
+    <message>
+        <location filename="../ConfirmDialog.qml" line="+31"/>
+        <source>Cancel</source>
+        <translation>Anuluj</translation>
     </message>
 </context>
 <context>
@@ -1007,7 +1073,7 @@
 <context>
     <name>FirebaseAiHelper</name>
     <message>
-        <location filename="../src/firebaseAiHelper.cpp" line="+155"/>
+        <location filename="../src/firebaseAiHelper.cpp" line="+158"/>
         <source>This topic can&apos;t be generated. The AI only creates content suitable for all ages — sexual, profane or offensive topics aren&apos;t supported. Please try a different topic.</source>
         <translation>Na ten temat nie można wygenerować treści. AI tworzy tylko treści odpowiednie dla każdego wieku — tematy seksualne, wulgarne lub obraźliwe nie są obsługiwane. Spróbuj innego tematu.</translation>
     </message>
@@ -1029,30 +1095,30 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+100"/>
+        <location line="+108"/>
         <location line="+128"/>
         <source>Enter a theme first.</source>
         <translation>Najpierw wpisz temat.</translation>
     </message>
     <message>
-        <location line="-226"/>
+        <location line="-234"/>
         <source>The theme is too long (max %1 characters).</source>
         <translation>Temat jest za długi (maks. %1 znaków).</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+228"/>
+        <location line="+236"/>
         <source>Set at least one question type above zero.</source>
         <translation>Ustaw co najmniej jeden typ pytań powyżej zera.</translation>
     </message>
     <message>
-        <location line="-226"/>
-        <location line="+58"/>
+        <location line="-234"/>
+        <location line="+66"/>
         <source>Your session expired — please sign in again.</source>
         <translation>Twoja sesja wygasła — zaloguj się ponownie.</translation>
     </message>
     <message>
-        <location line="-54"/>
+        <location line="-62"/>
         <source>The AI took too long to answer. Please try again.</source>
         <translation>SI zbyt długo nie odpowiadała. Spróbuj ponownie.</translation>
     </message>
@@ -1063,14 +1129,15 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+55"/>
+        <location line="+63"/>
         <location line="+94"/>
         <location line="+148"/>
+        <location line="+90"/>
         <source>Something went wrong. Please try again.</source>
         <translation>Coś poszło nie tak. Spróbuj ponownie.</translation>
     </message>
     <message>
-        <location line="-273"/>
+        <location line="-363"/>
         <source>Not signed in.</source>
         <translation>Nie zalogowano.</translation>
     </message>
@@ -1169,7 +1236,7 @@
 <context>
     <name>GoogleSignInHelper</name>
     <message>
-        <location filename="../src/googleSignInHelper.cpp" line="+144"/>
+        <location filename="../src/googleSignInHelper.cpp" line="+148"/>
         <source>Sign-in response failed a security check — please try again.</source>
         <translation>Odpowiedź logowania nie przeszła kontroli bezpieczeństwa — spróbuj ponownie.</translation>
     </message>
@@ -1261,7 +1328,12 @@
         <translation>Kopia zapasowa w chmurze wstrzymana: Twoje zestawy potrzebują %1 MB, a limit wynosi %2 MB.</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+13"/>
+        <source>Your account and its data were deleted.</source>
+        <translation>Twoje konto i jego dane zostały usunięte.</translation>
+    </message>
+    <message>
+        <location line="+30"/>
         <source>Restoring your sets from the cloud backup… %1 of %2 files</source>
         <translation>Przywracanie zestawów z kopii w chmurze… %1 z %2 plików</translation>
     </message>
@@ -1502,7 +1574,7 @@
 <context>
     <name>SetDirMenu</name>
     <message>
-        <location filename="../SetDirMenu.qml" line="+116"/>
+        <location filename="../SetDirMenu.qml" line="+117"/>
         <location line="+67"/>
         <source>Overwrite word set?</source>
         <translation>Nadpisać zestaw słów?</translation>
@@ -1575,18 +1647,18 @@
     </message>
     <message>
         <location line="+22"/>
-        <location line="+336"/>
+        <location line="+362"/>
         <source>Rename</source>
         <translation>Zmień nazwę</translation>
     </message>
     <message>
-        <location line="-288"/>
+        <location line="-314"/>
         <source>Your word sets</source>
         <translation>Twoje zestawy słów</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location line="+509"/>
+        <location line="+535"/>
         <source>Library</source>
         <translation>Biblioteka</translation>
     </message>
@@ -1662,12 +1734,12 @@ Dotknij + Utwórz, aby dodać zestaw słów lub bibliotekę.</translation>
         <translation>+ Utwórz</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+27"/>
         <source>Interface Language</source>
         <translation>Język interfejsu</translation>
     </message>
     <message>
-        <location line="-687"/>
+        <location line="-717"/>
         <source>Cancel</source>
         <translation>Anuluj</translation>
     </message>

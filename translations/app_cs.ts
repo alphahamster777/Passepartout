@@ -63,6 +63,69 @@
     </message>
 </context>
 <context>
+    <name>AccountPopup</name>
+    <message>
+        <location filename="../AccountPopup.qml" line="+12"/>
+        <source>Account</source>
+        <translation>Účet</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Signed in as</source>
+        <translation>Přihlášeno jako</translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>Deleting your account…</source>
+        <translation>Mazání účtu…</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <location line="+35"/>
+        <source>Log out</source>
+        <translation>Odhlásit se</translation>
+    </message>
+    <message>
+        <location line="-29"/>
+        <source>Delete account</source>
+        <translation>Smazat účet</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Close</source>
+        <translation>Zavřít</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Log out?</source>
+        <translation>Odhlásit se?</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>You&apos;ll need to sign in again to use the app. The sets on this device stay here.</source>
+        <translation>Pro používání aplikace se budete muset znovu přihlásit. Sady v tomto zařízení zůstanou.</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Delete account?</source>
+        <translation>Smazat účet?</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Your account, your cloud backup and the reports you sent are deleted from our servers for good. This can&apos;t be undone.
+
+The sets on this device stay here.</source>
+        <translation>Váš účet, záloha v cloudu a nahlášení, která jste odeslali, budou z našich serverů trvale smazány. Tuto akci nelze vrátit.
+
+Sady v tomto zařízení zůstanou.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Delete</source>
+        <translation>Odstranit</translation>
+    </message>
+</context>
+<context>
     <name>AiContentNotice</name>
     <message>
         <location filename="../AiContentNotice.qml" line="+33"/>
@@ -223,7 +286,7 @@
         <translation>Záloha v cloudu</translation>
     </message>
     <message>
-        <location line="+46"/>
+        <location line="+22"/>
         <source>Your sets, photos and recordings are saved to the cloud under your Google account. After reinstalling the app or on a new phone, they&apos;re added back automatically when you sign in.</source>
         <translation>Vaše sady, fotky a nahrávky se ukládají do cloudu pod vaším účtem Google. Po přeinstalování aplikace nebo na novém telefonu se po přihlášení automaticky přidají zpět.</translation>
     </message>
@@ -288,12 +351,7 @@
         <translation>Zavřít</translation>
     </message>
     <message>
-        <location line="+36"/>
-        <source>Cancel</source>
-        <translation>Zrušit</translation>
-    </message>
-    <message>
-        <location line="+32"/>
+        <location line="+12"/>
         <source>Delete cloud backup?</source>
         <translation>Smazat zálohu v cloudu?</translation>
     </message>
@@ -306,6 +364,14 @@
         <location line="+2"/>
         <source>Delete</source>
         <translation>Odstranit</translation>
+    </message>
+</context>
+<context>
+    <name>ConfirmDialog</name>
+    <message>
+        <location filename="../ConfirmDialog.qml" line="+31"/>
+        <source>Cancel</source>
+        <translation>Zrušit</translation>
     </message>
 </context>
 <context>
@@ -1007,7 +1073,7 @@
 <context>
     <name>FirebaseAiHelper</name>
     <message>
-        <location filename="../src/firebaseAiHelper.cpp" line="+155"/>
+        <location filename="../src/firebaseAiHelper.cpp" line="+158"/>
         <source>This topic can&apos;t be generated. The AI only creates content suitable for all ages — sexual, profane or offensive topics aren&apos;t supported. Please try a different topic.</source>
         <translation>Toto téma nelze vygenerovat. AI vytváří pouze obsah vhodný pro všechny věkové kategorie — sexuální, vulgární nebo urážlivá témata nejsou podporována. Zkuste prosím jiné téma.</translation>
     </message>
@@ -1029,30 +1095,30 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+100"/>
+        <location line="+108"/>
         <location line="+128"/>
         <source>Enter a theme first.</source>
         <translation>Nejprve zadejte téma.</translation>
     </message>
     <message>
-        <location line="-226"/>
+        <location line="-234"/>
         <source>The theme is too long (max %1 characters).</source>
         <translation>Téma je příliš dlouhé (max. %1 znaků).</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+228"/>
+        <location line="+236"/>
         <source>Set at least one question type above zero.</source>
         <translation>Nastavte alespoň jeden typ otázek na hodnotu větší než nula.</translation>
     </message>
     <message>
-        <location line="-226"/>
-        <location line="+58"/>
+        <location line="-234"/>
+        <location line="+66"/>
         <source>Your session expired — please sign in again.</source>
         <translation>Vaše relace vypršela — přihlaste se prosím znovu.</translation>
     </message>
     <message>
-        <location line="-54"/>
+        <location line="-62"/>
         <source>The AI took too long to answer. Please try again.</source>
         <translation>Odpověď AI trvala příliš dlouho. Zkuste to znovu.</translation>
     </message>
@@ -1063,14 +1129,15 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+55"/>
+        <location line="+63"/>
         <location line="+94"/>
         <location line="+148"/>
+        <location line="+90"/>
         <source>Something went wrong. Please try again.</source>
         <translation>Něco se pokazilo. Zkuste to prosím znovu.</translation>
     </message>
     <message>
-        <location line="-273"/>
+        <location line="-363"/>
         <source>Not signed in.</source>
         <translation>Nejste přihlášeni.</translation>
     </message>
@@ -1169,7 +1236,7 @@
 <context>
     <name>GoogleSignInHelper</name>
     <message>
-        <location filename="../src/googleSignInHelper.cpp" line="+144"/>
+        <location filename="../src/googleSignInHelper.cpp" line="+148"/>
         <source>Sign-in response failed a security check — please try again.</source>
         <translation>Odpověď při přihlášení neprošla bezpečnostní kontrolou — zkuste to prosím znovu.</translation>
     </message>
@@ -1261,7 +1328,12 @@
         <translation>Zálohování do cloudu zastaveno: vaše sady potřebují %1 MB, limit je %2 MB.</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+13"/>
+        <source>Your account and its data were deleted.</source>
+        <translation>Váš účet a jeho data byly smazány.</translation>
+    </message>
+    <message>
+        <location line="+30"/>
         <source>Restoring your sets from the cloud backup… %1 of %2 files</source>
         <translation>Obnovování sad ze zálohy v cloudu… %1 z %2 souborů</translation>
     </message>
@@ -1502,7 +1574,7 @@
 <context>
     <name>SetDirMenu</name>
     <message>
-        <location filename="../SetDirMenu.qml" line="+116"/>
+        <location filename="../SetDirMenu.qml" line="+117"/>
         <location line="+67"/>
         <source>Overwrite word set?</source>
         <translation>Přepsat sadu slov?</translation>
@@ -1575,18 +1647,18 @@
     </message>
     <message>
         <location line="+22"/>
-        <location line="+336"/>
+        <location line="+362"/>
         <source>Rename</source>
         <translation>Přejmenovat</translation>
     </message>
     <message>
-        <location line="-288"/>
+        <location line="-314"/>
         <source>Your word sets</source>
         <translation>Vaše sady slov</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location line="+509"/>
+        <location line="+535"/>
         <source>Library</source>
         <translation>Knihovna</translation>
     </message>
@@ -1662,12 +1734,12 @@ Klepněte na + Vytvořit pro přidání sady slov nebo knihovny.</translation>
         <translation>+ Vytvořit</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+27"/>
         <source>Interface Language</source>
         <translation>Jazyk rozhraní</translation>
     </message>
     <message>
-        <location line="-687"/>
+        <location line="-717"/>
         <source>Cancel</source>
         <translation>Zrušit</translation>
     </message>

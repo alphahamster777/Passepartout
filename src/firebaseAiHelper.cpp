@@ -29,6 +29,9 @@ constexpr auto kRuleFunctionUrl = "https://europe-west1-passepartout-ca98f.cloud
 
 // Reporting isn't quota-bound, so both tiers share one function.
 constexpr auto kReportFunctionUrl = "https://europe-west1-passepartout-ca98f.cloudfunctions.net/report_ai_content";
+constexpr auto kDeleteAccountFunctionUrl = "https://europe-west1-passepartout-ca98f.cloudfunctions.net/delete_account";
+// Above delete_account's timeout_sec in functions/main.py (120 s).
+constexpr int kDeleteAccountTimeoutMs = 125000;
 // Above RULE_FUNCTION_TIMEOUT_SEC in functions/main.py (120 s).
 constexpr int kRuleRequestTimeoutMs = 125000;
 
@@ -179,15 +182,23 @@ QString FirebaseAiHelper::userMessageFor(QNetworkReply* reply, int status, const
     return tr("Something went wrong. Please try again.");
 }
 
-QString FirebaseAiHelper::uid() const {
+QJsonObject FirebaseAiHelper::idTokenClaims() const {
     const QList<QByteArray> parts = m_idToken.toLatin1().split('.');
     if (parts.size() < 2)
         return {};
     const QByteArray json = QByteArray::fromBase64(parts.at(1),
         QByteArray::Base64UrlEncoding | QByteArray::OmitTrailingEquals);
-    const QJsonObject claims = QJsonDocument::fromJson(json).object();
+    return QJsonDocument::fromJson(json).object();
+}
+
+QString FirebaseAiHelper::uid() const {
+    const QJsonObject claims = idTokenClaims();
     const QString userId = claims[QStringLiteral("user_id")].toString();
     return userId.isEmpty() ? claims[QStringLiteral("sub")].toString() : userId;
+}
+
+QString FirebaseAiHelper::email() const {
+    return idTokenClaims()[QStringLiteral("email")].toString();
 }
 
 void FirebaseAiHelper::ensureSignedIn(std::function<void(bool, const QString&)> onReady) {
@@ -528,6 +539,48 @@ void FirebaseAiHelper::reportContent(const QString& kind, const QString& theme, 
                 return;
             }
             emit reportSent();
+        });
+    });
+}
+
+void FirebaseAiHelper::deleteAccount() {
+    if (m_deletingAccount)
+        return;
+    m_deletingAccount = true;
+    emit deletingAccountChanged();
+
+    ensureSignedIn([this](bool ok, const QString& idTokenOrError) {
+        if (!ok) {
+            m_deletingAccount = false;
+            emit deletingAccountChanged();
+            emit accountDeletionFailed(idTokenOrError);
+            return;
+        }
+        QNetworkRequest req{QUrl(QLatin1String(kDeleteAccountFunctionUrl))};
+        req.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/json"));
+        req.setRawHeader("Authorization", "Bearer " + idTokenOrError.toUtf8());
+        req.setTransferTimeout(kDeleteAccountTimeoutMs);
+
+        auto* reply = m_nam->post(req, QByteArrayLiteral("{}"));
+        connect(reply, &QNetworkReply::finished, this, [this, reply]() {
+            reply->deleteLater();
+            m_deletingAccount = false;
+            emit deletingAccountChanged();
+
+            const int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+            if (reply->error() != QNetworkReply::NoError || status != 200) {
+                const auto payload = QJsonDocument::fromJson(reply->readAll()).object();
+                if (!payload.isEmpty())
+                    qWarning() << "Account deletion failed:" << status << payload[QStringLiteral("error")].toString();
+                // userMessageFor's timeout text is about the AI.
+                emit accountDeletionFailed(reply->error() == QNetworkReply::TimeoutError
+                                               ? tr("Something went wrong. Please try again.")
+                                               : userMessageFor(reply, status, payload));
+                return;
+            }
+            // The server no longer knows this account; nothing to keep.
+            signOut();
+            emit accountDeleted();
         });
     });
 }

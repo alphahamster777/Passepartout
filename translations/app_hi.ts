@@ -63,6 +63,69 @@
     </message>
 </context>
 <context>
+    <name>AccountPopup</name>
+    <message>
+        <location filename="../AccountPopup.qml" line="+12"/>
+        <source>Account</source>
+        <translation>खाता</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Signed in as</source>
+        <translation>इस रूप में साइन इन हैं</translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>Deleting your account…</source>
+        <translation>आपका खाता हटाया जा रहा है…</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <location line="+35"/>
+        <source>Log out</source>
+        <translation>लॉग आउट</translation>
+    </message>
+    <message>
+        <location line="-29"/>
+        <source>Delete account</source>
+        <translation>खाता हटाएँ</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Close</source>
+        <translation>बंद करें</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Log out?</source>
+        <translation>लॉग आउट करें?</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>You&apos;ll need to sign in again to use the app. The sets on this device stay here.</source>
+        <translation>ऐप इस्तेमाल करने के लिए आपको फिर से साइन इन करना होगा। इस डिवाइस के सेट यहीं रहेंगे।</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Delete account?</source>
+        <translation>खाता हटाएँ?</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Your account, your cloud backup and the reports you sent are deleted from our servers for good. This can&apos;t be undone.
+
+The sets on this device stay here.</source>
+        <translation>आपका खाता, आपका क्लाउड बैकअप और आपकी भेजी गई रिपोर्टें हमारे सर्वर से हमेशा के लिए हटा दी जाएँगी। इसे पूर्ववत नहीं किया जा सकता।
+
+इस डिवाइस के सेट यहीं रहेंगे।</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Delete</source>
+        <translation>हटाएँ</translation>
+    </message>
+</context>
+<context>
     <name>AiContentNotice</name>
     <message>
         <location filename="../AiContentNotice.qml" line="+33"/>
@@ -223,7 +286,7 @@
         <translation>क्लाउड बैकअप</translation>
     </message>
     <message>
-        <location line="+46"/>
+        <location line="+22"/>
         <source>Your sets, photos and recordings are saved to the cloud under your Google account. After reinstalling the app or on a new phone, they&apos;re added back automatically when you sign in.</source>
         <translation>आपके सेट, फ़ोटो और रिकॉर्डिंग आपके Google खाते के तहत क्लाउड में सहेजे जाते हैं। ऐप दोबारा इंस्टॉल करने के बाद या नए फ़ोन पर, साइन इन करते ही वे अपने आप वापस जुड़ जाते हैं।</translation>
     </message>
@@ -288,12 +351,7 @@
         <translation>बंद करें</translation>
     </message>
     <message>
-        <location line="+36"/>
-        <source>Cancel</source>
-        <translation>रद्द करें</translation>
-    </message>
-    <message>
-        <location line="+32"/>
+        <location line="+12"/>
         <source>Delete cloud backup?</source>
         <translation>क्लाउड बैकअप हटाएँ?</translation>
     </message>
@@ -306,6 +364,14 @@
         <location line="+2"/>
         <source>Delete</source>
         <translation>हटाएँ</translation>
+    </message>
+</context>
+<context>
+    <name>ConfirmDialog</name>
+    <message>
+        <location filename="../ConfirmDialog.qml" line="+31"/>
+        <source>Cancel</source>
+        <translation>रद्द करें</translation>
     </message>
 </context>
 <context>
@@ -1007,7 +1073,7 @@
 <context>
     <name>FirebaseAiHelper</name>
     <message>
-        <location filename="../src/firebaseAiHelper.cpp" line="+155"/>
+        <location filename="../src/firebaseAiHelper.cpp" line="+158"/>
         <source>This topic can&apos;t be generated. The AI only creates content suitable for all ages — sexual, profane or offensive topics aren&apos;t supported. Please try a different topic.</source>
         <translation>यह विषय नहीं बनाया जा सकता। एआई केवल सभी उम्र के लिए उपयुक्त सामग्री बनाता है — यौन, अभद्र या आपत्तिजनक विषय समर्थित नहीं हैं। कृपया कोई दूसरा विषय आज़माएँ।</translation>
     </message>
@@ -1029,30 +1095,30 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+100"/>
+        <location line="+108"/>
         <location line="+128"/>
         <source>Enter a theme first.</source>
         <translation>पहले एक विषय दर्ज करें।</translation>
     </message>
     <message>
-        <location line="-226"/>
+        <location line="-234"/>
         <source>The theme is too long (max %1 characters).</source>
         <translation>विषय बहुत लंबा है (अधिकतम %1 अक्षर)।</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+228"/>
+        <location line="+236"/>
         <source>Set at least one question type above zero.</source>
         <translation>कम से कम एक प्रश्न प्रकार को शून्य से ऊपर सेट करें।</translation>
     </message>
     <message>
-        <location line="-226"/>
-        <location line="+58"/>
+        <location line="-234"/>
+        <location line="+66"/>
         <source>Your session expired — please sign in again.</source>
         <translation>आपका सत्र समाप्त हो गया — कृपया फिर से साइन इन करें।</translation>
     </message>
     <message>
-        <location line="-54"/>
+        <location line="-62"/>
         <source>The AI took too long to answer. Please try again.</source>
         <translation>AI को जवाब देने में बहुत देर लगी। कृपया फिर से कोशिश करें।</translation>
     </message>
@@ -1063,14 +1129,15 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+55"/>
+        <location line="+63"/>
         <location line="+94"/>
         <location line="+148"/>
+        <location line="+90"/>
         <source>Something went wrong. Please try again.</source>
         <translation>कुछ गलत हो गया। कृपया फिर से कोशिश करें।</translation>
     </message>
     <message>
-        <location line="-273"/>
+        <location line="-363"/>
         <source>Not signed in.</source>
         <translation>साइन इन नहीं है।</translation>
     </message>
@@ -1169,7 +1236,7 @@
 <context>
     <name>GoogleSignInHelper</name>
     <message>
-        <location filename="../src/googleSignInHelper.cpp" line="+144"/>
+        <location filename="../src/googleSignInHelper.cpp" line="+148"/>
         <source>Sign-in response failed a security check — please try again.</source>
         <translation>साइन-इन प्रतिक्रिया सुरक्षा जाँच में विफल रही — कृपया फिर से कोशिश करें।</translation>
     </message>
@@ -1260,7 +1327,12 @@
         <translation>क्लाउड बैकअप रुक गया: आपके सेट को %1 MB चाहिए, सीमा %2 MB है।</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+13"/>
+        <source>Your account and its data were deleted.</source>
+        <translation>आपका खाता और उसका डेटा हटा दिया गया।</translation>
+    </message>
+    <message>
+        <location line="+30"/>
         <source>Restoring your sets from the cloud backup… %1 of %2 files</source>
         <translation>क्लाउड बैकअप से आपके सेट वापस लाए जा रहे हैं… %2 में से %1 फ़ाइलें</translation>
     </message>
@@ -1501,7 +1573,7 @@
 <context>
     <name>SetDirMenu</name>
     <message>
-        <location filename="../SetDirMenu.qml" line="+116"/>
+        <location filename="../SetDirMenu.qml" line="+117"/>
         <location line="+67"/>
         <source>Overwrite word set?</source>
         <translation>शब्द सेट को अधिलेखित करें?</translation>
@@ -1574,18 +1646,18 @@
     </message>
     <message>
         <location line="+22"/>
-        <location line="+336"/>
+        <location line="+362"/>
         <source>Rename</source>
         <translation>नाम बदलें</translation>
     </message>
     <message>
-        <location line="-288"/>
+        <location line="-314"/>
         <source>Your word sets</source>
         <translation>आपके शब्द सेट</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location line="+509"/>
+        <location line="+535"/>
         <source>Library</source>
         <translation>लाइब्रेरी</translation>
     </message>
@@ -1661,12 +1733,12 @@ Tap + Create to add a word set or library.</source>
         <translation>+ बनाएँ</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+27"/>
         <source>Interface Language</source>
         <translation>इंटरफ़ेस भाषा</translation>
     </message>
     <message>
-        <location line="-687"/>
+        <location line="-717"/>
         <source>Cancel</source>
         <translation>रद्द करें</translation>
     </message>

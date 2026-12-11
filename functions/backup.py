@@ -294,12 +294,16 @@ def handle_backup(req: https_fn.Request) -> https_fn.Response:
     auth_header = req.headers.get("Authorization", "")
     if not auth_header.startswith("Bearer "):
         return _error("unauthorized", "Missing bearer token", 401)
+    action = req.args.get("action", "")
+    # Writes also check that the account still exists: after delete_account
+    # (account.py), the deleted user's ID tokens stay valid for up to an
+    # hour, and a sync still in progress must not re-create the backup.
     try:
-        uid = auth.verify_id_token(auth_header[len("Bearer "):])["uid"]
+        uid = auth.verify_id_token(auth_header[len("Bearer "):],
+                                   check_revoked=action in ("begin", "put_media", "put_index"))["uid"]
     except Exception:  # noqa: BLE001
         return _error("unauthorized", "Invalid or expired token", 401)
 
-    action = req.args.get("action", "")
     db = firestore.client()
     doc_ref = db.collection("backups").document(uid)
     bucket = storage.bucket()

@@ -63,6 +63,69 @@
     </message>
 </context>
 <context>
+    <name>AccountPopup</name>
+    <message>
+        <location filename="../AccountPopup.qml" line="+12"/>
+        <source>Account</source>
+        <translation>Rekening</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Signed in as</source>
+        <translation>Aangemeld as</translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>Deleting your account…</source>
+        <translation>Jou rekening word geskrap…</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <location line="+35"/>
+        <source>Log out</source>
+        <translation>Meld af</translation>
+    </message>
+    <message>
+        <location line="-29"/>
+        <source>Delete account</source>
+        <translation>Skrap rekening</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Close</source>
+        <translation>Sluit</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Log out?</source>
+        <translation>Meld af?</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>You&apos;ll need to sign in again to use the app. The sets on this device stay here.</source>
+        <translation>Jy sal weer moet aanmeld om die app te gebruik. Die stelle op hierdie toestel bly hier.</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Delete account?</source>
+        <translation>Skrap rekening?</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Your account, your cloud backup and the reports you sent are deleted from our servers for good. This can&apos;t be undone.
+
+The sets on this device stay here.</source>
+        <translation>Jou rekening, jou wolkrugsteun en die verslae wat jy gestuur het, word permanent van ons bedieners geskrap. Dit kan nie ongedaan gemaak word nie.
+
+Die stelle op hierdie toestel bly hier.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Delete</source>
+        <translation>Verwyder</translation>
+    </message>
+</context>
+<context>
     <name>AiContentNotice</name>
     <message>
         <location filename="../AiContentNotice.qml" line="+33"/>
@@ -223,7 +286,7 @@
         <translation>Wolkrugsteun</translation>
     </message>
     <message>
-        <location line="+46"/>
+        <location line="+22"/>
         <source>Your sets, photos and recordings are saved to the cloud under your Google account. After reinstalling the app or on a new phone, they&apos;re added back automatically when you sign in.</source>
         <translation>Jou stelle, foto&apos;s en opnames word in die wolk onder jou Google-rekening gestoor. Ná &apos;n herinstallering van die app of op &apos;n nuwe foon word hulle outomaties teruggevoeg wanneer jy aanmeld.</translation>
     </message>
@@ -288,12 +351,7 @@
         <translation>Sluit</translation>
     </message>
     <message>
-        <location line="+36"/>
-        <source>Cancel</source>
-        <translation>Kanselleer</translation>
-    </message>
-    <message>
-        <location line="+32"/>
+        <location line="+12"/>
         <source>Delete cloud backup?</source>
         <translation>Vee wolkrugsteun uit?</translation>
     </message>
@@ -306,6 +364,14 @@
         <location line="+2"/>
         <source>Delete</source>
         <translation>Verwyder</translation>
+    </message>
+</context>
+<context>
+    <name>ConfirmDialog</name>
+    <message>
+        <location filename="../ConfirmDialog.qml" line="+31"/>
+        <source>Cancel</source>
+        <translation>Kanselleer</translation>
     </message>
 </context>
 <context>
@@ -1007,7 +1073,7 @@
 <context>
     <name>FirebaseAiHelper</name>
     <message>
-        <location filename="../src/firebaseAiHelper.cpp" line="+155"/>
+        <location filename="../src/firebaseAiHelper.cpp" line="+158"/>
         <source>This topic can&apos;t be generated. The AI only creates content suitable for all ages — sexual, profane or offensive topics aren&apos;t supported. Please try a different topic.</source>
         <translation>Hierdie onderwerp kan nie gegenereer word nie. Die KI skep slegs inhoud wat geskik is vir alle ouderdomme — seksuele, vloek- of aanstootlike onderwerpe word nie ondersteun nie. Probeer asseblief &apos;n ander onderwerp.</translation>
     </message>
@@ -1029,30 +1095,30 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+100"/>
+        <location line="+108"/>
         <location line="+128"/>
         <source>Enter a theme first.</source>
         <translation>Voer eers &apos;n tema in.</translation>
     </message>
     <message>
-        <location line="-226"/>
+        <location line="-234"/>
         <source>The theme is too long (max %1 characters).</source>
         <translation>Die tema is te lank (maks. %1 karakters).</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+228"/>
+        <location line="+236"/>
         <source>Set at least one question type above zero.</source>
         <translation>Stel ten minste een vraagtipe bo nul.</translation>
     </message>
     <message>
-        <location line="-226"/>
-        <location line="+58"/>
+        <location line="-234"/>
+        <location line="+66"/>
         <source>Your session expired — please sign in again.</source>
         <translation>Jou sessie het verval — meld asseblief weer aan.</translation>
     </message>
     <message>
-        <location line="-54"/>
+        <location line="-62"/>
         <source>The AI took too long to answer. Please try again.</source>
         <translation>Die KI het te lank geneem om te antwoord. Probeer asseblief weer.</translation>
     </message>
@@ -1063,14 +1129,15 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+55"/>
+        <location line="+63"/>
         <location line="+94"/>
         <location line="+148"/>
+        <location line="+90"/>
         <source>Something went wrong. Please try again.</source>
         <translation>Iets het skeefgeloop. Probeer asseblief weer.</translation>
     </message>
     <message>
-        <location line="-273"/>
+        <location line="-363"/>
         <source>Not signed in.</source>
         <translation>Nie aangemeld nie.</translation>
     </message>
@@ -1169,7 +1236,7 @@
 <context>
     <name>GoogleSignInHelper</name>
     <message>
-        <location filename="../src/googleSignInHelper.cpp" line="+144"/>
+        <location filename="../src/googleSignInHelper.cpp" line="+148"/>
         <source>Sign-in response failed a security check — please try again.</source>
         <translation>Die aanmeldantwoord het &apos;n sekuriteitskontrole gedruip — probeer asseblief weer.</translation>
     </message>
@@ -1260,7 +1327,12 @@
         <translation>Wolkrugsteun gestaak: jou stelle het %1 MB nodig, die limiet is %2 MB.</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+13"/>
+        <source>Your account and its data were deleted.</source>
+        <translation>Jou rekening en sy data is geskrap.</translation>
+    </message>
+    <message>
+        <location line="+30"/>
         <source>Restoring your sets from the cloud backup… %1 of %2 files</source>
         <translation>Stel jou stelle terug uit die wolkrugsteun… %1 van %2 lêers</translation>
     </message>
@@ -1501,7 +1573,7 @@
 <context>
     <name>SetDirMenu</name>
     <message>
-        <location filename="../SetDirMenu.qml" line="+116"/>
+        <location filename="../SetDirMenu.qml" line="+117"/>
         <location line="+67"/>
         <source>Overwrite word set?</source>
         <translation>Woordstel oorskryf?</translation>
@@ -1574,18 +1646,18 @@
     </message>
     <message>
         <location line="+22"/>
-        <location line="+336"/>
+        <location line="+362"/>
         <source>Rename</source>
         <translation>Hernoem</translation>
     </message>
     <message>
-        <location line="-288"/>
+        <location line="-314"/>
         <source>Your word sets</source>
         <translation>Jou woordstelle</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location line="+509"/>
+        <location line="+535"/>
         <source>Library</source>
         <translation>Biblioteek</translation>
     </message>
@@ -1661,12 +1733,12 @@ Tik + Skep om &apos;n woordstel of biblioteek by te voeg.</translation>
         <translation>+ Skep</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+27"/>
         <source>Interface Language</source>
         <translation>Koppelvlaktaal</translation>
     </message>
     <message>
-        <location line="-687"/>
+        <location line="-717"/>
         <source>Cancel</source>
         <translation>Kanselleer</translation>
     </message>

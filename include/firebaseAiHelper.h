@@ -69,6 +69,11 @@ class FirebaseAiHelper : public QObject {
     // True while a reportContent() request is in flight.
     Q_PROPERTY(bool reporting READ isReporting NOTIFY reportingChanged)
 
+    // The signed-in Google account's email address, "" when signed out.
+    Q_PROPERTY(QString email READ email NOTIFY signedInChanged)
+    // True while a deleteAccount() request is in flight.
+    Q_PROPERTY(bool deletingAccount READ isDeletingAccount NOTIFY deletingAccountChanged)
+
 public:
     explicit FirebaseAiHelper(QObject* parent = nullptr);
 
@@ -83,6 +88,8 @@ public:
     int ruleMonthlyLimit() const { return m_ruleMonthlyLimit; }
     QString ruleResetAt() const { return m_ruleResetAt; }
     bool isReporting() const { return m_reporting; }
+    QString email() const;
+    bool isDeletingAccount() const { return m_deletingAccount; }
 
     Q_INVOKABLE void generateWordSet(const QString& theme, int fromLanguageId,
                                       int toLanguageId, int wordCount);
@@ -138,6 +145,12 @@ public:
     // being used); good enough for "switch accounts" on this device.
     Q_INVOKABLE void signOut();
 
+    // Deletes the account and everything stored for it on the server (the
+    // delete_account Cloud Function, functions/account.py), then signs out.
+    // Sets on this device are kept. Emits accountDeleted or
+    // accountDeletionFailed.
+    Q_INVOKABLE void deleteAccount();
+
     // Reuses a still-valid ID token, or refreshes an expired one — calls
     // `onReady` with (true, idToken), or (false, "not signed in"/an error)
     // if there's no session at all or the refresh fails. Public so other
@@ -172,6 +185,10 @@ signals:
     void reportSent();
     void reportFailed(const QString& error);
 
+    void deletingAccountChanged();
+    void accountDeleted();
+    void accountDeletionFailed(const QString& error);
+
 private:
     void setGenerating(bool value);
     void setRuleGenerating(bool value);
@@ -179,6 +196,8 @@ private:
     void refreshIdToken(std::function<void(bool ok, const QString& idTokenOrError)> onReady);
     void storeAuthResponse(const QJsonObject& obj, bool isRefreshResponse);
     void applyQuota(const QJsonObject& payload);
+    // The cached ID token's payload (its claims); empty when signed out.
+    QJsonObject idTokenClaims() const;
     // The translated, user-facing message for a failed Cloud Function call
     // — maps the server's "code" (or failing that, the HTTP status) to one
     // of a small set of tr() strings. See the .cpp for the mapping.
@@ -214,6 +233,7 @@ private:
     bool m_ruleGenerating = false;
 
     bool m_reporting = false;
+    bool m_deletingAccount = false;
 
     int m_ruleRemaining = -1;
     int m_ruleMonthlyLimit = -1;

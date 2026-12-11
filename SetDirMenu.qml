@@ -8,6 +8,7 @@ import LanguageHelper
 import ShareHelper
 import RecSetManager
 import CloudBackup
+import FirebaseAiHelper
 
 Page {
     id: page
@@ -431,6 +432,32 @@ Page {
                     color: "#95a5a6"
                     Layout.alignment: Qt.AlignHCenter
                 }
+            }
+
+            // Account (AccountPopup.qml): log out or delete the account.
+            // A circle with the account's initial, like Google's avatars.
+            ToolButton {
+                anchors { left: parent.left; verticalCenter: parent.verticalCenter; leftMargin: 4 }
+                visible: page.folderPath === ""
+                contentItem: Item {
+                    implicitWidth: 30; implicitHeight: 30
+                    Rectangle {
+                        anchors.fill: parent
+                        radius: width / 2
+                        color: "transparent"
+                        border.color: "white"
+                        border.width: 2
+                    }
+                    Label {
+                        anchors.centerIn: parent
+                        text: FirebaseAiHelper.email !== "" ? FirebaseAiHelper.email.charAt(0).toUpperCase() : "?"
+                        font.pixelSize: 15
+                        font.bold: true
+                        color: "white"
+                    }
+                }
+                background: Item {}
+                onClicked: accountPopup.open()
             }
 
             RowLayout {
@@ -973,6 +1000,10 @@ Page {
     // interface language is exactly the person who may not read English yet.
     CloudBackupPopup {
         id: cloudBackupPopup
+    }
+
+    AccountPopup {
+        id: accountPopup
     }
 
     LanguagePickerPopup {

@@ -1025,15 +1025,29 @@ ApplicationWindow {
             }
         }
 
+        // Shown over the sign-in screen that comes back after deleting the
+        // account (AccountPopup.qml).
+        Connections {
+            target: FirebaseAiHelper
+            function onAccountDeleted() {
+                rootScope.backupMessageOk = true
+                rootScope.backupMessage = qsTr("Your account and its data were deleted.")
+                backupMessageClearTimer.restart()
+            }
+        }
+
         Timer {
             id: backupMessageClearTimer
             interval: rootScope.backupMessageOk ? 5000 : 10000
             onTriggered: rootScope.backupMessage = ""
         }
 
+        // Both banners read the safe area of rootScope (which fills the
+        // window), not their own: their own changes when topMargin moves
+        // them, which is a binding loop (see Qt's SafeArea docs).
         Rectangle {
             id: backupBanner
-            anchors { top: parent.top; left: parent.left; right: parent.right; topMargin: SafeArea.margins.top }
+            anchors { top: parent.top; left: parent.left; right: parent.right; topMargin: rootScope.SafeArea.margins.top }
             height: CloudBackup.restoring || rootScope.backupMessage !== "" ? backupBannerLabel.implicitHeight + 20 : 0
             visible: height > 0
             clip: true
@@ -1070,7 +1084,7 @@ ApplicationWindow {
         // detection-failed from read-failed.
         Rectangle {
             id: shareErrorBanner
-            anchors { top: parent.top; left: parent.left; right: parent.right; topMargin: SafeArea.margins.top }
+            anchors { top: parent.top; left: parent.left; right: parent.right; topMargin: rootScope.SafeArea.margins.top }
             height: rootScope.shareErrorMessage !== "" ? shareErrorLabel.implicitHeight + 20 : 0
             visible: height > 0
             clip: true

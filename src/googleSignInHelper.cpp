@@ -81,6 +81,10 @@ void GoogleSignInHelper::beginSignIn() {
     query.addQueryItem(QStringLiteral("code_challenge"), codeChallengeFor(m_pendingCodeVerifier));
     query.addQueryItem(QStringLiteral("code_challenge_method"), QStringLiteral("S256"));
     query.addQueryItem(QStringLiteral("state"), m_pendingState);
+    // Always show Google's account chooser, so that after logging out the
+    // user can sign in with a different account instead of being signed
+    // straight back in to the one the browser remembers.
+    query.addQueryItem(QStringLiteral("prompt"), QStringLiteral("select_account"));
     url.setQuery(query);
 
     // QDesktopServices::openUrl launches the system browser on every Qt

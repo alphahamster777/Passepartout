@@ -43,7 +43,9 @@ import requests
 from firebase_admin import auth, firestore, initialize_app
 from firebase_functions import https_fn, options
 
+import account
 import backup
+import quota
 
 initialize_app()
 
@@ -684,17 +686,9 @@ def _json_response(payload: dict, status: int) -> https_fn.Response:
     )
 
 
-def _month_key() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m")
-
-
 def _reset_at_iso() -> str:
-    """Midnight UTC on the 1st of next month — when the monthly doc key
-    rolls over and a fresh count starts at 0."""
-    now = datetime.now(timezone.utc)
-    if now.month == 12:
-        return datetime(now.year + 1, 1, 1, tzinfo=timezone.utc).isoformat()
-    return datetime(now.year, now.month + 1, 1, tzinfo=timezone.utc).isoformat()
+    """Midnight UTC on the 1st of next month, when a fresh count starts at 0."""
+    return quota.month_end().isoformat()
 
 
 def _handle_generate(req: https_fn.Request, monthly_limit: int) -> https_fn.Response:
@@ -708,7 +702,6 @@ def _handle_generate(req: https_fn.Request, monthly_limit: int) -> https_fn.Resp
         decoded = auth.verify_id_token(auth_header[len("Bearer "):])
     except Exception:
         return _json_response({"code": "unauthorized", "error": "Invalid or expired token"}, 401)
-    uid = decoded["uid"]
     unlimited = _is_unlimited(decoded)
     monthly_limit = _apply_pro_override(decoded, monthly_limit, PRO_MONTHLY_LIMIT)
 
@@ -716,7 +709,8 @@ def _handle_generate(req: https_fn.Request, monthly_limit: int) -> https_fn.Resp
     reset_at = _reset_at_iso()
 
     db = firestore.client()
-    usage_ref = db.collection("usage").document(uid).collection("months").document(_month_key())
+    # Per Google account, not per uid, so deleting the account doesn't reset it (see quota.py).
+    counter = quota.Counter(db, decoded, quota.WORD_SETS, os.environ[quota.SECRET_NAME])
 
     # Quota-only check (no generation, no Gemini call) — lets the app show
     # "N left this month" as soon as the dialog opens, not just after generating.
@@ -724,9 +718,7 @@ def _handle_generate(req: https_fn.Request, monthly_limit: int) -> https_fn.Resp
         if unlimited:
             remaining = -1
         else:
-            snapshot = usage_ref.get()
-            count = snapshot.get("count") if snapshot.exists else 0
-            remaining = max(0, monthly_limit - count)
+            remaining = max(0, monthly_limit - counter.count())
         return _json_response({"remaining": remaining, "limit": monthly_limit, "resetAt": reset_at}, 200)
 
     theme = str(body.get("theme", "")).strip()
@@ -750,11 +742,10 @@ def _handle_generate(req: https_fn.Request, monthly_limit: int) -> https_fn.Resp
 
         @firestore.transactional
         def check_and_increment(tx: firestore.Transaction):
-            snapshot = usage_ref.get(transaction=tx)
-            count = snapshot.get("count") if snapshot.exists else 0
+            count = counter.count(transaction=tx)
             if count >= monthly_limit:
                 return None
-            tx.set(usage_ref, {"count": count + 1, "updatedAt": firestore.SERVER_TIMESTAMP}, merge=True)
+            counter.store(tx, count + 1, firestore.SERVER_TIMESTAMP)
             return monthly_limit - (count + 1)
 
         remaining = check_and_increment(transaction)
@@ -821,25 +812,22 @@ def _handle_generate_rules(req: https_fn.Request, monthly_limit: int) -> https_f
         decoded = auth.verify_id_token(auth_header[len("Bearer "):])
     except Exception:
         return _json_response({"code": "unauthorized", "error": "Invalid or expired token"}, 401)
-    uid = decoded["uid"]
     unlimited = _is_unlimited(decoded)
     monthly_limit = _apply_pro_override(decoded, monthly_limit, RULE_PRO_MONTHLY_LIMIT)
 
     body = req.get_json(silent=True) or {}
     reset_at = _reset_at_iso()
 
-    # A separate bucket ("ruleMonths", not "months") from word-set generation
-    # above — generating rule sets doesn't consume/share that quota.
+    # A separate counter from word-set generation above — generating rule
+    # sets doesn't consume/share that quota.
     db = firestore.client()
-    usage_ref = db.collection("usage").document(uid).collection("ruleMonths").document(_month_key())
+    counter = quota.Counter(db, decoded, quota.RULE_SETS, os.environ[quota.SECRET_NAME])
 
     if bool(body.get("checkOnly", False)):
         if unlimited:
             remaining = -1
         else:
-            snapshot = usage_ref.get()
-            count = snapshot.get("count") if snapshot.exists else 0
-            remaining = max(0, monthly_limit - count)
+            remaining = max(0, monthly_limit - counter.count())
         return _json_response({"remaining": remaining, "limit": monthly_limit, "resetAt": reset_at}, 200)
 
     theme = str(body.get("theme", "")).strip()
@@ -878,11 +866,10 @@ def _handle_generate_rules(req: https_fn.Request, monthly_limit: int) -> https_f
 
         @firestore.transactional
         def check_and_increment(tx: firestore.Transaction):
-            snapshot = usage_ref.get(transaction=tx)
-            count = snapshot.get("count") if snapshot.exists else 0
+            count = counter.count(transaction=tx)
             if count >= monthly_limit:
                 return None
-            tx.set(usage_ref, {"count": count + 1, "updatedAt": firestore.SERVER_TIMESTAMP}, merge=True)
+            counter.store(tx, count + 1, firestore.SERVER_TIMESTAMP)
             return monthly_limit - (count + 1)
 
         remaining = check_and_increment(transaction)
@@ -1072,7 +1059,7 @@ def _handle_report(req: https_fn.Request) -> https_fn.Response:
 # keeps every request's Firestore round-trip within the same region instead
 # of crossing the Atlantic on top of the Gemini call. Change both together
 # if you ever move the Firestore database elsewhere.
-_COMMON_OPTIONS = dict(secrets=["GEMINI_API_KEY"], memory=options.MemoryOption.MB_256, region="europe-west1")
+_COMMON_OPTIONS = dict(secrets=["GEMINI_API_KEY", quota.SECRET_NAME], memory=options.MemoryOption.MB_256, region="europe-west1")
 
 
 @https_fn.on_request(**_COMMON_OPTIONS)
@@ -1107,3 +1094,10 @@ def report_ai_content(req: https_fn.Request) -> https_fn.Response:
 @https_fn.on_request(memory=options.MemoryOption.MB_512, region="europe-west1", timeout_sec=300)
 def set_backup(req: https_fn.Request) -> https_fn.Response:
     return backup.handle_backup(req)
+
+
+# Deletes the caller's account and all their data (account.py) — Google
+# Play's in-app account deletion requirement.
+@https_fn.on_request(memory=options.MemoryOption.MB_256, region="europe-west1", timeout_sec=120)
+def delete_account(req: https_fn.Request) -> https_fn.Response:
+    return account.handle_delete_account(req)

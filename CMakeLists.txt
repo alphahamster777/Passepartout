@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.28)
 
-project(Passepartout VERSION 2.7.0 LANGUAGES CXX)
+project(Passepartout VERSION 2.7.1 LANGUAGES CXX)
 set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
 
 # FREE vs PRO are separate Play Store listings built from this same source
@@ -428,7 +428,7 @@ qt_add_qml_module(appPassepartout
         LanguagePickerPopup.qml AiCountSpin.qml AiLanguageField.qml AiGeneratorPopup.qml
         TheoryBlocksView.qml TheoryTableView.qml TheoryTableEditor.qml TheoryFormatBar.qml WordLetterPicker.qml WordSelectHandler.qml TheoryFormat.js
         ComboQuestionView.qml DragDropQuestionView.qml FreeImagePickerPopup.qml
-        CloudBackupPopup.qml
+        CloudBackupPopup.qml AccountPopup.qml ConfirmDialog.qml PopupButton.qml
     SOURCES include/theoryTextFormatter.h src/theoryTextFormatter.cpp
     IMPORTS LeitnerTestController SpellingTestController FlashCardController RuleTestController LanguageHelper
 )
@@ -613,7 +613,7 @@ elseif(ANDROID)
         QT_ANDROID_APP_NAME "Passepartout"
         # Google Play use the number to decide whether one build is newer than another.
         # Every public release must use a higher value than the previous one.
-        QT_ANDROID_VERSION_CODE "29"
+        QT_ANDROID_VERSION_CODE "30"
         # Human-readable app version
         QT_ANDROID_VERSION_NAME "${PROJECT_VERSION}"
 

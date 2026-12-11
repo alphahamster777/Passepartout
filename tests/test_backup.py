@@ -18,7 +18,9 @@ FUNCTIONS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "
 for _name in ("firebase_admin", "firebase_functions", "requests"):
     sys.modules.setdefault(_name, mock.MagicMock(name=_name))
 sys.path.insert(0, FUNCTIONS_DIR)
+import account  # noqa: E402
 import backup  # noqa: E402
+import quota  # noqa: E402
 
 
 # ── Fakes ───────────────────────────────────────────────────────────────────
@@ -82,6 +84,7 @@ class Tx:
 class DB:
     def __init__(self):
         self.docs = {}
+        self.recursively_deleted = []
 
     def collection(self, name):
         db = self
@@ -89,10 +92,26 @@ class DB:
         class Coll:
             def document(self, doc_id):
                 return db.docs.setdefault((name, doc_id), DocRef())
+
+            def where(self, filter):
+                field, op, value = filter
+                assert op == "=="
+                matches = [types.SimpleNamespace(reference=ref) for (coll, _), ref in db.docs.items()
+                           if coll == name and ref.data is not None and ref.data.get(field) == value]
+                return types.SimpleNamespace(stream=lambda: iter(matches))
         return Coll()
 
     def transaction(self):
         return Tx()
+
+    def document(self, path):
+        return self.docs.setdefault(("path", path), DocRef())
+
+    def recursive_delete(self, ref):
+        # The real one also deletes subcollections; here only that it was
+        # called on the right document matters.
+        ref.delete()
+        self.recursively_deleted.append(ref)
 
 
 class Blob:
@@ -143,10 +162,28 @@ class Request:
             return None
 
 
-def verify_id_token(token):
+# Users deleted with delete_account: their tokens still verify, except
+# when check_revoked asks Auth whether the user still exists.
+deleted_uids = set()
+
+
+def verify_id_token(token, check_revoked=False):
     if not token.startswith("good-"):
         raise ValueError("bad token")
-    return {"uid": token[len("good-"):]}
+    uid = token[len("good-"):]
+    if check_revoked and uid in deleted_uids:
+        raise ValueError("user not found")
+    return {"uid": uid}
+
+
+class UserNotFoundError(Exception):
+    pass
+
+
+def delete_user(uid):
+    if uid in deleted_uids:
+        raise UserNotFoundError(uid)
+    deleted_uids.add(uid)
 
 
 def sha(data: bytes) -> str:
@@ -165,17 +202,21 @@ def index_for(media: dict[bytes, str], word_sets=1, rule_sets=0) -> bytes:
 class BackupTest(unittest.TestCase):
     def setUp(self):
         self.db, self.bucket = DB(), Bucket()
+        deleted_uids.clear()
         fake_firestore = types.SimpleNamespace(
             client=lambda: self.db,
             transactional=lambda fn: fn,
             SERVER_TIMESTAMP=datetime(2026, 12, 1, tzinfo=timezone.utc),
+            FieldFilter=lambda field, op, value: (field, op, value),
         )
+        fake_storage = types.SimpleNamespace(bucket=lambda: self.bucket)
+        fake_auth = types.SimpleNamespace(verify_id_token=verify_id_token, delete_user=delete_user,
+                                          UserNotFoundError=UserNotFoundError)
         patches = [
-            mock.patch.object(backup, "firestore", fake_firestore),
-            mock.patch.object(backup, "storage", types.SimpleNamespace(bucket=lambda: self.bucket)),
-            mock.patch.object(backup, "auth", types.SimpleNamespace(verify_id_token=verify_id_token)),
-            mock.patch.object(backup, "https_fn", types.SimpleNamespace(Response=Response)),
-        ]
+            mock.patch.object(module, attr, fake)
+            for module in (backup, account)
+            for attr, fake in (("firestore", fake_firestore), ("storage", fake_storage), ("auth", fake_auth))
+        ] + [mock.patch.object(backup, "https_fn", types.SimpleNamespace(Response=Response))]
         for p in patches:
             p.start()
             self.addCleanup(p.stop)
@@ -238,6 +279,41 @@ class BackupTest(unittest.TestCase):
         self.assertFalse(self.call("status").json()["exists"])
         self.assertEqual(self.bucket.blobs, {})
 
+    # ── Account deletion (account.py) ───────────────────────────────────────
+
+    def delete_account(self, token="good-alice"):
+        req = Request("", b"{}", token=token)
+        return account.handle_delete_account(req)
+
+    def test_delete_account_removes_the_user_and_all_their_data(self):
+        self.sync({b"p": "jpg"})
+        self.sync({b"q": "jpg"}, token="good-bob")
+        self.db.collection("usage").document("alice").set({"x": 1})
+        self.db.collection("reportCounts").document("alice").set({"x": 1})
+        self.db.collection("reports").document("r1").set({"uid": "alice"})
+        self.db.collection("reports").document("r2").set({"uid": "bob"})
+
+        self.assertEqual(self.delete_account().status, 200)
+        self.assertEqual(deleted_uids, {"alice"})
+        self.assertFalse(any(n.startswith("backups/alice/") for n in self.bucket.blobs))
+        self.assertIsNone(self.db.collection("backups").document("alice").data)
+        self.assertIn(self.db.collection("usage").document("alice"), self.db.recursively_deleted)
+        self.assertIn(self.db.collection("reportCounts").document("alice"), self.db.recursively_deleted)
+        self.assertIsNone(self.db.collection("reports").document("r1").data)
+        # Someone else's data is untouched.
+        self.assertIsNotNone(self.db.collection("reports").document("r2").data)
+        self.assertTrue(self.call("status", token="good-bob").json()["exists"])
+
+    def test_delete_account_can_be_repeated(self):
+        self.assertEqual(self.delete_account().status, 200)
+        self.assertEqual(self.delete_account().status, 200)
+        self.assertEqual(self.delete_account(token="forged").status, 401)
+
+    def test_deleted_account_cannot_write_a_backup_again(self):
+        self.delete_account()
+        self.assertEqual(self.sync({b"p": "jpg"}).status, 401)
+        self.assertEqual(self.bucket.blobs, {})
+
     # ── Validation ──────────────────────────────────────────────────────────
 
     def test_rejects_bad_auth_and_input(self):
@@ -296,6 +372,66 @@ class BackupTest(unittest.TestCase):
     def test_plan_begin_counts_stored_sizes_not_claimed_ones(self):
         missing, prune, projected = backup.plan_begin({"a": 900, "b": 50}, {"a": 1, "c": 30}, 20)
         self.assertEqual((missing, prune, projected), (["c"], ["b"], 900 + 30 + 20))
+
+
+class QuotaTest(unittest.TestCase):
+    """functions/quota.py: AI generation counters that survive deleting the
+    account."""
+    SECRET = "test-secret"
+    NOW = datetime(2026, 12, 11, tzinfo=timezone.utc)
+
+    @staticmethod
+    def token(uid, google_id="g-123"):
+        identities = {"google.com": [google_id]} if google_id else {}
+        return {"uid": uid, "firebase": {"identities": identities}}
+
+    def counter(self, db, decoded, bucket=quota.WORD_SETS, now=None):
+        return quota.Counter(db, decoded, bucket, self.SECRET, now or self.NOW)
+
+    def use(self, db, decoded, times=1, bucket=quota.WORD_SETS):
+        c = self.counter(db, decoded, bucket)
+        for _ in range(times):
+            c.store(Tx(), c.count(Tx()) + 1, "ts")
+
+    def test_count_survives_a_new_uid_for_the_same_google_account(self):
+        db = DB()
+        self.use(db, self.token("uid-before"), times=3)
+        self.assertEqual(self.counter(db, self.token("uid-after")).count(), 3)
+
+    def test_accounts_and_buckets_are_counted_separately(self):
+        db = DB()
+        self.use(db, self.token("a", "g-1"), times=2)
+        self.assertEqual(self.counter(db, self.token("b", "g-2")).count(), 0)
+        self.assertEqual(self.counter(db, self.token("a", "g-1"), quota.RULE_SETS).count(), 0)
+
+    def test_new_month_starts_at_zero_and_counters_expire(self):
+        db = DB()
+        self.use(db, self.token("a"), times=2)
+        doc = self.counter(db, self.token("a")).ref.data
+        self.assertEqual(doc["expireAt"], datetime(2027, 1, 1, tzinfo=timezone.utc))
+        self.assertEqual(set(doc), {"count", "updatedAt", "expireAt"})  # nothing identifying
+        january = datetime(2027, 1, 2, tzinfo=timezone.utc)
+        self.assertEqual(self.counter(db, self.token("a"), now=january).count(), 0)
+
+    def test_key_is_a_keyed_hash_not_the_google_id(self):
+        key = quota.account_key(self.token("a", "g-123"), self.SECRET)
+        self.assertNotIn("g-123", key)
+        self.assertNotEqual(key, quota.account_key(self.token("a", "g-123"), "other-secret"))
+        # Without a provider identity it falls back to the uid.
+        self.assertNotEqual(quota.account_key(self.token("a", None), self.SECRET),
+                            quota.account_key(self.token("b", None), self.SECRET))
+
+    def test_starts_from_the_old_per_uid_counter(self):
+        db = DB()
+        db.document("usage/a/months/2026-12").set({"count": 7})
+        db.document("usage/a/ruleMonths/2026-12").set({"count": 2})
+        self.assertEqual(self.counter(db, self.token("a")).count(), 7)
+        self.assertEqual(self.counter(db, self.token("a"), quota.RULE_SETS).count(), 2)
+        self.use(db, self.token("a"))
+        self.assertEqual(self.counter(db, self.token("a")).count(), 8)
+        # Deleting the account (and with it the old counter) changes nothing.
+        db.document("usage/a/months/2026-12").delete()
+        self.assertEqual(self.counter(db, self.token("new-uid")).count(), 8)
 
 
 if __name__ == "__main__":
