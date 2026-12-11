@@ -64,13 +64,13 @@ class Counter:
         month = month_key(now)
         self._expire_at = month_end(now)
         self.ref = db.collection("aiUsage").document(f"{account_key(decoded, secret)}_{bucket}_{month}")
-        self._legacy_ref = db.document(f"usage/{decoded['uid']}/{_LEGACY_SUBCOLLECTION[bucket]}/{month}")
+        self.legacy_ref = db.document(f"usage/{decoded['uid']}/{_LEGACY_SUBCOLLECTION[bucket]}/{month}")
 
     def count(self, transaction=None) -> int:
         snapshot = self.ref.get(transaction=transaction)
         if snapshot.exists:
             return int((snapshot.to_dict() or {}).get("count", 0))
-        legacy = self._legacy_ref.get(transaction=transaction)
+        legacy = self.legacy_ref.get(transaction=transaction)
         return int((legacy.to_dict() or {}).get("count", 0)) if legacy.exists else 0
 
     def store(self, transaction, count: int, timestamp) -> None:
