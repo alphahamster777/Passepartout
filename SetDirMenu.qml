@@ -450,7 +450,6 @@ Page {
             // A circle with the account's initial, like Google's avatars.
             ToolButton {
                 anchors { left: parent.left; verticalCenter: parent.verticalCenter; leftMargin: 4 }
-                visible: page.folderPath === ""
                 contentItem: Item {
                     implicitWidth: 30; implicitHeight: 30
                     Rectangle {
@@ -479,7 +478,6 @@ Page {
                 // Cloud backup (CloudBackupPopup.qml). Red while the last
                 // backup attempt failed, faded while one is running.
                 ToolButton {
-                    visible: page.folderPath === ""
                     contentItem: Label {
                         text: "☁"
                         font.pixelSize: 22
