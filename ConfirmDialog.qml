@@ -11,6 +11,12 @@ Dialog {
     anchors.centerIn: Overlay.overlay
     width: 300
     modal: true
+    // No close on a tap outside, as for AiGeneratorPopup.qml: Android's
+    // edge-swipe back gesture starts with a touch outside the popup, which
+    // closed it and then let the gesture's Back close the popup beneath too.
+    // Back/Escape is handled app-wide by PopupBackHandler (popupBackHandler.h).
+    closePolicy: Popup.NoAutoClose
+    focus: true
 
     Label {
         id: messageLabel

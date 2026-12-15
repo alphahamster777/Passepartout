@@ -314,7 +314,10 @@ Page {
         width: Math.min(parent.width - 32, 380)
         padding: 0
         modal: true
-        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
+        // No close on a tap outside: Android's edge-swipe back gesture starts
+        // with a touch outside the popup, which closed it and then let the
+        // gesture's Back close what's beneath too (see AccountPopup.qml).
+        closePolicy: Popup.NoAutoClose
         onClosed: theoryContent.stopAudio()
 
         background: Rectangle { radius: 16; color: "white"; layer.enabled: true }

@@ -30,6 +30,24 @@ ApplicationWindow {
         contentItem: TextField { objectName: "field"; focus: true }
     }
     Menu { objectName: "menu"; MenuItem { text: "Item" } }
+    // Like AccountPopup / CloudBackupPopup / LanguagePickerPopup: NoAutoClose
+    // (see why in AccountPopup.qml), no explicit focus, declared inside a
+    // page, with a ConfirmDialog stacked on top.
+    Item {
+        Dialog {
+            objectName: "account"; width: 300; height: 300; modal: true
+            closePolicy: Popup.NoAutoClose
+            onRejected: win.rejectedCount++
+            Dialog {
+                objectName: "confirm"; anchors.centerIn: Overlay.overlay; width: 200; modal: true
+                closePolicy: Popup.NoAutoClose
+            }
+        }
+        Popup {
+            objectName: "picker"; width: 300; height: 300; modal: true
+            closePolicy: Popup.NoAutoClose
+        }
+    }
 }
 )";
 }
@@ -108,6 +126,44 @@ private slots:
         open(menu);
         QTest::keyClick(m_window, Qt::Key_Escape);
         QTRY_VERIFY(!menu->property("visible").toBool());
+    }
+
+    void defaultClosePolicyDialogs_closeOneAtATime() {
+        QObject* account = find("account");
+        QObject* confirm = find("confirm");
+        open(account);
+        open(confirm);
+        back();
+        QTRY_VERIFY(!confirm->property("visible").toBool());
+        QVERIFY(account->property("opened").toBool());
+        back();
+        QTRY_VERIFY(!account->property("visible").toBool());
+        QCOMPARE(m_window->property("rejectedCount").toInt(), 1);
+        QCOMPARE(pageBackReleases(), 0);
+    }
+
+    // Android's edge-swipe back gesture: a touch at the screen edge (outside
+    // the popups), then Back. Only the topmost popup may close.
+    void edgeSwipeBack_closesOneLayer() {
+        QObject* account = find("account");
+        QObject* confirm = find("confirm");
+        open(account);
+        open(confirm);
+        const QPoint edge(m_window->width() - 1, m_window->height() / 2);
+        QTest::mousePress(m_window, Qt::LeftButton, {}, edge);
+        QTest::mouseRelease(m_window, Qt::LeftButton, {}, edge);
+        back();
+        QTRY_VERIFY(!confirm->property("visible").toBool());
+        QVERIFY(account->property("opened").toBool());
+        QCOMPARE(pageBackReleases(), 0);
+    }
+
+    void unfocusedPopup_closes() {
+        QObject* picker = find("picker");
+        open(picker);
+        back();
+        QTRY_VERIFY(!picker->property("visible").toBool());
+        QCOMPARE(pageBackReleases(), 0);
     }
 
     void otherKeysPassThrough() {

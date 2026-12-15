@@ -51,6 +51,10 @@ Page {
         anchors.centerIn: parent
         width: Math.min(parent.width - 32, 320)
         modal: true
+        // No close on a tap outside: Android's edge-swipe back gesture starts
+        // with a touch outside the popup, which closed it and then let the
+        // gesture's Back close what's beneath too (see AccountPopup.qml).
+        closePolicy: Popup.NoAutoClose
         standardButtons: Dialog.Yes | Dialog.No
         title: qsTr("Reset Test Progress?")
 

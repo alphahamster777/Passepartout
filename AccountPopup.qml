@@ -13,16 +13,29 @@ Dialog {
     anchors.centerIn: parent
     width: Math.min(parent.width - 32, 340)
     modal: true
-    closePolicy: FirebaseAiHelper.deletingAccount ? Popup.NoAutoClose : Popup.CloseOnEscape | Popup.CloseOnPressOutside
+    // No close on a tap outside, as for AiGeneratorPopup.qml: Android's
+    // edge-swipe back gesture starts with a touch outside the popup, which
+    // closed it and then let the gesture's Back close the popup beneath too.
+    // Back/Escape is handled app-wide by PopupBackHandler (popupBackHandler.h).
+    closePolicy: Popup.NoAutoClose
+    focus: true
 
     property string errorMessage: ""
 
-    onOpened: errorMessage = ""
+    // aboutToShow rather than opened: it runs inside open(), so the error
+    // set right after reopening below isn't wiped once the transition ends.
+    onAboutToShow: errorMessage = ""
 
     Connections {
         target: FirebaseAiHelper
         function onAccountDeleted() { popup.close() }
-        function onAccountDeletionFailed(error) { popup.errorMessage = error }
+        // Back still closes this while the deletion runs (PopupBackHandler
+        // ignores closePolicy), so bring it back to show why it failed.
+        function onAccountDeletionFailed(error) {
+            if (!popup.opened)
+                popup.open()
+            popup.errorMessage = error
+        }
     }
 
     ColumnLayout {

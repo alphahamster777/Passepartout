@@ -1100,6 +1100,11 @@ Page {
                         onClicked: addPhotoMenu.open()
                         Menu {
                             id: addPhotoMenu
+                            // Closes on the *release* of a tap outside, not the press: an edge-swipe
+                            // back gesture starts with a press outside, which closed the menu and
+                            // then let the gesture's Back act on the page too. Android cancels that
+                            // touch once it sees the swipe, so its release never arrives.
+                            closePolicy: Popup.CloseOnEscape | Popup.CloseOnReleaseOutside
                             y: addPhotoButton.height
                             MenuItem {
                                 text: qsTr("From phone")

@@ -106,6 +106,10 @@ Page {
         anchors.centerIn: parent
         width: Math.min(parent.width - 32, 320)
         modal: true
+        // No close on a tap outside: Android's edge-swipe back gesture starts
+        // with a touch outside the popup, which closed it and then let the
+        // gesture's Back close what's beneath too (see AccountPopup.qml).
+        closePolicy: Popup.NoAutoClose
         standardButtons: Dialog.Yes | Dialog.No
 
         property string mode: ""          // "overwriteSet" | "mergeFolder"
@@ -180,6 +184,10 @@ Page {
         anchors.centerIn: parent
         width: Math.min(parent.width - 32, 320)
         modal: true
+        // No close on a tap outside: Android's edge-swipe back gesture starts
+        // with a touch outside the popup, which closed it and then let the
+        // gesture's Back close what's beneath too (see AccountPopup.qml).
+        closePolicy: Popup.NoAutoClose
         standardButtons: Dialog.Yes | Dialog.No
         title: qsTr("Overwrite word set?")
 
@@ -337,6 +345,10 @@ Page {
         anchors.centerIn: parent
         width: Math.min(parent.width - 32, 320)
         modal: true
+        // No close on a tap outside: Android's edge-swipe back gesture starts
+        // with a touch outside the popup, which closed it and then let the
+        // gesture's Back close what's beneath too (see AccountPopup.qml).
+        closePolicy: Popup.NoAutoClose
         standardButtons: Dialog.Cancel
 
         property string targetFullPath: ""
@@ -736,6 +748,11 @@ Page {
                             // Context menu ────────────────────────────────────
                             Menu {
                                 id: contextMenu
+                                // Closes on the *release* of a tap outside, not the press: an edge-swipe
+                                // back gesture starts with a press outside, which closed the menu and
+                                // then let the gesture's Back act on the page too. Android cancels that
+                                // touch once it sees the swipe, so its release never arrives.
+                                closePolicy: Popup.CloseOnEscape | Popup.CloseOnReleaseOutside
 
                                 // Folder items
                                 MenuItem {
@@ -953,6 +970,11 @@ Page {
     // ── "+ Create" FAB ────────────────────────────────────────────────────────
     Menu {
         id: createMenu
+        // Closes on the *release* of a tap outside, not the press: an edge-swipe
+        // back gesture starts with a press outside, which closed the menu and
+        // then let the gesture's Back act on the page too. Android cancels that
+        // touch once it sees the swipe, so its release never arrives.
+        closePolicy: Popup.CloseOnEscape | Popup.CloseOnReleaseOutside
         MenuItem {
             text: qsTr("Word Set")
             onTriggered: page.addRecSet()

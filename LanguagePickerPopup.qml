@@ -19,7 +19,12 @@ Popup {
     width: Math.min(parent.width - 32, 340)
     padding: 0
     modal: true
-    closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
+    // No close on a tap outside, as for AiGeneratorPopup.qml: Android's
+    // edge-swipe back gesture starts with a touch outside the popup, which
+    // closed it and then let the gesture's Back close the popup beneath too.
+    // Back/Escape is handled app-wide by PopupBackHandler (popupBackHandler.h).
+    closePolicy: Popup.NoAutoClose
+    focus: true
 
     // Scroll to the currently selected language after the popup has opened.
     onOpened: Qt.callLater(function() {
