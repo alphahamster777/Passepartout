@@ -282,6 +282,14 @@ ColumnLayout {
                         }
                     }
                     onClicked: {
+                        // With only one blank left there's nowhere else
+                        // for the tile to go — place it straight away
+                        // rather than making the tap only select it.
+                        var soleBlank = dragDropView.test.soleEmptyDragdropBlank()
+                        if (soleBlank !== -1) {
+                            dragDropView.test.placeDragdropTile(tileDelegate.tileIndex, soleBlank)
+                            return
+                        }
                         dragDropView.test.dragdropSelectedTileIndex =
                             (dragDropView.test.dragdropSelectedTileIndex === tileDelegate.tileIndex) ? -1 : tileDelegate.tileIndex
                     }

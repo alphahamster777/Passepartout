@@ -128,6 +128,24 @@ Page {
         root.dragdropPlacements = arr
     }
 
+    // Every blank has a tile. Submit waits for this, as for combobox:
+    // a tile tapped (selected) but not yet placed used to get submitted
+    // as an empty, wrong answer.
+    function dragdropPlacementsComplete() {
+        return root.dragdropPlacements.indexOf(-1) === -1
+    }
+
+    // The only blank still empty, or -1 if none or several are.
+    function soleEmptyDragdropBlank() {
+        var found = -1
+        for (var i = 0; i < root.dragdropPlacements.length; ++i) {
+            if (root.dragdropPlacements[i] !== -1) continue
+            if (found !== -1) return -1
+            found = i
+        }
+        return found
+    }
+
     function collectDragdropAnswers() {
         var result = []
         for (var i = 0; i < root.dragdropPlacements.length; ++i) {
@@ -630,6 +648,7 @@ Page {
             visible: !root.isAnswered
             enabled: ((question.type || "gap") !== "mc" || root.selectedMCIndices.length > 0)
                 && ((question.type || "gap") !== "combobox" || root.comboSelectionsComplete())
+                && (question.type !== "dragdrop" || root.dragdropPlacementsComplete())
             text: qsTr("Submit")
             Layout.fillWidth: true
             background: Rectangle {
